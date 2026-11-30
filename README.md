@@ -37,7 +37,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Firozabad | 21–27 Nov 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real primary/secondary/tertiary drain shapefiles with tertiary up to 12 Nov; real drone flight-block KML |
 | Shahjahanpur | 21–27 Nov 2026 | Yes | 86.7% | Real outer boundary, 60 wards, classified drain KML, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 21–27 Nov 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 26 Nov conduits, GCP, TBM and drone blocks; ortho and DSM included |
-| Moradabad | 21–27 Nov 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 13 Nov primary/secondary/tertiary drains, GCP, TBM and 14 drone blocks; no ortho |
+| Moradabad | 21–27 Nov 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 13 Nov primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
 | Meerut | 21–27 Nov 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 5 Nov primary/secondary drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
 | Ghaziabad | 21–27 Nov 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 12 Nov drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
@@ -106,7 +106,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | GCP marked | Real — 181 mapped points from 182 KML placemarks (WPR reports 182 completed) |
 | TBM | `SAHARANPUR_TBM.csv` — **42 points** (40 unique labels; TBM1 and TBM3 repeat); elevations from `TBM_KML.kml` where matched |
 | Static points | Real — **5 points** from `SAHARANPUR STATIC POINTS 1.csv` (UTM 43N converted to WGS84); elevations from Ortho H |
-| Survey points | Real — **107,533 DGPS observations** from `Saharanpur_DGPS.kmz`, 18 Sep–07 Nov 2026; drawn as a canvas point cloud, click a point for team, date and elevation |
+| Survey points | Real — **109,126 DGPS observations** from `All_Survey_Data.shp`, Sep–Nov 2026; 153 source files, 61 dates and 48 team labels; UTM 43N converted to WGS84 |
 | Survey photos | Real - 2,107 compressed photos from `Saharanpur_Combined_photos.kmz` |
 | Drone survey blocks | Real — 14 merged flight-plan polygons |
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
@@ -130,7 +130,7 @@ The 26 Nov drain SHP (`Digitalised_SHP/26th_Nov/Conduits_till_Survey_26_Nov.shp`
 | Survey points | Real - **82,013 DGPS observations** from `Compile_Survey_Data_till_26_11_2026.shp`; 82,001 carry usable elevations (up to 209.98 m), UTM 44N converted to WGS84 |
 | Survey photos | Real — 943 compressed photos: 533 from `Survey_Moradabad_photos.kmz` + 410 from `ALL_IMAGES_photos.kmz` (20 Sep–12 Nov 2026) |
 | Drone survey blocks | Real — 14 block KMLs |
-| Ortho image | Not supplied for Moradabad |
+| Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px, masked to the outer boundary; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
 
 WPR figures (13-20 Nov 2026): primary 148 / 140 km, secondary 82.085 km, tertiary 168.855 km (combined 250.94 km; total 398.94 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
 
@@ -400,7 +400,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
 - Saharanpur photos: `Incoming Data/Saharanpur/Photos KML/Saharanpur_Combined_photos.kmz`
-- Saharanpur survey points: `Incoming Data/Saharanpur/Survey Points/Saharanpur_DGPS.kmz`
+- Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/All_Survey_Data.shp`
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
 - Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/26th_Nov/Conduits_till_Survey_26_Nov.shp`
 - Saharanpur subcatchments: `Incoming Data/Saharanpur/Subcatchments_1/SRE_DEM_10m_60Ha_Submodel_Subcatchments.shp`
@@ -414,6 +414,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad TBM: `Incoming Data/Moradabad/TBM Points/TBM.kml`
 - Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Compile_Survey_Data_till_26_11_2026.shp`
 - Moradabad photos: `Incoming Data/Moradabad/Photos_26 Update/2) SITE IMAGES/ALL IMAGES/ALL_IMAGES_photos.kmz`
+- Moradabad ortho: `Incoming Data/Moradabad/ORI/Downscaled_ORI.tif`
 - Meerut WPR: `Incoming Data/WPR _7to13/Meerut_Weekly_Progress_Report_06Nov12Nov.docx`
 - Meerut layers and TBM/static points: `Incoming Data/Meerut/`, `Incoming Data/Meerut/Drain_Data_Digitised/Meerut Survey Progress_Til 12th Nov.kml`, `Incoming Data/Meerut/TBM_KML/TBM.kmz`
 - Meerut catchment boundary: `Incoming Data/Meerut/Catchment Boundary/Catchment Boundary_50Ha.kml`
