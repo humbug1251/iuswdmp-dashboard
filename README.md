@@ -59,7 +59,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Survey photos | Real - 1,497 compressed photos: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) + 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026) |
 | Ortho image | Real - downscaled orthomosaic mask overlaid on the city boundary |
 | DSM | Real - 15.6 GB DSM reprojected to north-up WGS84 at 2.67 m/px, shaded-relief WebP, nodata transparent; elevation stretch 151–175 m (full range 128.5–216.1 m) |
-| Survey points | Real - **127,791 DGPS observations** from `Firozabad_Processed_Survey_upto_10_11_2026.csv` plus 220 points from `2026-10-14 Primary dran_csv_10.csv`; 17,660 carry elevations (148.6–179.3 m), UTM 44N converted to WGS84 |
+| Survey points | Real - **192,704 DGPS observations** from `Firozabad_Processed_Survey_upto_10_11_2026.csv` + 220 points from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026); UTM 44N converted to WGS84 |
 | DSM surface | Real - 2.67 m hillshade overlay, masked to the city boundary |
 
 All Firozabad layers now come from the supplied survey data.
@@ -171,7 +171,7 @@ WPR figures: primary 80.71 / 80 km (100%; the mapped alignment total is 85.59 km
 | TBM | Real — 22 points from `Ghaziabad_Most_22_TBMs.csv`; TBM 6 is a CAD/grid point, the rest are RTK fixes |
 | Static points | Real - six points from `Static Points_GZB.shp`, elevations from `GAZIABAD Main Control Points.csv`; `Static Point 8.kmz` contains ST08 |
 | Survey photos | Real - 1,329 compressed photos: 298 from `Survey_Photos_photos.kmz` + 84 from `Photos_photos.kmz` + 600 from `Ghaziabad_Photos_WithCoordinates.kmz` + 347 from `20-22_photos.kmz` (23 Sep–22 Nov 2026) |
-| Survey points | Real - **54,992 DGPS observations** from `GHAIZABAD_MERGED.csv`; all carry elevations (174.39–257.31 m), 57 survey dates, UTM 43N converted to WGS84 |
+| Survey points | Real - **98,196 DGPS observations** from `Survey_Points.shp`; 67 survey dates (13 Sep–28 Nov 2026), 12 team labels, UTM 43N converted to WGS84; 20 invalid coordinates excluded |
 | GCP marked | Not reported for Ghaziabad |
 | Drone survey blocks | Not required for Ghaziabad |
 | Ortho image | Not supplied for Ghaziabad |
@@ -395,7 +395,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad DSM: `Incoming Data/Firozabad/DSM/Firozabad-44 N_DSM.tif`
 - Firozabad catchment boundary: `Incoming Data/Firozabad/Subcatchment_Outer Boundary_for_WatershedArea/Subcatchment_OuterBoundary.shp`
 - Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_Sub_Catchments/Firozabad_Sub_Catchments.shp`
-- Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`
+- Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`
 - Saharanpur WPR: `Incoming Data/WPR _7to13/SRE_WPR_Submission_06_Nov_to_12_Nov_2026 1.docx`
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
@@ -425,7 +425,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Ghaziabad catchment boundary: `Incoming Data/Ghaziabad/Subcatchment_Boundary/GZB_Subcatchment_Boundary_1.shp`
 - Ghaziabad subcatchments and WDT channels: `Incoming Data/Ghaziabad/Subcatchments_GZB/Subcatchments.shp`, `Incoming Data/Ghaziabad/WDT Channels (GZB)/WDT Channels.shp`
 - Ghaziabad photos: `Incoming Data/Ghaziabad/Photos/Photos_photos.kmz`, `Incoming Data/Ghaziabad/KMZ_Photos/KMZ_Photos/Ghaziabad_Photos_WithCoordinates.kmz`, `Incoming Data/Ghaziabad/Photos/20-22/20-22_photos.kmz`
-- Ghaziabad DGPS survey points: `Incoming Data/Ghaziabad/DGPS/GHAIZABAD_MERGED.csv`
+- Ghaziabad DGPS survey points: `Incoming Data/Ghaziabad/DGPS_Update/Survey_Points.shp`
 - Ghaziabad static points: `Incoming Data/Ghaziabad/Static Points/`
 - Ghaziabad TBM points: `Incoming Data/Ghaziabad/TBM/Ghaziabad_Most_22_TBMs.csv`
 - Shahjahanpur WPR: `Incoming Data/WPR _7to13/Weekly Report_ UP_Shahajanpur_ 6th Nov to 12th Nov.docx`
