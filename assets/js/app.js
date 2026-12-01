@@ -557,7 +557,8 @@
     } else if (combinedDone != null) {
       const decimals = c.secondaryTertiary.decimals != null ? Number(c.secondaryTertiary.decimals) : null;
       const combinedLabel = decimals != null ? formatNumber(combinedDone, decimals) : km(combinedDone);
-      cards.push(metricCard('Secondary &amp; Tertiary', combinedLabel, 'km', null, '', null, '#ff7a00'));
+      const combinedPct = c.secondaryTertiary.pct != null ? Number(c.secondaryTertiary.pct) : null;
+      cards.push(metricCard('Secondary &amp; Tertiary', combinedLabel, 'km', null, '', combinedPct, '#ff7a00'));
     }
 
     if (c.gcp) {

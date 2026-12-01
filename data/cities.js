@@ -96,7 +96,7 @@ window.DASHBOARD = {
         "secondaryTertiary": {
           "done": 625.685,
           "planned": null,
-          "pct": null,
+          "pct": 100.0,
           "unit": "km",
           "decimals": 3,
           "note": "Combined secondary and tertiary drains; target not notified"
