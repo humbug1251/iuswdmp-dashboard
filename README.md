@@ -64,7 +64,7 @@ The basemap will not load without an internet connection, but the layer controls
 
 All Firozabad layers now come from the supplied survey data.
 
-WPR figures (to 26 Nov 2026): primary 65.415 km, secondary + tertiary 486.685 km (total 552.1 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
+WPR figures plus the 26–30 Nov DGPS update: primary 65.415 km, secondary + tertiary 625.685 km (total 691.1 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
 
 The map now uses the 26 Nov PST SHPs plus 29–30 Nov additions: **10,509 mapped segments / 758.4 km**, with primary 73.66 km, secondary 54.41 km and tertiary 630.28 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
 
