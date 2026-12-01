@@ -130,7 +130,7 @@ The 26 Nov drain SHP (`Digitalised_SHP/26th_Nov/Conduits_till_Survey_26_Nov.shp`
 | Survey points | Real - **82,013 DGPS observations** from `Compile_Survey_Data_till_26_11_2026.shp`; 82,001 carry usable elevations (up to 209.98 m), UTM 44N converted to WGS84 |
 | Survey photos | Real — 943 compressed photos: 533 from `Survey_Moradabad_photos.kmz` + 410 from `ALL_IMAGES_photos.kmz` (20 Sep–12 Nov 2026) |
 | Drone survey blocks | Real — 14 block KMLs |
-| Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px, masked to the outer boundary; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
+| Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px; full mosaic shown, white background transparent; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
 
 WPR figures (13-20 Nov 2026): primary 148 / 140 km, secondary 82.085 km, tertiary 168.855 km (combined 250.94 km; total 398.94 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
 

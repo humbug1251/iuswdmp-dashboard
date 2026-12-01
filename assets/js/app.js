@@ -542,14 +542,16 @@
       ? Number(c.secondaryTertiary.done)
       : null;
 
-    if (secondaryDone != null && tertiaryDone != null) {
-      cards.push(metricCard('Secondary Drain', formatNumber(secondaryDone, 2), 'km', null, '', null, '#ff7a00'));
-      cards.push(metricCard('Tertiary Drain', formatNumber(tertiaryDone, 2), 'km', null, '', null, '#6d5aa8'));
-    } else if (secondaryDone != null || tertiaryDone != null) {
+    if (secondaryDone != null || tertiaryDone != null) {
       const total = (secondaryDone || 0) + (tertiaryDone || 0);
+      const decimalsOf = (value, fallback) => {
+        if (value == null) return fallback;
+        const text = String(value);
+        return text.includes('.') ? Math.min(3, text.split('.')[1].length) : 0;
+      };
       const totalDecimals = Math.max(
-        c.secondary && c.secondary.decimals != null ? Number(c.secondary.decimals) : 1,
-        c.tertiary && c.tertiary.decimals != null ? Number(c.tertiary.decimals) : 1
+        c.secondary && c.secondary.decimals != null ? Number(c.secondary.decimals) : decimalsOf(secondaryDone, 1),
+        c.tertiary && c.tertiary.decimals != null ? Number(c.tertiary.decimals) : decimalsOf(tertiaryDone, 1)
       );
       cards.push(metricCard('Secondary &amp; Tertiary', formatNumber(total, totalDecimals), 'km', null, '', null, '#ff7a00'));
     } else if (combinedDone != null) {
