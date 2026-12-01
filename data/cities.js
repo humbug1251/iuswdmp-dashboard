@@ -594,11 +594,11 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 160.5,
+          "done": 223,
           "planned": 223,
-          "pct": 72.0,
+          "pct": 100.0,
           "unit": "km",
-          "note": "160.5 km cumulative; 11 km invert levels this week; 171.5 km cumulative with invert"
+          "note": "223 km cumulative (100% of the 223 km plan)"
         },
         "secondary": {
           "done": null,
@@ -672,7 +672,7 @@ window.DASHBOARD = {
         "Overall progress is the simple average of the available component percentages (primary drains, road survey, static points and LiDAR).",
         "City area is 225 sq km as per the RFP and 170.97 sq km as per the supplied outer boundary.",
         "Outfalls identified: Shahberi, Raj Nagar Extension, Hindon Ghat and Hindon cut to Yamuna.",
-        "Latest cumulative survey: primary 160.5 km, road 327.88 km, secondary/tertiary 369.55 km (311.25 km to 19 Nov + 31.1 km on 25 Nov + 27.2 km on 26 Nov), static 6 / 6.",
+        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 369.55 km (311.25 km to 19 Nov + 31.1 km on 25 Nov + 27.2 km on 26 Nov), static 6 / 6.",
         "Primary invert-level survey added 11 km this week; cumulative with invert levels is 171.5 km.",
         "Current DGPS deployment is 3 base and 10 rovers with 11 team members.",
         "The WPR showed 239.97 km cumulative secondary/tertiary to 12 Nov and 311.25 km to 19 Nov; the 25 Nov (31.1 km) and 26 Nov (27.2 km) digitized additions bring the cumulative to 369.55 km.",

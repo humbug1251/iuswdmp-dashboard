@@ -53,7 +53,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Subcatchments | Real — **1,040 WDT subcatchment polygons** (109.31 sq km, clipped to the catchment boundary); geometry simplified for display |
 | GCP points | Real - 85 unique identifiable point geometries from `GCP_Firozabad(86_Points).kml` (WPR reports 86 completed) |
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
-| Drains surveyed | Real - 23 Nov PST SHPs; 7,892 mapped segments, 549.0 km |
+| Drains surveyed | Real - 26 Nov PST SHPs; 8,720 mapped segments, 619.3 km |
 | Ward boundary | Real - 70 ward polygons from `Firozabad_70Wardwise_Map.kml` |
 | Drone survey blocks | Real - 10 drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml` |
 | Survey photos | Real - 1,497 compressed photos: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) + 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026) |
@@ -66,7 +66,7 @@ All Firozabad layers now come from the supplied survey data.
 
 WPR figures (to 26 Nov 2026): primary 65.415 km, secondary + tertiary 486.685 km (total 552.1 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
 
-The map now uses the 23 Nov PST SHPs: **7,892 mapped segments / 549.0 km**, with primary 73.7 km, secondary 31.3 km and tertiary 444.1 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
+The map now uses the 26 Nov PST SHPs: **8,720 mapped segments / 619.3 km**, with primary 73.66 km, secondary 44.23 km and tertiary 501.44 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
 
 The photo layer contains **1,497 geotagged photos** from two sources: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) and 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026). Date ranges do not overlap and no duplicate images were detected.
 
@@ -176,7 +176,7 @@ WPR figures: primary 80.71 / 80 km (100%; the mapped alignment total is 85.59 km
 | Drone survey blocks | Not required for Ghaziabad |
 | Ortho image | Not supplied for Ghaziabad |
 
-The 29 Oct KMZ contains **3,121 source features / 102.6 km**; hierarchy was matched from the 24 Oct SHP by drain name: **1,245 primary**, **903 tertiary** and **947 unclassified** mapped segments. The 30 Oct–5 Nov SHP adds **123 segments / 102.2 km**, the 6–12 Nov SHP adds **186 segments / 59.8 km**, the 13–19 Nov SHP adds **485 segments / 96.0 km**, the 20–23 Nov SHP adds **405 segments / 71.1 km**, and the 24 Nov SHP adds **109 segments / 20.0 km**, all shown as unclassified, for a mapped total of **4,403 segments / 451.5 km**. WPR figures (21–27 Nov 2026): primary 160.5 / 223 km, secondary + tertiary 369.55 km, road 327.88 / 3,450 km, static 6 / 6, LiDAR not started, outfalls 4. The mapped total remains below the WPR surveyed total because the network compilation is partial.
+The 29 Oct KMZ contains **3,121 source features / 102.6 km**; hierarchy was matched from the 24 Oct SHP by drain name: **1,245 primary**, **903 tertiary** and **947 unclassified** mapped segments. The 30 Oct–5 Nov SHP adds **123 segments / 102.2 km**, the 6–12 Nov SHP adds **186 segments / 59.8 km**, the 13–19 Nov SHP adds **485 segments / 96.0 km**, the 20–23 Nov SHP adds **405 segments / 71.1 km**, and the 24 Nov SHP adds **109 segments / 20.0 km**, all shown as unclassified, for a mapped total of **4,403 segments / 451.5 km**. WPR figures (21–27 Nov 2026): primary 223 / 223 km (100%), secondary + tertiary 369.55 km, road 327.88 / 3,450 km, static 6 / 6, LiDAR not started, outfalls 4. The mapped total remains below the WPR surveyed total because the network compilation is partial.
 
 The static-point CSV also contains an older ST3 record; the six-point SHP and the WPR set use **ST01, ST02, ST05, ST06, ST07 and ST08**.
 
