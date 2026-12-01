@@ -53,10 +53,10 @@ The basemap will not load without an internet connection, but the layer controls
 | Subcatchments | Real — **1,040 WDT subcatchment polygons** (109.31 sq km, clipped to the catchment boundary); geometry simplified for display |
 | GCP points | Real - 85 unique identifiable point geometries from `GCP_Firozabad(86_Points).kml` (WPR reports 86 completed) |
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
-| Drains surveyed | Real - 26 Nov PST SHPs; 8,720 mapped segments, 619.3 km |
+| Drains surveyed | Real - 26 Nov PST SHPs plus 29–30 Nov additions; 10,509 mapped segments, 758.4 km |
 | Ward boundary | Real - 70 ward polygons from `Firozabad_70Wardwise_Map.kml` |
 | Drone survey blocks | Real - 10 drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml` |
-| Survey photos | Real - 1,497 compressed photos: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) + 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026) |
+| Survey photos | Real - 1,796 compressed photos: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) + 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026) + 299 new from the Nov 2026 `Photos_Firozabad_photos.kmz` (13–21 Nov + 1 Dec; 113 duplicates removed) |
 | Ortho image | Real - downscaled orthomosaic mask overlaid on the city boundary |
 | DSM | Real - 15.6 GB DSM reprojected to north-up WGS84 at 2.67 m/px, shaded-relief WebP, nodata transparent; elevation stretch 151–175 m (full range 128.5–216.1 m) |
 | Survey points | Real - **192,704 DGPS observations** from `Firozabad_Processed_Survey_upto_10_11_2026.csv` + 220 points from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026); UTM 44N converted to WGS84 |
@@ -66,7 +66,7 @@ All Firozabad layers now come from the supplied survey data.
 
 WPR figures (to 26 Nov 2026): primary 65.415 km, secondary + tertiary 486.685 km (total 552.1 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
 
-The map now uses the 26 Nov PST SHPs: **8,720 mapped segments / 619.3 km**, with primary 73.66 km, secondary 44.23 km and tertiary 501.44 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
+The map now uses the 26 Nov PST SHPs plus 29–30 Nov additions: **10,509 mapped segments / 758.4 km**, with primary 73.66 km, secondary 54.41 km and tertiary 630.28 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
 
 The photo layer contains **1,497 geotagged photos** from two sources: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) and 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026). Date ranges do not overlap and no duplicate images were detected.
 
@@ -220,7 +220,13 @@ Dashboard-UP/
 │  └─ README.md
 ├─ tools/
 │  ├─ build_data.py            # builds the two data files
-│  └─ requirements.txt         # Python dependencies for the build script
+│  ├─ requirements.txt         # Python dependencies for the build script
+│  └─ swmm_viewer/             # local SWMM 5 / SWMM 6 test bench
+│     ├─ server.py             # .inp parser, run API, static server
+│     ├─ install_swmm6.py      # optional OpenSWMM 6 binding installer
+│     ├─ static/               # viewer UI, charts, local Leaflet copy
+│     ├─ requirements.txt      # flask + pyswmm
+│     └─ README.md
 ├─ Incoming Data/              # source KMLs, WPRs and reports (untouched)
 └─ README.md
 ```
@@ -280,7 +286,40 @@ python "Ghaziabad Digitization Tool\digitize_gzb.py" "...\Ghaziabad\DIgitization
 
 It uses `Manually\<DDMMYYYY>` when available and creates a review draft only for days without manual linework. A basemap check (`--basemap esri`) scores each line against imagery and writes `BMScore`, `Review`, a CSV and a preview image. See `Ghaziabad Digitization Tool\README.md`.
 
-### 4.4 Replace or add GIS layers
+### 4.4 Open the local SWMM test bench
+
+`tools/swmm_viewer` is a small local Flask + Leaflet app for opening a SWMM
+`.inp` model, drawing its network and running it with either **EPA SWMM 5.2.4**
+(pySWMM) or **OpenSWMM 6.0 alpha**. It was built for the Meerut
+Brahmapuri–Rithani models in `Incoming Data/Meerut/PySwmm Trial`.
+
+Double-click **`Run SWMM Viewer.bat`** in the repository root, or:
+
+```powershell
+tools\swmm_viewer\.venv\Scripts\python.exe tools\swmm_viewer\server.py
+```
+
+Then open <http://127.0.0.1:8765>. Use the **Engine** switch in the top bar to
+choose `5.2.4` or `6α`. The map animates node depth and link flow over the report
+steps; the Overview, Selection, Compare and Data tabs cover the system chart,
+selected object, scenario comparison and result tables. Each run works on a copy
+under `tools/swmm_viewer/runs`; source model files are never modified.
+
+SWMM 6 is optional and installed separately from the OpenSWMM GitHub release:
+
+```powershell
+tools\swmm_viewer\.venv\Scripts\python.exe tools\swmm_viewer\install_swmm6.py
+```
+
+The launcher attempts this automatically and falls back to SWMM 5 if the wheel is
+unavailable. See `tools/swmm_viewer/README.md` for the API and configuration
+options.
+
+The model folder defaults to `Incoming Data/Meerut/PySwmm Trial` and can be
+changed with the `SWMM_MODEL_ROOT` environment variable or by uploading an
+`.inp` in the browser.
+
+### 4.5 Replace or add GIS layers
 
 1. Put the new boundary / ward / drain / GCP / TBM / static-point files in a city folder under `Incoming Data`.
 2. Update the file paths near the top of `tools/build_data.py` (`OUTER_KML`, `BUFFER_KML`, `GCP_KML`, `WARD_KML`, `DRAIN_SHP`).
@@ -294,7 +333,7 @@ The Firozabad builder currently generates:
 - `wards` - real ward polygons from `Firozabad_70Wardwise_Map.kml`
 - `blocks` - real drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml`
 
-### 4.5 Add a new city with GIS data
+### 4.6 Add a new city with GIS data
 
 Use `data/layers/_template.js` as the starting point.
 
@@ -391,7 +430,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad drain shapefiles: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/`
 - Firozabad WPR: `Incoming Data/WPR _7to13/Firozbad_WPR_6Nov_to_12Nov.docx`
 - Firozabad TBM points: `Incoming Data/Firozabad/TBM/TBM_27Nov.kml`
-- Firozabad photos: `Incoming Data/Firozabad/Photos KML/FIROZABAD SITE IMAGES/Photos Firozabad/Photos_Firozabad_photos.kmz`
+- Firozabad photos: `Incoming Data/Firozabad/Photos KML/FIROZABAD SITE IMAGES/Photos Firozabad/Photos_Firozabad_photos.kmz`, `Incoming Data/Firozabad/PhotosKML/Photos_Firozabad_photos.kmz`
 - Firozabad DSM: `Incoming Data/Firozabad/DSM/Firozabad-44 N_DSM.tif`
 - Firozabad catchment boundary: `Incoming Data/Firozabad/Subcatchment_Outer Boundary_for_WatershedArea/Subcatchment_OuterBoundary.shp`
 - Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_Sub_Catchments/Firozabad_Sub_Catchments.shp`
