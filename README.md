@@ -146,7 +146,7 @@ The mapped drain lengths are **141.7 km primary**, **71.3 km secondary** and **4
 | Ward boundary | Real — 90 wards from `MEERUT_WARD _BOUNDARY_new.shp` |
 | Buffer boundary | Real - `Meerut_Survey Boundary.shp`, 188.82 sq km |
 | Catchment boundary | Real - `Catchment Boundary_50Ha.kml`, 295.99 sq km watershed area |
-| Drains surveyed | Real - `COMPLETE DRAINS TILL NOV 21.shp`; 2,567 mapped segments, 497.9 km |
+| Drains surveyed | Real - `COMPLETE DRAINS TILL NOV 30.shp`; 4,168 mapped segments, 620.3 km |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
 | Survey photos | Real - 887 compressed photos: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) |
@@ -155,7 +155,7 @@ The mapped drain lengths are **141.7 km primary**, **71.3 km secondary** and **4
 | Drone survey blocks | Not required for Meerut |
 | Ortho image | Not supplied for Meerut |
 
-WPR figures: primary 80.71 / 80 km (100%; the mapped alignment total is 85.59 km), secondary + tertiary 476.32 km, road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 74.7 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 21 Nov SHP brings the map to 2,567 segments / 497.9 km (primary 111.3 km, secondary 41.7 km, tertiary 11.9 km, unclassified 333.0 km).
+WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km), secondary + tertiary 540.76 km, road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 74.7 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 30 Nov SHP brings the map to 4,168 segments / 620.3 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 498.57 km).
 
 ### Ghaziabad layers
 
@@ -300,11 +300,12 @@ tools\swmm_viewer\.venv\Scripts\python.exe tools\swmm_viewer\server.py
 ```
 
 Then open <http://127.0.0.1:8765>. Use the **Engine** switch in the top bar to
-choose `5.2.4` or `6α`. The map animates node depth and link flow over the report
-steps; click any conduit for its HGL profile, and use the Overview, Selection,
-Compare and Data tabs for the system chart, selected object, scenario comparison
-and result tables. Each run works on a copy under `tools/swmm_viewer/runs`; source
-model files are never modified.
+choose `5.2.4`, `6α`, or `WASM` (OpenSWMM 6 runs in the browser). The map
+animates node depth and link flow over the report steps; click any conduit for
+its HGL profile, and use the Overview, Selection, Compare and Data tabs for the
+system chart, selected object, scenario comparison and result tables. Native runs
+work on a copy under `tools/swmm_viewer/runs`; source model files are never
+modified.
 
 SWMM 6 is optional and installed separately from the OpenSWMM GitHub release:
 

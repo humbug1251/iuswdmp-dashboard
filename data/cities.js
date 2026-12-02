@@ -316,8 +316,8 @@ window.DASHBOARD = {
       },
       "outfalls": 6,
       "surveyTeam": {
-        "base": 3,
-        "rovers": 4,
+        "base": 1,
+        "rovers": 2,
         "members": 7
       },
       "components": {
@@ -508,19 +508,19 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 80.71,
+          "done": 88.08,
           "planned": 80,
           "pct": 100.0,
           "unit": "km",
-          "note": "80.71 km cumulative alignment; 80 km target exceeded",
+          "note": "88.08 km cumulative alignment; 80 km target exceeded",
           "decimals": 2
         },
         "secondaryTertiary": {
-          "done": 476.32,
+          "done": 540.76,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary and tertiary drains through 26 Nov (+106.2 km this week); target not notified",
+          "note": "Combined secondary and tertiary drains through 30 Nov; target not notified",
           "decimals": 2
         },
         "static": {
@@ -545,17 +545,18 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 26 Nov 2026.",
+        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 30 Nov 2026.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
-        "Latest cumulative survey: primary 80.71 km (unchanged), secondary/tertiary 476.32 km (total 557.03 km), static 10 / 10; secondary addition this week is 106.2 km.",
-        "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 80.71 km.",
+        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 540.76 km (total 628.84 km), static 10 / 10.",
+        "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
         "DGPS deployment is 1 base and 6 rovers.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",
         "The 5 Nov primary layer contains 20 alignments and 74.7 km; the secondary/tertiary SHP has 189 secondary, 64 tertiary and 730 unclassified segments.",
         "The 26 Nov complete drains SHP contains 3,118 segments / 560.9 km raw and is a superset of the 21 Nov map layer (2,567 segments / 497.9 km); it adds 541 new segments / 62.4 km. The map layer has not yet been rebuilt from the 26 Nov file.",
-        "Outfalls identified: 5."
+        "Outfalls identified: 5.",
+        "Map drains use the 30 Nov complete SHP: 4,168 mapped segments / 620.3 km. Only tagged source layers carry a hierarchy, so most segments are shown as Unclassified."
       ],
       "gcpAvailable": false,
       "blocksAvailable": false,
