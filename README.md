@@ -50,7 +50,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Outer boundary | Real — from `Firozabad Nagar Nigam Boundary _Final.kml` |
 | Buffer boundary | Real — from `FIROZABAD BUFFER_AREA (42.6 Sq.kms).kml` |
 | Catchment boundary | Real — `Subcatchment_OuterBoundary.shp`, 109.33 sq km watershed area |
-| Subcatchments | Real — **1,040 WDT subcatchment polygons** (109.31 sq km, clipped to the catchment boundary); geometry simplified for display |
+| Subcatchments | Real — **223 subcatchment polygons** (112.34 sq km, 50Ha buffer set); 4 classes colour-coded: Subbasin_1–4 (renamed from WDT_1–4) |
 | GCP points | Real - 85 unique identifiable point geometries from `GCP_Firozabad(86_Points).kml` (WPR reports 86 completed) |
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
 | Drains surveyed | Real - 26 Nov PST SHPs plus 29–30 Nov additions; 10,509 mapped segments, 758.4 km |
@@ -439,7 +439,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad photos: `Incoming Data/Firozabad/Photos KML/FIROZABAD SITE IMAGES/Photos Firozabad/Photos_Firozabad_photos.kmz`, `Incoming Data/Firozabad/PhotosKML/Photos_Firozabad_photos.kmz`
 - Firozabad DSM: `Incoming Data/Firozabad/DSM/Firozabad-44 N_DSM.tif`
 - Firozabad catchment boundary: `Incoming Data/Firozabad/Subcatchment_Outer Boundary_for_WatershedArea/Subcatchment_OuterBoundary.shp`
-- Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_Sub_Catchments/Firozabad_Sub_Catchments.shp`
+- Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
 - Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`
 - Saharanpur WPR: `Incoming Data/WPR _7to13/SRE_WPR_Submission_06_Nov_to_12_Nov_2026 1.docx`
 - Saharanpur layers: `Incoming Data/Saharanpur/`
