@@ -123,6 +123,7 @@ The 26 Nov drain SHP (`Digitalised_SHP/26th_Nov/Conduits_till_Survey_26_Nov.shp`
 | Ward boundary | Real — 70 labelled ward polygons from the administrative KML |
 | Buffer boundary | Real - AOI KML, 100.39 sq km |
 | Catchment boundary | Real - `Moradabad_Model_Domain.shp`, 183.9 sq km model domain |
+| Subcatchments | Real — **328 subcatchment polygons** (145.73 sq km, clipped to the 183.9 sq km model domain); 13 tag classes: Sub-Basin1–12 and Unclassified |
 | Drains surveyed | Real — 19 Nov primary/secondary/tertiary SHPs; 2,099 mapped segments, 340.9 km |
 | GCP marked | Real — 202 unique KML points (WPR reports 206) |
 | TBM | 102 points from `TBM.kml`; all carry elevations from the KML (190.51–209.96 m); 3 repeat readings share one benchmark |
@@ -453,6 +454,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad layers: `Incoming Data/Moradabad/`
 - Moradabad static points: `Incoming Data/Moradabad/Static Points Moradabad/Static_Points.csv`
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`
+- Moradabad subcatchments: `Incoming Data/Moradabad/Subcatchments_Model_Classification/Moradabad_Catchment_R2.Subcatchments.shp` (file records UTM 43N but coordinates are UTM 44N)
 - Moradabad TBM: `Incoming Data/Moradabad/TBM Points/TBM.kml`
 - Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Compile_Survey_Data_till_26_11_2026.shp`
 - Moradabad photos: `Incoming Data/Moradabad/Photos_26 Update/2) SITE IMAGES/ALL IMAGES/ALL_IMAGES_photos.kmz`

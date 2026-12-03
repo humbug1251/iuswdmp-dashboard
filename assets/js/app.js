@@ -92,7 +92,20 @@
     'SubBasin-1': '#2563eb',
     'SubBasin-2': '#16a34a',
     'SubBasin-3': '#f59e0b',
-    'SubBasin-4': '#a855f7'
+    'SubBasin-4': '#a855f7',
+    'Sub-Basin1': '#2563eb',
+    'Sub-Basin2': '#16a34a',
+    'Sub-Basin3': '#f59e0b',
+    'Sub-Basin4': '#a855f7',
+    'Sub-Basin5': '#ef4444',
+    'Sub-Basin6': '#0ea5e9',
+    'Sub-Basin7': '#14b8a6',
+    'Sub-Basin8': '#f97316',
+    'Sub-Basin9': '#84cc16',
+    'Sub-Basin10': '#ec4899',
+    'Sub-Basin11': '#8b5cf6',
+    'Sub-Basin12': '#eab308',
+    Unclassified: '#94a3b8'
   };
 
   function subcatchmentTagColor(tag) {
@@ -788,7 +801,7 @@
         ${counts.catchment > 0 ? layerRow('catchment', 'Catchment Boundary', `${formatNumber(catchmentArea, 2)} sq km`, 'poly', '#7c3aed', '', true) : ''}
         ${counts.subcatchments > 0 ? layerRow('subcatchments', 'Subcatchments', `${formatNumber(counts.subcatchments, 0)} polygons · ${formatNumber(data.subcatchmentStats && data.subcatchmentStats.area_sqkm, 2)} sq km`, 'poly', '#facc15', '', true) : ''}
         ${counts.subcatchments > 0 && subcatchmentTags.size > 1 ? `<div class="layer-sublegend" aria-label="Subcatchment tags">
-          ${Array.from(subcatchmentTags).sort().map((tag) => `<span><i class="line-key" style="border-top-color:${subcatchmentTagColor(tag)}"></i>${escapeHtml(prettySubcatchmentTag(tag))}</span>`).join('')}
+          ${Array.from(subcatchmentTags).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((tag) => `<span><i class="line-key" style="border-top-color:${subcatchmentTagColor(tag)}"></i>${escapeHtml(prettySubcatchmentTag(tag))}</span>`).join('')}
         </div>` : ''}
       </div>
       <div class="layer-group">
