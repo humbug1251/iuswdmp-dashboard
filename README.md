@@ -149,7 +149,7 @@ The mapped drain lengths are **141.7 km primary**, **71.3 km secondary** and **4
 | Ward boundary | Real — 90 wards from `MEERUT_WARD _BOUNDARY_new.shp` |
 | Buffer boundary | Real - `Meerut_Survey Boundary.shp`, 188.82 sq km |
 | Catchment boundary | Real - `Meerut_Catchment Boundary 50Ha.kml`, 295.99 sq km watershed area |
-| Subcatchments | Real — **574 subcatchment polygons** (295.98 sq km, from the 50Ha KML); geometry simplified for display |
+| Subcatchments | Real - **574 subcatchment polygons** (295.98 sq km); 4 tagged classes (`TAG` 1–4), colour-coded |
 | Drains surveyed | Real - `COMPLETE DRAINS TILL NOV 30.shp`; 4,168 mapped segments, 620.3 km |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
@@ -464,6 +464,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Meerut WPR: `Incoming Data/WPR _7to13/Meerut_Weekly_Progress_Report_06Nov12Nov.docx`
 - Meerut layers and TBM/static points: `Incoming Data/Meerut/`, `Incoming Data/Meerut/Drain_Data_Digitised/Meerut Survey Progress_Til 12th Nov.kml`, `Incoming Data/Meerut/TBM_KML/TBM.kmz`
 - Meerut catchment boundary: `C:\Users\swaga\Downloads\Meerut_Catchment Boundary 50Ha.kml`
+- Meerut subcatchments: `Incoming Data/Meerut/Subcatchment_Classified/Meerut_Subcatchment 50Ha_Rendered/Meerut_Subcatchment 50Ha_Rendered.shp`
 - Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS_clean.csv`
 - Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Ghaziabad WPR: `Incoming Data/WPR _7to13/Ghaziabad_WPR_20261113.docx`
