@@ -787,6 +787,13 @@
     const subcatchmentTags = new Set((layers.subcatchments && layers.subcatchments.features ? layers.subcatchments.features : [])
       .map((feature) => feature.properties.tag)
       .filter(Boolean));
+    const subcatchmentTagColors = new Map();
+    for (const feature of (layers.subcatchments && layers.subcatchments.features ? layers.subcatchments.features : [])) {
+      const tag = feature.properties.tag;
+      if (tag && feature.properties.color && !subcatchmentTagColors.has(tag)) {
+        subcatchmentTagColors.set(tag, feature.properties.color);
+      }
+    }
     const wardFormat = data.wardSource === 'SHP' ? 'SHP' : 'KML';
     const gcpProgress = city.components && city.components.gcp ? city.components.gcp.done : null;
     const gcpCount = gcpProgress != null ? gcpProgress : counts.gcp;
@@ -801,7 +808,7 @@
         ${counts.catchment > 0 ? layerRow('catchment', 'Catchment Boundary', `${formatNumber(catchmentArea, 2)} sq km`, 'poly', '#7c3aed', '', true) : ''}
         ${counts.subcatchments > 0 ? layerRow('subcatchments', 'Subcatchments', `${formatNumber(counts.subcatchments, 0)} polygons · ${formatNumber(data.subcatchmentStats && data.subcatchmentStats.area_sqkm, 2)} sq km`, 'poly', '#facc15', '', true) : ''}
         ${counts.subcatchments > 0 && subcatchmentTags.size > 1 ? `<div class="layer-sublegend" aria-label="Subcatchment tags">
-          ${Array.from(subcatchmentTags).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((tag) => `<span><i class="line-key" style="border-top-color:${subcatchmentTagColor(tag)}"></i>${escapeHtml(prettySubcatchmentTag(tag))}</span>`).join('')}
+          ${Array.from(subcatchmentTags).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((tag) => `<span><i class="line-key" style="border-top-color:${subcatchmentTagColors.get(tag) || subcatchmentTagColor(tag)}"></i>${escapeHtml(prettySubcatchmentTag(tag))}</span>`).join('')}
         </div>` : ''}
       </div>
       <div class="layer-group">
@@ -1212,7 +1219,7 @@
         pane: 'subcatchmentsPane',
         renderer: L.canvas({ pane: 'subcatchmentsPane', padding: 0.5 }),
         style: (feature) => {
-          const color = subcatchmentTagColor(feature.properties.tag);
+          const color = feature.properties.color || subcatchmentTagColor(feature.properties.tag);
           return {
             color,
             weight: 1.6,
@@ -1225,6 +1232,7 @@
         onEachFeature: (feature, layer) => {
           const props = feature.properties;
           layer.bindPopup(popupCard('Subcatchment', props.name, [
+            ['Catchment', props.tag || '—'],
             ['Area', formatNumber(props.area_sqkm != null ? props.area_sqkm * 100 : null, 1) + ' ha'],
             ['Outlet', props.outlet || '—'],
             ['Slope', props.slope_pct != null ? formatNumber(props.slope_pct, 2) + '%' : '—'],
