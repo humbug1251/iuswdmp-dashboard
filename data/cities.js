@@ -615,11 +615,11 @@ window.DASHBOARD = {
           "unit": "km"
         },
         "secondaryTertiary": {
-          "done": 472.81,
+          "done": 595,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary + tertiary length through 30 Nov; target not notified",
+          "note": "Combined secondary + tertiary length; target not notified",
           "decimals": 2
         },
         "road": {
@@ -674,10 +674,10 @@ window.DASHBOARD = {
         "Overall progress is the simple average of the available component percentages (primary drains, road survey, static points and LiDAR).",
         "City area is 225 sq km as per the RFP and 170.97 sq km as per the supplied outer boundary.",
         "Outfalls identified: Shahberi, Raj Nagar Extension, Hindon Ghat and Hindon cut to Yamuna.",
-        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 472.81 km (311.25 to 19 Nov + 31.1 on 25 Nov + 27.2 on 26 Nov + 40.55 on 27 Nov + 15.43 on 28 Nov + 23.3059 on 29 Nov + 23.971 on 30 Nov), static 6 / 6.",
+        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 595 km, static 6 / 6.",
         "Primary invert-level survey added 11 km this week; cumulative with invert levels is 171.5 km.",
         "Current DGPS deployment is 3 base and 8 rovers with 11 team members.",
-        "The WPR showed 239.97 km cumulative secondary/tertiary to 12 Nov and 311.25 km to 19 Nov; the 25 Nov (31.1 km), 26 Nov (27.2 km), 27 Nov (40.55 km), 28 Nov (15.43 km), 29 Nov (23.3059 km) and 30 Nov (23.971 km) digitized additions bring the cumulative to 472.81 km.",
+        "Secondary/tertiary cumulative length updated to 595 km.",
         "Drain progress adds the 25 Nov (31.1 km) and 26 Nov (27.2 km) digitized lengths to the previous cumulative; new daily segments remain unclassified in the source SHPs.",
         "The supplied outer boundary and 100-ward SHP are used for the map; no buffer or AOI layer was supplied.",
         "Static points are mapped from the supplied six-point SHP, with elevations from the main control-point CSV. The KMZ contains Static Point 8 only and is included in the SHP.",
