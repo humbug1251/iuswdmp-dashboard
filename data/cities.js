@@ -293,7 +293,8 @@ window.DASHBOARD = {
       "blocksAvailable": true,
       "layersAvailable": true,
       "layerKey": "shahjahanpur",
-      "overall": 86.7
+      "overall": 86.7,
+      "outerLabel": "Survey Boundary"
     },
     {
       "id": "saharanpur",

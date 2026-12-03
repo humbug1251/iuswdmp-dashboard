@@ -746,7 +746,7 @@
         <div class="layer-group">
           <p class="layer-group-title">Boundaries</p>
           ${layerRow('wards', 'Ward Boundary', 'No data received', 'poly', '#a16207', '', false)}
-          ${layerRow('outer', 'Outer Boundary', 'No data received', 'poly', '#0b1f2a', '', false)}
+          ${layerRow('outer', city.outerLabel || 'Outer Boundary', 'No data received', 'poly', '#0b1f2a', '', false)}
           ${layerRow('buffer', 'Buffer Area', 'No data received', 'poly', '#c77d2a', '', false)}
         </div>
         <div class="layer-group">
@@ -796,7 +796,7 @@
       <div class="layer-group">
         <p class="layer-group-title">Boundaries</p>
         ${layerRow('wards', 'Ward Boundary', `${formatNumber(counts.wards, 0)} wards · ${wardFormat}`, 'poly', '#a16207', '', counts.wards > 0)}
-        ${layerRow('outer', 'Outer Boundary', `${formatNumber(outerArea, 2)} sq km`, 'poly', '#0b1f2a', '', counts.outer > 0)}
+        ${layerRow('outer', city.outerLabel || 'Outer Boundary', `${formatNumber(outerArea, 2)} sq km`, 'poly', '#0b1f2a', '', counts.outer > 0)}
         ${counts.buffer > 0 ? layerRow('buffer', 'Buffer Area', `${formatNumber(bufferArea, 2)} sq km`, 'poly', '#c77d2a', '', true) : ''}
         ${counts.catchment > 0 ? layerRow('catchment', 'Catchment Boundary', `${formatNumber(catchmentArea, 2)} sq km`, 'poly', '#7c3aed', '', true) : ''}
         ${counts.subcatchments > 0 ? layerRow('subcatchments', 'Subcatchments', `${formatNumber(counts.subcatchments, 0)} polygons · ${formatNumber(data.subcatchmentStats && data.subcatchmentStats.area_sqkm, 2)} sq km`, 'poly', '#facc15', '', true) : ''}
@@ -1144,6 +1144,7 @@
 
   function buildOverlays(map, data) {
     const layers = data.layers;
+    const outerLabel = data.outerLabel || 'Nagar Nigam outer boundary';
 
     const buffer = L.geoJSON(layers.buffer, {
       pane: 'bufferPane',
@@ -1175,8 +1176,8 @@
         className: 'boundary-line outer-line'
       },
       onEachFeature: (feature, layer) => {
-        layer.bindTooltip('Nagar Nigam outer boundary', { sticky: true, direction: 'top', className: 'map-tip' });
-        layer.bindPopup(popupCard('Boundary', 'Nagar Nigam outer boundary', [
+        layer.bindTooltip(outerLabel, { sticky: true, direction: 'top', className: 'map-tip' });
+        layer.bindPopup(popupCard('Boundary', outerLabel, [
           ['Area', formatNumber(feature.properties.area_sqkm, 2) + ' sq km'],
           ['Source', feature.properties.source]
         ], feature.properties.source));

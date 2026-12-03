@@ -74,7 +74,7 @@ The photo layer contains **1,497 geotagged photos** from two sources: 1,079 from
 
 | Layer | Status |
 |---|---|
-| Outer boundary | Real — KML, 56.46 sq km |
+| Survey boundary | Real — KML, 56.46 sq km |
 | Ward boundary | Real — 60 wards from `60_Wards_New_Ward_Boundary.kml` |
 | Buffer boundary | Not supplied |
 | Drains surveyed | Real - `SURVEY CLASSIFICATION 27.11.26.shp`, 5,385 mapped segments, 474.4 km |
