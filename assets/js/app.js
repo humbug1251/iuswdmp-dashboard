@@ -88,7 +88,11 @@
     Dhamola_River_Catchment: '#16a34a',
     Paondhoi_River_Catchment: '#f59e0b',
     Open_Field_Catchment: '#a855f7',
-    WDT: '#facc15'
+    WDT: '#facc15',
+    'SubBasin-1': '#2563eb',
+    'SubBasin-2': '#16a34a',
+    'SubBasin-3': '#f59e0b',
+    'SubBasin-4': '#a855f7'
   };
 
   function subcatchmentTagColor(tag) {

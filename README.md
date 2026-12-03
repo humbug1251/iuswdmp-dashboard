@@ -166,7 +166,7 @@ WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km
 | Ward boundary | Real - 100 wards from `GZD_Wards_100.shp` |
 | Buffer boundary | Not supplied |
 | Catchment boundary | Real - `GZB_Subcatchment_Boundary_1.shp`, 780.98 sq km watershed area |
-| Subcatchments | Real — **1,515 WDT subcatchment polygons** (780.97 sq km, clipped to the catchment boundary); geometry simplified for display |
+| Subcatchments | Real — **1,515 subcatchment polygons** (780.97 sq km, clipped to the catchment boundary); 5 tag classes colour-coded: SubBasin-1, SubBasin-2, SubBasin-3, SubBasin-4 and WDT |
 | WDT channels | Real — **2,410 channel lines** (2,317.19 km, clipped to the catchment boundary); geometry simplified for display |
 | Drains surveyed | Real - 29 Oct KMZ plus 30 Oct-5 Nov, 6-12 Nov, 13-19 Nov, 20-23 Nov, 24 Nov, 27 Nov, 28 Nov, 29 Nov and 30 Nov SHPs; 5,101 mapped segments, 554.8 km |
 | TBM | Real — 22 points from `Ghaziabad_Most_22_TBMs.csv`; TBM 6 is a CAD/grid point, the rest are RTK fixes |
@@ -465,7 +465,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Ghaziabad WPR: `Incoming Data/WPR _7to13/Ghaziabad_WPR_20261113.docx`
 - Ghaziabad layers: `Incoming Data/Ghaziabad/Boundary Shapefiles/`, `Incoming Data/Ghaziabad/Digitized Drains/`
 - Ghaziabad catchment boundary: `Incoming Data/Ghaziabad/Subcatchment_Boundary/GZB_Subcatchment_Boundary_1.shp`
-- Ghaziabad subcatchments and WDT channels: `Incoming Data/Ghaziabad/Subcatchments_GZB/Subcatchments.shp`, `Incoming Data/Ghaziabad/WDT Channels (GZB)/WDT Channels.shp`
+- Ghaziabad subcatchments and WDT channels: `Incoming Data/Ghaziabad/New Catchment/GZB/Subcatchments.shp`, `Incoming Data/Ghaziabad/WDT Channels (GZB)/WDT Channels.shp`
 - Ghaziabad photos: `Incoming Data/Ghaziabad/Photos/Photos_photos.kmz`, `Incoming Data/Ghaziabad/KMZ_Photos/KMZ_Photos/Ghaziabad_Photos_WithCoordinates.kmz`, `Incoming Data/Ghaziabad/Photos/20-22/20-22_photos.kmz`
 - Ghaziabad DGPS survey points: `Incoming Data/Ghaziabad/DGPS_Update/Survey_Points.shp`
 - Ghaziabad static points: `Incoming Data/Ghaziabad/Static Points/`
