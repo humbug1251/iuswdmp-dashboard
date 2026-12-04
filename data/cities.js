@@ -3,9 +3,9 @@ window.DASHBOARD = {
     "project": "Survey, Collection of Data, Preparation of Integrated Urban Storm Water Drainage Master Plan (IUSWDMP)",
     "shortProject": "IUSWDMP Progress",
     "state": "Uttar Pradesh",
-    "generated": "2026-11-27",
-    "latestReport": "21-27 Nov 2026",
-    "latestReportDate": "2026-11-27",
+    "generated": "2026-12-04",
+    "latestReport": "27 Nov – 4 Dec 2026",
+    "latestReportDate": "2026-12-04",
     "overallMethod": "Simple average of the available component percentages: primary drain, road survey, GCP or static points where reported, and LiDAR. Secondary/tertiary components are excluded where a target has not been notified.",
     "basemaps": "OSM Streets and Esri World Imagery",
     "dataNotes": [
@@ -17,7 +17,7 @@ window.DASHBOARD = {
       "Meerut GIS layers are derived from the supplied boundaries, wards, drains and TBM.kmz; no GCP points or drone blocks are reported.",
       "Ghaziabad GIS layers are derived from the supplied outer boundary, 100-ward SHP, 29 Oct drain KMZ with the 5 Nov weekly SHP, six-point static SHP and 22-point TBM CSV; no buffer or drone-block layers were supplied.",
       "Shahjahanpur GIS layers are derived from the supplied boundary, 60-ward KML, drain KML, GCP KML, SP+TBM KML and drone-block KML.",
-      "Progress numbers are taken from the latest WPR period, 21–27 Nov 2026."
+      "Progress numbers are taken from the latest WPR period, 27 Nov – 4 Dec 2026."
     ]
   },
   "cities": [
@@ -32,9 +32,9 @@ window.DASHBOARD = {
       ],
       "status": "reporting",
       "statusLabel": "Reporting",
-      "reportPeriod": "21–27 Nov 2026",
-      "reportIssued": "2026-11-27",
-      "reportDate": "2026-11-27",
+      "reportPeriod": "27 Nov – 4 Dec 2026",
+      "reportIssued": "2026-12-04",
+      "reportDate": "2026-12-04",
       "area": {
         "rfp": 35.49,
         "kml": 35.08,
@@ -155,7 +155,7 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026. Latest cumulative survey to 3 Dec: primary 72.244 km, secondary + tertiary 643.042 km, total 715.286 km; road 388.715 km.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026. Latest cumulative survey to 3 Dec: primary 72.244 km, secondary + tertiary 643.042 km, total 715.286 km; road 388.715 km.",
         "Overall progress is the simple average of primary drains, road survey, GCP marking and LiDAR acquisition percentages.",
         "The primary-drain target (40.7 km) is tentative and based on OSM; the surveyed length includes extensions to outfalls.",
         "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The latest cumulative split is secondary 51.85 km and tertiary 591.192 km (643.042 km combined).",
@@ -183,9 +183,9 @@ window.DASHBOARD = {
       ],
       "status": "reporting",
       "statusLabel": "Reporting",
-      "reportPeriod": "21–27 Nov 2026",
-      "reportIssued": "2026-11-27",
-      "reportDate": "2026-11-27",
+      "reportPeriod": "27 Nov – 4 Dec 2026",
+      "reportIssued": "2026-12-04",
+      "reportDate": "2026-12-04",
       "area": {
         "rfp": 56.24,
         "kml": 56.46,
@@ -278,7 +278,7 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 4 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 4 Dec 2026.",
         "City area is 56.24 sq km as per the RFP and 40.1 sq km as per the ward KML; the supplied outer boundary measures 56.46 sq km.",
         "Latest cumulative survey: primary 34.652 km, secondary/tertiary 469.2796 km (total 503.9316 km), road 367 km, GCP 77 / 77, static 5 / 5.",
         "The 4 Dec survey classification SHP contains 5,779 features and 508.4 km: primary 34.652 km, secondary 57.058 km, tertiary 412.2216 km; 8 canal/road/other segments (4.6 km) are unclassified.",
@@ -307,9 +307,9 @@ window.DASHBOARD = {
       ],
       "status": "reporting",
       "statusLabel": "Reporting",
-      "reportPeriod": "21–27 Nov 2026",
-      "reportIssued": "2026-11-27",
-      "reportDate": "2026-11-27",
+      "reportPeriod": "27 Nov – 4 Dec 2026",
+      "reportIssued": "2026-12-04",
+      "reportDate": "2026-12-04",
       "area": {
         "rfp": 73.7,
         "kml": 80.544,
@@ -374,7 +374,7 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 3 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 3 Dec 2026.",
         "City area is 73.7 sq km as per the RFP and 80.544 sq km as per the WPR KML.",
         "WPR cumulative survey: primary 14.55 km, secondary 18.47 km, tertiary 264.99 km (secondary + tertiary 283.46 km), road 173.119 km, GCP 182 / 182, static 5 / 5, river 22.38 km.",
         "LiDAR acquisition covered 90 sq km; a 10 sq km jail area is excluded as a restricted area.",
@@ -400,9 +400,9 @@ window.DASHBOARD = {
       ],
       "status": "reporting",
       "statusLabel": "Reporting",
-      "reportPeriod": "21–27 Nov 2026",
-      "reportIssued": "2026-11-27",
-      "reportDate": "2026-11-27",
+      "reportPeriod": "27 Nov – 4 Dec 2026",
+      "reportIssued": "2026-12-04",
+      "reportDate": "2026-12-04",
       "area": {
         "rfp": 85.2,
         "kml": 64.52,
@@ -465,7 +465,7 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 4 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 4 Dec 2026.",
         "City area is 85.2 sq km as per the RFP and 64.52 sq km as per the Nagar Nigam KML.",
         "Latest cumulative survey: primary 148 km, secondary 117.96 km, tertiary 206 km (total 471.96 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
         "Drain progress uses the 4 Dec classified SHPs: primary 148 km, secondary 117.96 km and tertiary 206 km (471.96 km total). The map layer is built from the same SHPs: 3,593 mapped segments / 467.32 km.",
@@ -491,9 +491,9 @@ window.DASHBOARD = {
       ],
       "status": "reporting",
       "statusLabel": "Reporting",
-      "reportPeriod": "21–27 Nov 2026",
-      "reportIssued": "2026-11-27",
-      "reportDate": "2026-11-27",
+      "reportPeriod": "27 Nov – 4 Dec 2026",
+      "reportIssued": "2026-12-04",
+      "reportDate": "2026-12-04",
       "area": {
         "rfp": 141.94,
         "kml": 143.83,
@@ -547,7 +547,7 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 3 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 3 Dec 2026.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
         "Latest cumulative survey: primary 88.08 km, secondary/tertiary 580.737 km (total 668.817 km), static 10 / 10.",
         "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
@@ -577,9 +577,9 @@ window.DASHBOARD = {
       ],
       "status": "reporting",
       "statusLabel": "Reporting",
-      "reportPeriod": "21–27 Nov 2026",
-      "reportIssued": "2026-11-27",
-      "reportDate": "2026-11-27",
+      "reportPeriod": "27 Nov – 4 Dec 2026",
+      "reportIssued": "2026-12-04",
+      "reportDate": "2026-12-04",
       "area": {
         "rfp": 225,
         "kml": 170.97,
@@ -670,7 +670,7 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 3 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 3 Dec 2026.",
         "Overall progress is the simple average of the available component percentages (primary drains, road survey, static points and LiDAR).",
         "City area is 225 sq km as per the RFP and 170.97 sq km as per the supplied outer boundary.",
         "Outfalls identified: Shahberi, Raj Nagar Extension, Hindon Ghat and Hindon cut to Yamuna.",
