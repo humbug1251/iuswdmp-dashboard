@@ -160,7 +160,7 @@ window.DASHBOARD = {
         "The primary-drain target (40.7 km) is tentative and based on OSM; the surveyed length includes extensions to outfalls.",
         "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The latest cumulative split is secondary 51.85 km and tertiary 591.192 km (643.042 km combined).",
         "Drain progress uses the latest 3 Dec PST update: primary 72.244 km and secondary + tertiary 643.042 km (715.286 km total).",
-        "Map drains use the 26 Nov PST SHPs plus 29–30 Nov additions: 10,509 mapped segments and 758.4 km (primary 73.66 km, secondary 54.41 km, tertiary 630.28 km). The 3 Dec PST files were used for progress only; their secondary/tertiary layers are partial and were not used to replace the map.",
+        "Map drains use the 3 Dec PST update: 11,442 mapped segments and 822.81 km (primary 120.71 km, secondary 55.02 km, tertiary 647.09 km). The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains.",
         "The road target is 758 km in the latest detail table; the summary table states 740 km.",
         "Ward-boundary verification by Nagar Nigam is pending.",
         "The supplied 70-ward KML labels two polygons as Ward 43 and omits Ward 42; the larger 0.889 sq km polygon was relabelled Ward 42 Ram Nagar, matching the WPR, to complete the 1–70 sequence.",

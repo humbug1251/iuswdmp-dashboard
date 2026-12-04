@@ -53,7 +53,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Subcatchments | Real — **223 subcatchment polygons** (112.34 sq km, 50Ha buffer set); 4 classes colour-coded: Subbasin_1–4 (renamed from WDT_1–4) |
 | GCP points | Real - 85 unique identifiable point geometries from `GCP_Firozabad(86_Points).kml` (WPR reports 86 completed) |
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
-| Drains surveyed | Real - 26 Nov PST SHPs plus 29–30 Nov additions; 10,509 mapped segments, 758.4 km |
+| Drains surveyed | Real - 3 Dec PST primary/secondary/tertiary update; 11,442 mapped segments, 822.81 km |
 | Ward boundary | Real - 70 ward polygons from `Firozabad_70Wardwise_Map.kml` |
 | Drone survey blocks | Real - 10 drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml` |
 | Survey photos | Real - 1,796 compressed photos: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) + 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026) + 299 new from the Nov 2026 `Photos_Firozabad_photos.kmz` (13–21 Nov + 1 Dec; 113 duplicates removed) |
@@ -64,9 +64,9 @@ The basemap will not load without an internet connection, but the layer controls
 
 All Firozabad layers now come from the supplied survey data.
 
-Latest cumulative survey (3 Dec 2026): primary 72.244 km, secondary 51.85 km, tertiary 591.192 km (643.042 km combined; total 715.286 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km. The 3 Dec PST files were used for progress; the map remains the 26 Nov PST plus 29–30 Nov additions because the new secondary/tertiary files are partial.
+Latest cumulative survey (3 Dec 2026): primary 72.244 km, secondary 51.85 km, tertiary 591.192 km (643.042 km combined; total 715.286 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
 
-The map now uses the 26 Nov PST SHPs plus 29–30 Nov additions: **10,509 mapped segments / 758.4 km**, with primary 73.66 km, secondary 54.41 km and tertiary 630.28 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
+The map now uses the 3 Dec PST update: **11,442 mapped segments / 822.81 km**, with primary 120.71 km, secondary 55.02 km and tertiary 647.09 km. The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains. Map totals are higher than progress because the SHPs include all digitized and outfall-extension geometry.
 
 The photo layer contains **1,497 geotagged photos** from two sources: 1,079 from `Firozabad_Survey_Photos.kmz` (25 Sep–05 Oct 2026) and 418 from `Photos_Firozabad_photos.kmz` (15–30 Oct 2026). Date ranges do not overlap and no duplicate images were detected.
 
@@ -434,7 +434,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad control points: `Incoming Data/Firozabad/GCP's and Static Points/GCP_Firozabad(86_Points).kml`
 - Firozabad drone flight blocks: `Incoming Data/Firozabad/Drone_Survey_Flight_Blocks/Drone_Flight_Blocks_Firozabad.kml`
 - Firozabad drain shapefiles: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/`
-- Firozabad 3 Dec PST progress: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/PST_till_3Dec/`
+- Firozabad 3 Dec PST layers: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/PST_till_3Dec/`
 - Firozabad WPR: `Incoming Data/WPR _7to13/Firozbad_WPR_6Nov_to_12Nov.docx`
 - Firozabad TBM points: `Incoming Data/Firozabad/TBM/TBM_27Nov.kml`
 - Firozabad photos: `Incoming Data/Firozabad/Photos KML/FIROZABAD SITE IMAGES/Photos Firozabad/Photos_Firozabad_photos.kmz`, `Incoming Data/Firozabad/PhotosKML/Photos_Firozabad_photos.kmz`
