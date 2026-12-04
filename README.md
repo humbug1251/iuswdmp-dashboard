@@ -36,9 +36,9 @@ The basemap will not load without an internet connection, but the layer controls
 |---|---|---|---|---|
 | Firozabad | 21–27 Nov 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real primary/secondary/tertiary drain shapefiles with tertiary up to 12 Nov; real drone flight-block KML |
 | Shahjahanpur | 21–27 Nov 2026 | Yes | 86.7% | Real outer boundary, 60 wards, classified drain KML, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
-| Saharanpur | 21–27 Nov 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 26 Nov conduits, GCP, TBM and drone blocks; ortho and DSM included |
+| Saharanpur | 21–27 Nov 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 3 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 21–27 Nov 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 13 Nov primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
-| Meerut | 21–27 Nov 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 5 Nov primary/secondary drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
+| Meerut | 21–27 Nov 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 3 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
 | Ghaziabad | 21–27 Nov 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 12 Nov drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
 > The official spelling **Shahjahanpur** is used (the source folder is also `Shahjahanpur`).
@@ -102,7 +102,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Ward boundary | Real — 70 wards from `Saharanpur_Wards.kml` |
 | Buffer boundary | Real — `AOI.kml`, 100.2 sq km |
 | Catchment boundary | Real - `SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`, 690.37 sq km subcatchment model domain |
-| Drains surveyed | Real - `Conduits_till_Survey_26_Nov.shp`, 8,602 mapped segments, 278.5 km |
+| Drains surveyed | Real - `Conduits_till_Survey_03_NDec.shp`, 10,195 mapped segments, 325.83 km |
 | Subcatchments | Real — **1,135 WDT subcatchment polygons** (690.38 sq km, clipped to the outer boundary); 5 tag classes colour-coded: Nagdeo River, Dhamola River, Paondhoi River, Open Field and WDT |
 | WDT channels | Real — **1,783 channel lines** (2,058.2 km, clipped to the outer boundary); geometry simplified for display |
 | GCP marked | Real — 181 mapped points from 182 KML placemarks (WPR reports 182 completed) |
@@ -113,9 +113,9 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Drone survey blocks | Real — 14 merged flight-plan polygons |
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
 
-The WPR reports 14.6 km primary drains, 17.8 km secondary, 221.03 km tertiary (238.83 km combined), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
+The latest cumulative survey (3 Dec) reports 14.55 km primary drains, 18.47 km secondary, 264.99 km tertiary (283.46 km combined), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
 
-The 26 Nov drain SHP (`Digitalised_SHP/26th_Nov/Conduits_till_Survey_26_Nov.shp`) contains **8,671 source segments / 280.22 km**. After removing duplicate and zero-length geometry, **8,602 segments / 278.5 km** are mapped: primary 13.6 km, secondary 18.9 km, tertiary 219.4 km, natural streams 22.7 km and unclassified/canal 4.0 km. Classification comes from the SHP's `DRAIN_CLAS` field; one segment with no class is mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The map primary geometry (13.57 km) is close to the WPR's 14.6 km; the WPR's secondary 17.8 km and tertiary 221.03 km are reported separately from this till-26-Nov geometry.
+The 3 Dec drain SHP (`Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`) contains **10,267 source segments / 329.31 km**. After removing duplicate geometry, **10,195 segments / 325.83 km** are mapped: primary 14.51 km, secondary 18.25 km, tertiary 263.40 km, natural streams 22.69 km and unclassified/canal 6.97 km. Classification comes from the SHP's `DRAIN_CLAS` field; 10 unclassified and 126 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The map primary geometry (14.51 km) is close to the reported 14.55 km; the reported secondary 18.47 km and tertiary 264.99 km are slightly higher than this cleaned geometry.
 
 ### Moradabad layers
 
@@ -150,7 +150,7 @@ The mapped drain lengths are **141.7 km primary**, **71.3 km secondary** and **4
 | Buffer boundary | Real - `Meerut_Survey Boundary.shp`, 188.82 sq km |
 | Catchment boundary | Real - union of the 787 subcatchments in `Meerut_Subcatchments 50Ha.shp`, **400.94 sq km** |
 | Subcatchments | Real - **787 subcatchment polygons** (400.94 sq km); two tagged classes from `TAG` (`meerut` → Meerut, and `1`), colour-coded |
-| Drains surveyed | Real - `COMPLETE DRAINS TILL NOV 30.shp`; 4,168 mapped segments, 620.3 km |
+| Drains surveyed | Real - `COMPLETE DRAINS TILL DEC 3.shp`; 5,009 mapped segments, 661.09 km |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
 | Survey photos | Real - 887 compressed photos: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) |
@@ -159,7 +159,7 @@ The mapped drain lengths are **141.7 km primary**, **71.3 km secondary** and **4
 | Drone survey blocks | Not required for Meerut |
 | Ortho image | Not supplied for Meerut |
 
-WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km), secondary + tertiary 540.76 km, road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 74.7 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 30 Nov SHP brings the map to 4,168 segments / 620.3 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 498.57 km).
+WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km), secondary + tertiary 580.737 km, road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 74.7 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 3 Dec SHP brings the map to 5,009 segments / 661.09 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 539.34 km; 8 blank geometries skipped).
 
 ### Ghaziabad layers
 
@@ -447,7 +447,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur photos: `Incoming Data/Saharanpur/Photos KML/Saharanpur_Combined_photos.kmz`
 - Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/All_Survey_Data.shp`
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
-- Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/26th_Nov/Conduits_till_Survey_26_Nov.shp`
+- Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 - Saharanpur subcatchments: `Incoming Data/Saharanpur/Subcatchments_1/SRE_DEM_10m_60Ha_Submodel_Subcatchments.shp`
 - Saharanpur WDT channels: `Incoming Data/Saharanpur/WDT Channels/WDT Channels.shp`
 - Saharanpur catchment boundary: `Incoming Data/Saharanpur/Catchment Outer Boundary/SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`
@@ -463,6 +463,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad ortho: `Incoming Data/Moradabad/ORI/Downscaled_ORI.tif`
 - Meerut WPR: `Incoming Data/WPR _7to13/Meerut_Weekly_Progress_Report_06Nov12Nov.docx`
 - Meerut layers and TBM/static points: `Incoming Data/Meerut/`, `Incoming Data/Meerut/Drain_Data_Digitised/Meerut Survey Progress_Til 12th Nov.kml`, `Incoming Data/Meerut/TBM_KML/TBM.kmz`
+- Meerut drains: `Incoming Data/Meerut/Drain_Data_Digitised/COMPLETE DRAINS TILL DEC 3/COMPLETE DRAINS TILL DEC 3.shp`
 - Meerut catchment boundary and subcatchments: `Incoming Data/Moradabad/Meerut_Subcatchments 50Ha/Meerut_Subcatchments 50Ha.shp`
 - Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS_clean.csv`
 - Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`
