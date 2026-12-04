@@ -615,12 +615,12 @@ window.DASHBOARD = {
           "unit": "km"
         },
         "secondaryTertiary": {
-          "done": 595,
+          "done": 624.1,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary + tertiary length; target not notified",
-          "decimals": 2
+          "note": "Combined secondary + tertiary length through 3 Dec; target not notified",
+          "decimals": 1
         },
         "road": {
           "done": 327.88,
@@ -670,15 +670,15 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026.",
+        "Latest WPR period: 21–27 Nov 2026; drain totals updated to 3 Dec 2026.",
         "Overall progress is the simple average of the available component percentages (primary drains, road survey, static points and LiDAR).",
         "City area is 225 sq km as per the RFP and 170.97 sq km as per the supplied outer boundary.",
         "Outfalls identified: Shahberi, Raj Nagar Extension, Hindon Ghat and Hindon cut to Yamuna.",
-        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 595 km, static 6 / 6.",
+        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 624.1 km, static 6 / 6.",
         "Primary invert-level survey added 11 km this week; cumulative with invert levels is 171.5 km.",
         "Current DGPS deployment is 3 base and 8 rovers with 11 team members.",
-        "Secondary/tertiary cumulative length updated to 595 km.",
-        "Drain progress adds the 25 Nov (31.1 km) and 26 Nov (27.2 km) digitized lengths to the previous cumulative; new daily segments remain unclassified in the source SHPs.",
+        "Secondary/tertiary cumulative length updated to 624.1 km after adding 29.1 km of tertiary network on 1–3 Dec.",
+        "Drain progress adds the 25 Nov (31.1 km), 26 Nov (27.2 km) and 1–3 Dec (29.1 km tertiary) digitized lengths; new daily segments remain unclassified in the source SHPs. The map layer now contains 5,466 segments / 615.56 km.",
         "The supplied outer boundary and 100-ward SHP are used for the map; no buffer or AOI layer was supplied.",
         "Static points are mapped from the supplied six-point SHP, with elevations from the main control-point CSV. The KMZ contains Static Point 8 only and is included in the SHP.",
         "TBM layer contains 22 benchmarks from Ghaziabad_Most_22_TBMs.csv; TBM 6 is a CAD/grid point and the rest are RTK fixes.",
