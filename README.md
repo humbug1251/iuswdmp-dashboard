@@ -43,6 +43,18 @@ The basemap will not load without an internet connection, but the layer controls
 
 > The official spelling **Shahjahanpur** is used (the source folder is also `Shahjahanpur`).
 
+### Access control
+
+The dashboard is gated by a client-side password screen (`assets/js/auth.js`). Passwords are stored as PBKDF2-SHA256 hashes, never as plain text.
+
+- **Super admin** — all six cities, all summaries, and the full coverage map.
+- **City users** — scoped summary totals, only the assigned city or cities active, and only that city’s layer file loaded.
+- Other city cards are blurred and locked; direct URLs to unassigned cities return to the scoped landing page.
+- Sessions use `sessionStorage`, expire after 12 hours, and can be ended with **Logout**.
+- City assignments: Shahjahanpur; Meerut + Ghaziabad (shared password); Saharanpur; Firozabad; Moradabad (two passwords).
+
+> **Security note:** this is a static Render site. The gate controls the UI and limits which layer files are requested, but the underlying data files remain publicly fetchable by a technical user. For confidential deployment, move the site behind server-side authentication.
+
 ### What is real vs illustrative
 
 | Layer | Firozabad status |
@@ -194,6 +206,7 @@ Dashboard-UP/
 ├─ assets/
 │  ├─ css/app.css              # all styles, responsive layout
 │  ├─ js/app.js                # routing, rendering, Leaflet maps
+│  ├─ js/auth.js               # password gate, roles and session handling
 │  ├─ fonts/                   # local Manrope + IBM Plex Mono
 │  └─ vendor/leaflet/          # local Leaflet 1.9.4
 ├─ data/

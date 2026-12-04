@@ -2,7 +2,15 @@
   'use strict';
 
   const DATA = window.DASHBOARD;
-  const CITY_LAYERS = window.CITY_LAYERS || {};
+  window.CITY_LAYERS = window.CITY_LAYERS || {};
+  const CITY_LAYERS = window.CITY_LAYERS;
+  const AUTH = window.IUSWDMP_AUTH;
+  const APP_SCRIPT = document.currentScript;
+  const APP_VERSION = APP_SCRIPT && APP_SCRIPT.src
+    ? new URL(APP_SCRIPT.src, window.location.href).searchParams.get('v') || ''
+    : '';
+  let session = null;
+  let eventsWired = false;
 
   const BASEMAPS = {
     streets: {
@@ -175,16 +183,165 @@
   /* App setup                                                              */
   /* ---------------------------------------------------------------------- */
 
-  function init() {
+  function allowedCityIds() {
+    if (!session) return [];
+    if (session.role === 'admin' || (session.cities || []).includes('*')) {
+      return DATA.cities.map((city) => city.id);
+    }
+    const allowed = new Set(session.cities || []);
+    return DATA.cities.filter((city) => allowed.has(city.id)).map((city) => city.id);
+  }
+
+  function allowedCities() {
+    const allowed = new Set(allowedCityIds());
+    return DATA.cities.filter((city) => allowed.has(city.id));
+  }
+
+  function canAccessCity(cityId) {
+    return allowedCityIds().includes(cityId);
+  }
+
+  function loadLayerScript(key) {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      const suffix = APP_VERSION ? '?v=' + encodeURIComponent(APP_VERSION) : '';
+      script.src = 'data/layers/' + key + '.js' + suffix;
+      script.async = false;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('Could not load the ' + key + ' map data.'));
+      document.body.appendChild(script);
+    });
+  }
+
+  async function ensureLayers(keys) {
+    const missing = Array.from(new Set(keys.filter(Boolean))).filter((key) => !CITY_LAYERS[key]);
+    await Promise.all(missing.map(loadLayerScript));
+  }
+
+  function showAuthGate(message) {
+    document.body.classList.add('auth-locked');
+    if (el.appLoader) el.appLoader.hidden = true;
+    if (el.authGate) el.authGate.hidden = false;
+    if (el.authUser) el.authUser.hidden = true;
+    if (el.authLogout) el.authLogout.hidden = true;
+    if (el.authError) {
+      el.authError.textContent = message || '';
+      el.authError.hidden = !message;
+    }
+    if (el.authPassword) {
+      el.authPassword.value = '';
+      el.authPassword.focus();
+    }
+  }
+
+  function updateAuthChrome() {
+    if (!session) return;
+    if (el.authUser) {
+      el.authUser.textContent = session.role === 'admin' ? 'Super admin' : session.label;
+      el.authUser.hidden = false;
+    }
+    if (el.authLogout) el.authLogout.hidden = false;
+  }
+
+  async function startDashboard() {
+    if (!session || !allowedCities().length) {
+      throw new Error('No city access is assigned to this password.');
+    }
+    document.body.classList.remove('auth-locked');
+    if (el.authGate) el.authGate.hidden = true;
+    if (el.appLoader) el.appLoader.hidden = false;
+    applyMeta();
+    buildCitySelect();
+    if (!eventsWired) {
+      wireEvents();
+      eventsWired = true;
+    }
+    updateAuthChrome();
+    try {
+      await ensureLayers(allowedCities().map((city) => city.layerKey));
+      route();
+    } finally {
+      if (el.appLoader) el.appLoader.hidden = true;
+    }
+  }
+
+  function wireAuthEvents() {
+    if (!el.authForm || el.authForm.dataset.wired === 'true') return;
+    el.authForm.dataset.wired = 'true';
+    el.authForm.addEventListener('submit', handleAuthSubmit);
+    el.authToggle.addEventListener('click', () => {
+      const showing = el.authPassword.type === 'text';
+      el.authPassword.type = showing ? 'password' : 'text';
+      el.authToggle.textContent = showing ? 'Show' : 'Hide';
+      el.authToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+      el.authPassword.focus();
+    });
+    el.authLogout.addEventListener('click', () => {
+      AUTH.logout();
+      session = null;
+      window.location.hash = '#/';
+      window.location.reload();
+    });
+  }
+
+  async function handleAuthSubmit(event) {
+    event.preventDefault();
+    if (!el.authPassword) return;
+    const password = el.authPassword.value.trim();
+    if (!password) {
+      el.authError.textContent = 'Enter your password.';
+      el.authError.hidden = false;
+      el.authPassword.focus();
+      return;
+    }
+    el.authError.hidden = true;
+    const originalLabel = el.authSubmit.textContent;
+    el.authSubmit.disabled = true;
+    el.authSubmit.textContent = 'Checking password…';
+    try {
+      const nextSession = await AUTH.login(password);
+      if (!nextSession) {
+        el.authError.textContent = 'Incorrect password. Please try again.';
+        el.authError.hidden = false;
+        el.authPassword.select();
+        return;
+      }
+      session = nextSession;
+      el.authSubmit.textContent = 'Loading dashboard…';
+      await startDashboard();
+    } catch (error) {
+      AUTH.logout();
+      session = null;
+      showAuthGate(error && error.message ? error.message : 'Unable to open the dashboard.');
+    } finally {
+      el.authSubmit.disabled = false;
+      el.authSubmit.textContent = originalLabel;
+    }
+  }
+
+  async function init() {
     cacheDom();
     if (!DATA || !Array.isArray(DATA.cities)) {
       renderDataError();
       return;
     }
-    applyMeta();
-    buildCitySelect();
-    wireEvents();
-    route();
+    if (!AUTH) {
+      showAuthGate('Access control could not be loaded. Please refresh the page.');
+      return;
+    }
+    wireAuthEvents();
+    session = AUTH.getSession();
+    if (!session) {
+      showAuthGate();
+      return;
+    }
+    try {
+      await startDashboard();
+    } catch (error) {
+      AUTH.logout();
+      session = null;
+      showAuthGate(error && error.message ? error.message : 'Unable to load the dashboard data.');
+    }
   }
 
   function applyMeta() {
@@ -209,6 +366,15 @@
     el.map = document.getElementById('map');
     el.mapEmpty = document.getElementById('map-empty');
     el.mobileBackdrop = document.getElementById('mobile-backdrop');
+    el.authGate = document.getElementById('auth-gate');
+    el.authForm = document.getElementById('auth-form');
+    el.authPassword = document.getElementById('auth-password');
+    el.authToggle = document.getElementById('auth-toggle');
+    el.authError = document.getElementById('auth-error');
+    el.authSubmit = document.getElementById('auth-submit');
+    el.authUser = document.getElementById('auth-user');
+    el.authLogout = document.getElementById('auth-logout');
+    el.appLoader = document.getElementById('app-loader');
   }
 
   function renderDataError() {
@@ -218,12 +384,15 @@
   }
 
   function buildCitySelect() {
-    el.citySelect.innerHTML = DATA.cities
+    const cities = allowedCities();
+    el.citySelect.innerHTML = cities
       .map((city) => `<option value="${escapeHtml(city.id)}">${escapeHtml(city.name)}${city.status === 'awaiting' ? ' — data awaited' : ''}</option>`)
       .join('');
     el.citySelect.addEventListener('change', () => {
       window.location.hash = '#/city/' + el.citySelect.value;
     });
+    const tools = el.citySelect.closest('.city-head-tools');
+    if (tools) tools.hidden = cities.length <= 1;
   }
 
   function wireEvents() {
@@ -234,10 +403,13 @@
       }
       if (state.coverageMap) {
         state.coverageMap.invalidateSize();
-        state.coverageMap.fitBounds(
-          L.latLngBounds(DATA.cities.map((city) => city.coords)),
-          { padding: [48, 48], maxZoom: 8 }
-        );
+        const cities = allowedCities();
+        if (cities.length) {
+          state.coverageMap.fitBounds(
+            L.latLngBounds(cities.map((city) => city.coords)),
+            { padding: [48, 48], maxZoom: 8 }
+          );
+        }
       }
     }, 150));
 
@@ -278,9 +450,15 @@
 
   function route() {
     const match = window.location.hash.match(/^#\/city\/([a-z0-9-]+)/i);
-    if (match && getCity(match[1])) {
-      showCity(match[1]);
-      return;
+    if (match) {
+      if (!canAccessCity(match[1])) {
+        window.location.hash = '#/';
+        return;
+      }
+      if (getCity(match[1])) {
+        showCity(match[1]);
+        return;
+      }
     }
     showLanding();
   }
@@ -307,6 +485,10 @@
   }
 
   function showCity(id) {
+    if (!canAccessCity(id)) {
+      window.location.hash = '#/';
+      return;
+    }
     const city = getCity(id);
     if (!city) {
       window.location.hash = '#/';
@@ -356,7 +538,7 @@
 
   function renderSummary() {
     if (!el.summaryGrid) return;
-    const cities = DATA.cities || [];
+    const cities = allowedCities();
     let totalDrain = 0;
     let uav = 0;
     let dgps = 0;
@@ -404,10 +586,26 @@
   }
 
   function renderCityGrid(cities) {
-    el.cityGrid.innerHTML = cities.map((city, index) => cityCard(city, index)).join('');
+    el.cityGrid.innerHTML = cities.map((city, index) => cityCard(city, index, !canAccessCity(city.id))).join('');
   }
 
-  function cityCard(city, index) {
+  function cityCard(city, index, locked) {
+    if (locked) {
+      return `<div class="city-card-simple city-card-locked" data-reveal style="--delay:${index * 45}ms" aria-label="${escapeHtml(city.name)} — restricted access">
+        <span class="simple-card-name">${escapeHtml(city.name)}</span>
+        <span class="simple-card-stats" aria-hidden="true">
+          <span class="simple-stat">
+            <span class="simple-stat-label">Drains Surveyed</span>
+            <span class="simple-stat-value">•••<small> km</small></span>
+          </span>
+          <span class="simple-stat">
+            <span class="simple-stat-label">Rover Units</span>
+            <span class="simple-stat-value">•••<small> units</small></span>
+          </span>
+        </span>
+        <span class="locked-overlay">${icon('lock')}<b>${escapeHtml(city.name)}</b><small>Restricted access</small></span>
+      </div>`;
+    }
     const components = city.components || {};
     const primary = Number(components.primary && components.primary.done) || 0;
     const secondary = Number(components.secondary && components.secondary.done) || 0;
@@ -474,7 +672,8 @@
       ghaziabad: 'left'
     };
 
-    DATA.cities.forEach((city) => {
+    const cities = allowedCities();
+    cities.forEach((city) => {
       const position = labelPositions[city.id] || 'bottom';
       const marker = L.marker(city.coords, {
         keyboard: true,
@@ -491,7 +690,7 @@
       });
     });
 
-    const bounds = L.latLngBounds(DATA.cities.map((city) => city.coords));
+    const bounds = L.latLngBounds(cities.map((city) => city.coords));
     map.fitBounds(bounds, { padding: [48, 48], maxZoom: 8 });
     window.setTimeout(() => {
       if (state.coverageMap === map) map.invalidateSize();
