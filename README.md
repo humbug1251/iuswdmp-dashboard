@@ -35,7 +35,7 @@ The basemap will not load without an internet connection, but the layer controls
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
 | Firozabad | 21–27 Nov 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
-| Shahjahanpur | 21–27 Nov 2026 | Yes | 86.7% | Real outer boundary, 60 wards, classified drain KML, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
+| Shahjahanpur | 21-27 Nov 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 21–27 Nov 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 3 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 21–27 Nov 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 4 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
 | Meerut | 21–27 Nov 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 3 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
@@ -77,7 +77,7 @@ The photo layer contains **1,497 geotagged photos** from two sources: 1,079 from
 | Survey boundary | Real — KML, 56.46 sq km |
 | Ward boundary | Real — 60 wards from `60_Wards_New_Ward_Boundary.kml` |
 | Buffer boundary | Not supplied |
-| Drains surveyed | Real - `SURVEY CLASSIFICATION 27.11.26.shp`, 5,385 mapped segments, 474.4 km |
+| Drains surveyed | Real - `Survey classification.shp`, 5,779 mapped segments, 508.4 km |
 | Catchment boundary | Real — union of the 45 primary drain catchments, **89.75 sq km** |
 | Subcatchments | Real — **47 subcatchment polygons** (89.78 sq km), colour-coded by the `CATCHMENT_` field (catchments 1–45 plus 8_LHS, 8_RHS and R) |
 | Primary drains & outfalls | Real — `Primary drains (lined vs unlined) & outfall.kmz`: 597 segments (97 Lined RCC, 259 Lined Brick, 239 Unlined) + 31 outfalls + 31 drain points; drain names in hover/click popups |
@@ -90,7 +90,7 @@ The photo layer contains **1,497 geotagged photos** from two sources: 1,079 from
 | Ortho image | Real - `ORI.tif`, 1.9 m resolution, north-up WGS84 overlay in `Shahjahanpur_Ortho_Overlay.webp` (source no-data gaps transparent) |
 | DSM | Real - 10 GB DSM reprojected to north-up WGS84 at 3.44 m/px, shaded-relief WebP, nodata gaps transparent; elevation stretch 146–164 m (full range 76.8–194.5 m) |
 
-The classified drain SHP uses `P`, `S` and `T` type codes. Mapped totals are **34.65 km primary**, **57.18 km secondary**, **380.72 km tertiary** and **1.8 km unclassified**. Primary drain progress is **100% complete** (34.6 / 31.4 km; 45 outfalls identified). The WPR (13–19 Nov) reports 34.6 km primary, 515.1 km secondary/tertiary, 367 / 740 km roads, 77 GCPs, 5 static points, 54.825 sq km LiDAR acquisition (DTM processing in progress), 45 outfalls and a 56.24 sq km RFP area (40.1 sq km ward KML). The supplied drain SHP is a partial network, so its 437.9 km secondary/tertiary total is below the WPR 515.1 km figure.
+The classified drain SHP uses `P`, `S` and `T` type codes. Mapped totals are **34.64 km primary**, **57.04 km secondary**, **412.12 km tertiary** and **4.60 km unclassified**. Primary drain progress is **100% complete** (34.652 / 31.4 km; 45 outfalls identified). Latest cumulative survey (4 Dec): primary 34.652 km, secondary/tertiary 469.2796 km (total 503.9316 km), 367 / 740 km roads, 77 GCPs, 5 static points, 54.825 sq km LiDAR acquisition (DTM processing in progress), 45 outfalls and a 56.24 sq km RFP area (40.1 sq km ward KML). The classified SHP now covers the full reported network; 8 canal/road/other segments are mapped as unclassified.
 
 The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32644), reprojected to north-up EPSG:4326 (5,143 × 5,988 px), with the source white no-data gaps made transparent and the outer boundary mask applied; saved as `assets/ortho/Shahjahanpur_Ortho_Overlay.webp`.
 
@@ -485,6 +485,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Shahjahanpur TBM: `Incoming Data/Shahjahanpur/SHAHJANPUR MERGED TBM EXCEL.xlsx`
 - Shahjahanpur named primary drains: `Incoming Data/Shahjahanpur/Names Drains/Primary drains (lined vs unlined) & outfall.kmz`
 - Shahjahanpur catchments: `Incoming Data/Shahjahanpur/Catchments/45 Primary Drain Catchment.shp`
+- Shahjahanpur drains: `Incoming Data/Shahjahanpur/Survey classification/Survey classification.shp`
 - Shahjahanpur DGPS survey points: `Incoming Data/Shahjahanpur/DGPS/SHAHJAHANPUR_ALL_POINTS_MERGED_Till 10th Nov.csv`
 - Shahjahanpur DSM: `C:\Users\swaga\Downloads\SAHJANPUR 44N_DSM.tif`
 - Basemap imagery: Google, Esri and its data providers; OSM © OpenStreetMap contributors
