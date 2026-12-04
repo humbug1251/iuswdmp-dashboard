@@ -48,12 +48,12 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 65.415,
+          "done": 72.244,
           "planned": 40.7,
           "pct": 100.0,
           "unit": "km",
           "decimals": 3,
-          "note": "65.415 km surveyed; target 40.7 km (extended to outfalls)"
+          "note": "72.244 km surveyed; target 40.7 km (extended to outfalls)"
         },
         "secondary": {
           "done": null,
@@ -94,12 +94,12 @@ window.DASHBOARD = {
           "note": "Acquisition complete; processing in progress (ORI received 17 Oct)"
         },
         "secondaryTertiary": {
-          "done": 625.685,
+          "done": 643.042,
           "planned": null,
           "pct": 100.0,
           "unit": "km",
           "decimals": 3,
-          "note": "Combined secondary and tertiary drains; target not notified"
+          "note": "Combined secondary and tertiary drains through 3 Dec (secondary 51.85 km + tertiary 591.192 km); target not notified"
         }
       },
       "milestones": [
@@ -155,12 +155,12 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 21–27 Nov 2026 (figures to 26 Nov 2026). 26–30 Nov DGPS update adds 10.18 km secondary and 128.82 km tertiary; cumulative primary 65.415 km, secondary + tertiary 625.685 km, total 691.1 km; road 388.715 km.",
+        "Latest WPR period: 21–27 Nov 2026. Latest cumulative survey to 3 Dec: primary 72.244 km, secondary + tertiary 643.042 km, total 715.286 km; road 388.715 km.",
         "Overall progress is the simple average of primary drains, road survey, GCP marking and LiDAR acquisition percentages.",
         "The primary-drain target (40.7 km) is tentative and based on OSM; the surveyed length includes extensions to outfalls.",
-        "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The latest cumulative length is 625.685 km combined (486.685 km to 27 Nov + 10.18 km secondary + 128.82 km tertiary on 26–30 Nov).",
-        "Drain progress uses the PST_Upto_26th-Nov classified layers plus the 26–30 Nov DGPS update: primary 65.415 km and secondary + tertiary 625.685 km (691.1 km total).",
-        "Map drains use the 26 Nov PST SHPs plus 29–30 Nov additions: 10,509 mapped segments and 758.4 km (primary 73.66 km, secondary 54.41 km, tertiary 630.28 km).",
+        "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The latest cumulative split is secondary 51.85 km and tertiary 591.192 km (643.042 km combined).",
+        "Drain progress uses the latest 3 Dec PST update: primary 72.244 km and secondary + tertiary 643.042 km (715.286 km total).",
+        "Map drains use the 26 Nov PST SHPs plus 29–30 Nov additions: 10,509 mapped segments and 758.4 km (primary 73.66 km, secondary 54.41 km, tertiary 630.28 km). The 3 Dec PST files were used for progress only; their secondary/tertiary layers are partial and were not used to replace the map.",
         "The road target is 758 km in the latest detail table; the summary table states 740 km.",
         "Ward-boundary verification by Nagar Nigam is pending.",
         "The supplied 70-ward KML labels two polygons as Ward 43 and omits Ward 42; the larger 0.889 sq km polygon was relabelled Ward 42 Ram Nagar, matching the WPR, to complete the 1–70 sequence.",

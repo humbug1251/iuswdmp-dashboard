@@ -34,7 +34,7 @@ The basemap will not load without an internet connection, but the layer controls
 
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
-| Firozabad | 21–27 Nov 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real primary/secondary/tertiary drain shapefiles with tertiary up to 12 Nov; real drone flight-block KML |
+| Firozabad | 21–27 Nov 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
 | Shahjahanpur | 21–27 Nov 2026 | Yes | 86.7% | Real outer boundary, 60 wards, classified drain KML, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 21–27 Nov 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 3 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 21–27 Nov 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 4 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
@@ -64,7 +64,7 @@ The basemap will not load without an internet connection, but the layer controls
 
 All Firozabad layers now come from the supplied survey data.
 
-WPR figures plus the 26–30 Nov DGPS update: primary 65.415 km, secondary + tertiary 625.685 km (total 691.1 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
+Latest cumulative survey (3 Dec 2026): primary 72.244 km, secondary 51.85 km, tertiary 591.192 km (643.042 km combined; total 715.286 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km. The 3 Dec PST files were used for progress; the map remains the 26 Nov PST plus 29–30 Nov additions because the new secondary/tertiary files are partial.
 
 The map now uses the 26 Nov PST SHPs plus 29–30 Nov additions: **10,509 mapped segments / 758.4 km**, with primary 73.66 km, secondary 54.41 km and tertiary 630.28 km. These map totals are higher than the WPR component totals because the SHPs include all digitized and outfall-extension geometry.
 
@@ -434,6 +434,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad control points: `Incoming Data/Firozabad/GCP's and Static Points/GCP_Firozabad(86_Points).kml`
 - Firozabad drone flight blocks: `Incoming Data/Firozabad/Drone_Survey_Flight_Blocks/Drone_Flight_Blocks_Firozabad.kml`
 - Firozabad drain shapefiles: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/`
+- Firozabad 3 Dec PST progress: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/PST_till_3Dec/`
 - Firozabad WPR: `Incoming Data/WPR _7to13/Firozbad_WPR_6Nov_to_12Nov.docx`
 - Firozabad TBM points: `Incoming Data/Firozabad/TBM/TBM_27Nov.kml`
 - Firozabad photos: `Incoming Data/Firozabad/Photos KML/FIROZABAD SITE IMAGES/Photos Firozabad/Photos_Firozabad_photos.kmz`, `Incoming Data/Firozabad/PhotosKML/Photos_Firozabad_photos.kmz`
