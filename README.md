@@ -146,6 +146,7 @@ The 3 Dec drain SHP (`Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 | Survey photos | Real — 943 compressed photos: 533 from `Survey_Moradabad_photos.kmz` + 410 from `ALL_IMAGES_photos.kmz` (20 Sep–12 Nov 2026) |
 | Drone survey blocks | Real — 14 block KMLs |
 | Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px; full mosaic shown, white background transparent; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
+| DSM | Real — `DSM.tif` (5 Dec 2026), 10 m/px, elevation 127.1–161.1 m (stretch 131.8–147.8 m), colour-relief overlay masked to the outer boundary; `assets/dsm/Moradabad_DSM_Overlay.webp` |
 
 Latest cumulative survey (4 Dec 2026): primary 148 / 140 km, secondary 117.96 km, tertiary 206 km (combined 323.96 km; total 471.96 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
 
@@ -476,6 +477,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Compile_Survey_Data_till_26_11_2026.shp`
 - Moradabad photos: `Incoming Data/Moradabad/Photos_26 Update/2) SITE IMAGES/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Moradabad ortho: `Incoming Data/Moradabad/ORI/Downscaled_ORI.tif`
+- Moradabad DSM: `Incoming Data/Moradabad/DSM_05Dec/DSM/DSM.tif`
 - Meerut WPR: `Incoming Data/WPR _7to13/Meerut_Weekly_Progress_Report_06Nov12Nov.docx`
 - Meerut layers and TBM/static points: `Incoming Data/Meerut/`, `Incoming Data/Meerut/Drain_Data_Digitised/Meerut Survey Progress_Til 12th Nov.kml`, `Incoming Data/Meerut/TBM_KML/TBM.kmz`
 - Meerut drains: `Incoming Data/Meerut/Drain_Data_Digitised/COMPLETE DRAINS TILL DEC 3/COMPLETE DRAINS TILL DEC 3.shp`
