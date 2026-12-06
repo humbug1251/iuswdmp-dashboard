@@ -71,7 +71,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | Survey photos | Real - **3,267 compressed photos** from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026, 56 folders); 70 source photos had no usable location and are omitted; 165 mapped outside the survey buffer |
 | Ortho image | Real - downscaled orthomosaic mask overlaid on the city boundary |
 | DSM | Real - 15.6 GB DSM reprojected to north-up WGS84 at 2.67 m/px, shaded-relief WebP, nodata transparent; elevation stretch 151–175 m (full range 128.5–216.1 m) |
-| Survey points | Real - **192,704 DGPS observations** from `Firozabad_Processed_Survey_upto_10_11_2026.csv` + 220 points from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026); UTM 44N converted to WGS84 |
+| Survey points | Real - **252,340 DGPS observations**: earlier 10 Nov CSV + 220 from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026) + **59,636 from `FIROZABAD MERGED CSV FROM (24.11 TO 2.12)`**; UTM 44N converted to WGS84 |
 | DSM surface | Real - 2.67 m hillshade overlay, masked to the city boundary |
 
 All Firozabad layers now come from the supplied survey data.
@@ -455,7 +455,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad DSM: `Incoming Data/Firozabad/DSM/Firozabad-44 N_DSM.tif`
 - Firozabad catchment boundary: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
 - Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
-- Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`
+- Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`, `C:\Users\swaga\Downloads\FIROZABAD MERGED CSV FROM (24.11 TO 2.12) CSV.csv`
 - Saharanpur WPR: `Incoming Data/WPR _7to13/SRE_WPR_Submission_06_Nov_to_12_Nov_2026 1.docx`
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
