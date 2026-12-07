@@ -160,7 +160,7 @@ window.DASHBOARD = {
         "The primary-drain target (40.7 km) is tentative and based on OSM; the surveyed length includes extensions to outfalls.",
         "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The latest cumulative split is secondary 51.85 km and tertiary 591.192 km (643.042 km combined).",
         "Drain progress uses the latest 3 Dec PST update: primary 72.244 km and secondary + tertiary 643.042 km (715.286 km total).",
-        "Map drains use the 3 Dec PST update: 11,442 mapped segments and 822.81 km (primary 120.71 km, secondary 55.02 km, tertiary 647.09 km). The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains.",
+        "Map drains use the 3 Dec PST update plus the 4 Dec tertiary file: 11,546 mapped segments and 835.0 km (primary 120.71 km, secondary 55.02 km, tertiary 659.27 km). The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains.",
         "The road target is 758 km in the latest detail table; the summary table states 740 km.",
         "Ward-boundary verification by Nagar Nigam is pending.",
         "The supplied 70-ward KML labels two polygons as Ward 43 and omits Ward 42; the larger 0.889 sq km polygon was relabelled Ward 42 Ram Nagar, matching the WPR, to complete the 1–70 sequence.",
@@ -317,9 +317,9 @@ window.DASHBOARD = {
       },
       "outfalls": 6,
       "surveyTeam": {
-        "base": 1,
-        "rovers": 2,
-        "members": 7
+        "base": 3,
+        "rovers": 7,
+        "members": 10
       },
       "components": {
         "primary": {
@@ -411,7 +411,7 @@ window.DASHBOARD = {
       "outfalls": 15,
       "surveyTeam": {
         "base": 1,
-        "rovers": 5,
+        "rovers": 7,
         "members": 10,
         "teams": 4
       },
