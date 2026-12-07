@@ -10,6 +10,7 @@
     { role: 'admin', label: 'Super admin', cities: ['*'], salt: 'lxOzvg6Ca52vW5F/afpXAQ==', hash: 'JNDzBQUhbhh4UonnR0iAfSUe+WWabpbnfVnHOxDL20w=' },
     { role: 'city', label: 'Shahjahanpur', cities: ['shahjahanpur'], salt: 'pbOZJspKGNTzmpWyat0o8Q==', hash: 'gnLJJXUvJi9yy2Q0vcfGkZ5kwHpugQf3mQGVoWOEE80=' },
     { role: 'city', label: 'Meerut & Ghaziabad', cities: ['meerut', 'ghaziabad'], salt: 'rXA2WCmXxNZqOeMAEZq25g==', hash: 'FQMFUiKU5fZjUp1ePlmeQGdOUpxEjv7XL+5OKXqn5e8=' },
+    { role: 'city', label: 'Meerut & Ghaziabad', cities: ['meerut', 'ghaziabad'], salt: 'o9x6cR0/7bmFCZVmTu3UFw==', hash: 'Y7B/VVqfYP7w7ZdfdSHbrrKxGBhaYtYWl0Lbya/VuCM=' },
     { role: 'city', label: 'Saharanpur', cities: ['saharanpur'], salt: 'pICK1jSctq62yG2RbF9RXw==', hash: 'OgL1Q+9u69sc444PKfyA8RePN81mrvsajc/89CSiRCc=' },
     { role: 'city', label: 'Firozabad', cities: ['firozabad'], salt: 'v/k8S9sUlHXda+lmpYgwxA==', hash: '3gRAmXfqnV1SQXkf11K1/5ZrMlYMP/vr37lY6a7y7Y0=' },
     { role: 'city', label: 'Moradabad', cities: ['moradabad'], salt: 'doO766SEwMpgRxSEvsBzOw==', hash: 'ht7+9eqmV2EpzKeWlQFvf+ANo7jl4AjSnh/xVVeWQwY=' },

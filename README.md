@@ -51,7 +51,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 - **City users** — scoped summary totals, only the assigned city or cities active, and only that city’s layer file loaded.
 - Other city cards are blurred and locked; direct URLs to unassigned cities return to the scoped landing page.
 - Sessions use `sessionStorage`, expire after 12 hours, and can be ended with **Logout**.
-- City assignments: Shahjahanpur; Meerut + Ghaziabad (shared password); Saharanpur; Firozabad; Moradabad (two passwords).
+- City assignments: Shahjahanpur; Meerut + Ghaziabad (two passwords); Saharanpur; Firozabad; Moradabad (two passwords).
 
 > **Security note:** this is a static Render site. The gate controls the UI and limits which layer files are requested, but the underlying data files remain publicly fetchable by a technical user. For confidential deployment, move the site behind server-side authentication.
 
