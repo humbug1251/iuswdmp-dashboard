@@ -95,7 +95,7 @@ The photo layer contains **4,061 geotagged photos**. The main set is 3,267 from 
 | Primary drains & outfalls | Real — `Primary drains (lined vs unlined) & outfall.kmz`: 597 segments (97 Lined RCC, 259 Lined Brick, 239 Unlined) + 31 outfalls + 31 drain points; drain names in hover/click popups |
 | GCP marked | Real — 77 KML points |
 | TBM | Real - 70 benchmarks from `SHAHJANPUR MERGED TBM EXCEL.xlsx` (71 rows; one 4 cm duplicate at TBM6 removed); UTM 44N converted to WGS84, elevations included |
-| Survey points | Real - **211,844 DGPS observations** from `SHAHJAHANPUR_ALL_POINTS_MERGED_Till 10th Nov.csv`; all carry elevations (141.67–166.59 m), 411 attribute labels, UTM 44N converted to WGS84 |
+| Survey points | Real - **280,545 DGPS observations** from `SHAHJAHANPUR_ALL_POINTS_MERGED_Till_30th_Nov.csv`; all carry elevations (141.67-166.59 m), 479 attribute labels, UTM 44N converted to WGS84 |
 | Static points | Real — 5 points from `SP+TBM Locations.kml` |
 | Drone survey blocks | Real — 27 survey blocks; the Jail polygon is excluded |
 | Survey photos | Real - 5,370 compressed photos from `Shahjahanpur_Photos_Combined_640px.kmz` (18 Sep–16 Nov 2026, 43 dates; no duplicates) |
@@ -503,7 +503,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Shahjahanpur named primary drains: `Incoming Data/Shahjahanpur/Names Drains/Primary drains (lined vs unlined) & outfall.kmz`
 - Shahjahanpur catchments: `Incoming Data/Shahjahanpur/Catchments/45 Primary Drain Catchment.shp`
 - Shahjahanpur drains: `Incoming Data/Shahjahanpur/Survey classification/Survey classification.shp`
-- Shahjahanpur DGPS survey points: `Incoming Data/Shahjahanpur/DGPS/SHAHJAHANPUR_ALL_POINTS_MERGED_Till 10th Nov.csv`
+- Shahjahanpur DGPS survey points: `Incoming Data/Shahjahanpur/SHAHJAHANPUR_ALL_POINTS_MERGED_Till_30th_Nov.csv`
 - Shahjahanpur DSM: `C:\Users\swaga\Downloads\SAHJANPUR 44N_DSM.tif`
 - Basemap imagery: Google, Esri and its data providers; OSM © OpenStreetMap contributors
 
