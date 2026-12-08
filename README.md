@@ -66,6 +66,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | GCP points | Real - 85 unique identifiable point geometries from `GCP_Firozabad(86_Points).kml` (WPR reports 86 completed) |
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
 | Drains surveyed | Real - 4 Dec tertiary update; 11,546 mapped segments, 835.0 km |
+| Flood hotspots | Real - **6 waterlogging hotspot points** from `Firozabad_Waterlogging_Hotspots.kml` |
 | Ward boundary | Real - 70 ward polygons from `Firozabad_70Wardwise_Map.kml` |
 | Drone survey blocks | Real - 10 drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml` |
 | Survey photos | Real - **4,061 compressed photos**: 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026) + 794 from the SW Maps KMZ set `26-09 to 1-10 (1).zip` (26 Sep–1 Oct 2026; 3 zero-byte images skipped); 186 mapped outside the survey buffer |
@@ -90,6 +91,7 @@ The photo layer contains **4,061 geotagged photos**. The main set is 3,267 from 
 | Ward boundary | Real — 60 wards from `60_Wards_New_Ward_Boundary.kml` |
 | Buffer boundary | Not supplied |
 | Drains surveyed | Real - `Survey classification.shp`, 5,779 mapped segments, 508.4 km |
+| Flood hotspots | Real - **8 locations** from `Shahjahanpur_Drain_Problem_Locations.kml` (7 drain problems + 1 good-condition drain) |
 | Catchment boundary | Real — union of the 45 primary drain catchments, **89.75 sq km** |
 | Subcatchments | Real — **47 subcatchment polygons** (89.78 sq km), colour-coded by the `CATCHMENT_` field (catchments 1–45 plus 8_LHS, 8_RHS and R) |
 | Primary drains & outfalls | Real — `Primary drains (lined vs unlined) & outfall.kmz`: 597 segments (97 Lined RCC, 259 Lined Brick, 239 Unlined) + 31 outfalls + 31 drain points; drain names in hover/click popups |
@@ -115,6 +117,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Buffer boundary | Real — `AOI.kml`, 100.2 sq km |
 | Catchment boundary | Real - `SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`, 690.37 sq km subcatchment model domain |
 | Drains surveyed | Real - `Conduits_till_Survey_03_NDec.shp`, 10,195 mapped segments, 325.83 km |
+| Flood hotspots | Real - **35 waterlogging hotspot points** from `Saharanpur_Waterlogging_Hotspots.kml` |
 | Subcatchments | Real — **1,135 WDT subcatchment polygons** (690.38 sq km, clipped to the outer boundary); 5 tag classes colour-coded: Nagdeo River, Dhamola River, Paondhoi River, Open Field and WDT |
 | WDT channels | Real — **1,783 channel lines** (2,058.2 km, clipped to the outer boundary); geometry simplified for display |
 | GCP marked | Real — 181 mapped points from 182 KML placemarks (WPR reports 182 completed) |
@@ -138,7 +141,8 @@ The 3 Dec drain SHP (`Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 | Buffer boundary | Real - AOI KML, 100.39 sq km |
 | Catchment boundary | Real - `Moradabad_Model_Domain.shp`, 183.9 sq km model domain |
 | Subcatchments | Real — **328 subcatchment polygons** (145.73 sq km, clipped to the 183.9 sq km model domain); 13 tag classes: Sub-Basin1–12 and Unclassified |
-| Drains surveyed | Real — 4 Dec primary/secondary/tertiary SHPs; 3,593 mapped segments, 467.32 km |
+| Drains surveyed | Real - 4 Dec primary/secondary/tertiary SHPs; 3,593 mapped segments, 467.32 km |
+| Flood hotspots | Real - **15 locations** from `PPT/Moradabad_Flooding_Hotspots.kml`: 4 surveyed points, 7 approximate points and 4 approximate ward areas |
 | GCP marked | Real — 202 unique KML points (WPR reports 206) |
 | TBM | 102 points from `TBM.kml`; all carry elevations from the KML (190.51–209.96 m); 3 repeat readings share one benchmark |
 | Static points | Real - 10 points from `Static_Points.csv` (MRD-ST-01 to MRD-ST-10); coordinates from the description field, elevations 192.26–203.71 m |
@@ -164,6 +168,7 @@ The mapped drain lengths are **147.53 km primary**, **119.36 km secondary** and 
 | Catchment boundary | Real - union of the 787 subcatchments in `Meerut_Subcatchments 50Ha.shp`, **400.94 sq km** |
 | Subcatchments | Real - **787 subcatchment polygons** (400.94 sq km); two tagged classes from `TAG` (`meerut` → Meerut, and `1`), colour-coded |
 | Drains surveyed | Real - `COMPLETE DRAINS TILL DEC 3.shp`; 5,009 mapped segments, 661.09 km |
+| Flood hotspots | Real - **5 waterlogging hotspot points** from `Meerut_Waterlogging_Hotspots.kml` |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
 | Survey photos | Real - 887 compressed photos: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) |
@@ -185,6 +190,7 @@ WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km
 | Subcatchments | Real — **1,515 subcatchment polygons** (780.97 sq km, clipped to the catchment boundary); 5 tag classes colour-coded: SubBasin-1, SubBasin-2, SubBasin-3, SubBasin-4 and WDT |
 | WDT channels | Real — **2,410 channel lines** (2,317.19 km, clipped to the catchment boundary); geometry simplified for display |
 | Drains surveyed | Real - 29 Oct KMZ plus 30 Oct-5 Nov, 6-12 Nov, 13-19 Nov, 20-23 Nov, 24 Nov, 27 Nov, 28 Nov, 29 Nov, 30 Nov, 1 Dec, 2 Dec and 3 Dec SHPs; 5,466 mapped segments, 615.56 km |
+| Flood hotspots | Real - **56 waterlogging hotspot points** from `Ghaziabad_Waterlogging_Sites.kml` |
 | TBM | Real — 22 points from `Ghaziabad_Most_22_TBMs.csv`; TBM 6 is a CAD/grid point, the rest are RTK fixes |
 | Static points | Real - six points from `Static Points_GZB.shp`, elevations from `GAZIABAD Main Control Points.csv`; `Static Point 8.kmz` contains ST08 |
 | Survey photos | Real - 1,329 compressed photos: 298 from `Survey_Photos_photos.kmz` + 84 from `Photos_photos.kmz` + 600 from `Ghaziabad_Photos_WithCoordinates.kmz` + 347 from `20-22_photos.kmz` (23 Sep–22 Nov 2026) |
@@ -450,6 +456,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad drain shapefiles: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/`
 - Firozabad 3 Dec PST layers: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/PST_till_3Dec/`
 - Firozabad 4 Dec tertiary update: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/Tertiary_till_4Dec/Tertiary till 4Dec.shp`
+- Firozabad flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Firozabad_Waterlogging_Hotspots.kml`
 - Firozabad WPR: `Incoming Data/WPR _7to13/Firozbad_WPR_6Nov_to_12Nov.docx`
 - Firozabad TBM points: `Incoming Data/Firozabad/TBM/TBM_27Nov.kml`
 - Firozabad photos: `C:\Users\swaga\Downloads\ALL_PICS_FZD_photos (1).kmz`, `C:\Users\swaga\Downloads\26-09 to 1-10 (1).zip` (10 SW Maps KMZs)
@@ -464,6 +471,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/All_Survey_Data.shp`
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
 - Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
+- Saharanpur flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Saharanpur_Waterlogging_Hotspots.kml`
 - Saharanpur subcatchments: `Incoming Data/Saharanpur/Subcatchments_1/SRE_DEM_10m_60Ha_Submodel_Subcatchments.shp`
 - Saharanpur WDT channels: `Incoming Data/Saharanpur/WDT Channels/WDT Channels.shp`
 - Saharanpur catchment boundary: `Incoming Data/Saharanpur/Catchment Outer Boundary/SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`
@@ -471,6 +479,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad WPR: `Incoming Data/WPR _7to13/Moradabad_WPR_7_11_2026to13_11_2026.docx`
 - Moradabad layers: `Incoming Data/Moradabad/`
 - Moradabad drains: `Incoming Data/Moradabad/Drains/4th Dec/` (`Primary_Drains_till_20_11_2026.shp`, `Secondary_Drains_till_02_12_2026.shp`, `Tertiary_Drains_till_02_12_2026.shp`)
+- Moradabad flood hotspots: `PPT/Moradabad_Flooding_Hotspots.kml`
 - Moradabad static points: `Incoming Data/Moradabad/Static Points Moradabad/Static_Points.csv`
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`
 - Moradabad subcatchments: `Incoming Data/Moradabad/Subcatchments_Model_Classification/Moradabad_Catchment_R2.Subcatchments.shp` (file records UTM 43N but coordinates are UTM 44N)
@@ -483,12 +492,14 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Meerut WPR: `Incoming Data/WPR _7to13/Meerut_Weekly_Progress_Report_06Nov12Nov.docx`
 - Meerut layers and TBM/static points: `Incoming Data/Meerut/`, `Incoming Data/Meerut/Drain_Data_Digitised/Meerut Survey Progress_Til 12th Nov.kml`, `Incoming Data/Meerut/TBM_KML/TBM.kmz`
 - Meerut drains: `Incoming Data/Meerut/Drain_Data_Digitised/COMPLETE DRAINS TILL DEC 3/COMPLETE DRAINS TILL DEC 3.shp`
+- Meerut flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Meerut_Waterlogging_Hotspots.kml`
 - Meerut catchment boundary and subcatchments: `Incoming Data/Moradabad/Meerut_Subcatchments 50Ha/Meerut_Subcatchments 50Ha.shp`
 - Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS_clean.csv`
 - Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Ghaziabad WPR: `Incoming Data/WPR _7to13/Ghaziabad_WPR_20261113.docx`
 - Ghaziabad layers: `Incoming Data/Ghaziabad/Boundary Shapefiles/`, `Incoming Data/Ghaziabad/Digitized Drains/`
-- Ghaziabad 1–3 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/01122026/`, `02122026/`, `03122026/`
+- Ghaziabad 1-3 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/01122026/`, `02122026/`, `03122026/`
+- Ghaziabad flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Ghaziabad_Waterlogging_Sites.kml`
 - Ghaziabad catchment boundary: `Incoming Data/Ghaziabad/Subcatchment_Boundary/GZB_Subcatchment_Boundary_1.shp`
 - Ghaziabad subcatchments and WDT channels: `Incoming Data/Ghaziabad/New Catchment/GZB/Subcatchments.shp`, `Incoming Data/Ghaziabad/WDT Channels (GZB)/WDT Channels.shp`
 - Ghaziabad photos: `Incoming Data/Ghaziabad/Photos/Photos_photos.kmz`, `Incoming Data/Ghaziabad/KMZ_Photos/KMZ_Photos/Ghaziabad_Photos_WithCoordinates.kmz`, `Incoming Data/Ghaziabad/Photos/20-22/20-22_photos.kmz`
@@ -503,6 +514,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Shahjahanpur named primary drains: `Incoming Data/Shahjahanpur/Names Drains/Primary drains (lined vs unlined) & outfall.kmz`
 - Shahjahanpur catchments: `Incoming Data/Shahjahanpur/Catchments/45 Primary Drain Catchment.shp`
 - Shahjahanpur drains: `Incoming Data/Shahjahanpur/Survey classification/Survey classification.shp`
+- Shahjahanpur flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Shahjahanpur_Drain_Problem_Locations.kml`
 - Shahjahanpur DGPS survey points: `Incoming Data/Shahjahanpur/SHAHJAHANPUR_ALL_POINTS_MERGED_Till_30th_Nov.csv`
 - Shahjahanpur DSM: `C:\Users\swaga\Downloads\SAHJANPUR 44N_DSM.tif`
 - Basemap imagery: Google, Esri and its data providers; OSM © OpenStreetMap contributors

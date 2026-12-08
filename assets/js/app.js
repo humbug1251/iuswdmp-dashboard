@@ -38,6 +38,7 @@
     dsm: false,
     drains: false,
     namedDrains: false,
+    floodHotspots: false,
     gcp: false,
     tbm: false,
     static: false,
@@ -965,6 +966,7 @@
     const counts = {
       drains: (layers.drains.features || []).length,
       namedDrains: layers.namedDrains && layers.namedDrains.features ? layers.namedDrains.features.length : 0,
+      floodHotspots: layers.floodHotspots && layers.floodHotspots.features ? layers.floodHotspots.features.length : 0,
       gcp: (layers.gcp.features || []).length,
       tbm: (layers.tbm.features || []).length,
       static: (layers.static && layers.static.features ? layers.static.features : []).length,
@@ -983,6 +985,13 @@
     const catchmentArea = layers.catchment && layers.catchment.features[0] && layers.catchment.features[0].properties.area_sqkm;
     const wardSample = layers.wards.features.length > 0 && layers.wards.features.every((feature) => feature.properties.sample);
     const drainClasses = new Set((layers.drains.features || []).map((feature) => feature.properties.hierarchy));
+    const floodCategories = new Map();
+    for (const feature of (layers.floodHotspots && layers.floodHotspots.features ? layers.floodHotspots.features : [])) {
+      const category = feature.properties.category;
+      if (category && feature.properties.color && !floodCategories.has(category)) {
+        floodCategories.set(category, feature.properties.color);
+      }
+    }
     const subcatchmentTags = new Set((layers.subcatchments && layers.subcatchments.features ? layers.subcatchments.features : [])
       .map((feature) => feature.properties.tag)
       .filter(Boolean));
@@ -996,6 +1005,10 @@
     const wardFormat = data.wardSource === 'SHP' ? 'SHP' : 'KML';
     const gcpProgress = city.components && city.components.gcp ? city.components.gcp.done : null;
     const gcpCount = gcpProgress != null ? gcpProgress : counts.gcp;
+    const floodStats = data.floodHotspotStats;
+    const floodCopy = counts.floodHotspots > 0 && floodStats && floodStats.surveyed
+      ? `${formatNumber(counts.floodHotspots, 0)} locations · ${formatNumber(floodStats.surveyed, 0)} surveyed`
+      : `${formatNumber(counts.floodHotspots, 0)} locations`;
 
     el.layersBody.innerHTML = `
       ${basicInfoMarkup(city, counts.wards, wardSample)}
@@ -1025,6 +1038,10 @@
           ${drainClasses.has('Tertiary') ? '<span><i class="line-key line-tertiary"></i>Tertiary</span>' : ''}
           ${drainClasses.has('Natural Stream') ? '<span><i class="line-key line-natural"></i>Natural Stream</span>' : ''}
           ${drainClasses.has('Unclassified') ? '<span><i class="line-key line-unclassified"></i>Unclassified</span>' : ''}
+        </div>` : ''}
+        ${counts.floodHotspots > 0 ? layerRow('floodHotspots', 'Flood Hotspots', floodCopy, 'dot', '#dc2626', '', true) : ''}
+        ${counts.floodHotspots > 0 && floodCategories.size > 1 ? `<div class="layer-sublegend" aria-label="Flood hotspot categories">
+          ${Array.from(floodCategories.entries()).map(([category, color]) => `<span><i class="line-key" style="border-top-color:${color}"></i>${escapeHtml(category)}</span>`).join('')}
         </div>` : ''}
         ${counts.wdtChannels > 0 ? layerRow('wdtChannels', 'WDT Channels', `${formatNumber(counts.wdtChannels, 0)} channels · ${formatNumber(data.wdtStats && data.wdtStats.length_km, 1)} km`, 'line', '#1d4ed8', '', true) : ''}
         ${counts.namedDrains > 0 ? layerRow('namedDrains', 'Primary Drains & Outfalls', `${formatNumber(data.namedDrainsStats.segments, 0)} segments · ${formatNumber(data.namedDrainsStats.points, 0)} points`, 'line', '#0f766e', '', true) : ''}
@@ -1157,6 +1174,7 @@
       wdtPane: 386,
       drainsPane: 390,
       namedDrainsPane: 392,
+      floodHotspotsPane: 401,
       surveyPane: 395,
       pointsPane: 400
     };
@@ -1699,6 +1717,54 @@
       surveyPoints = new SurveyPointLayer(data.surveyPoints, { pane: 'surveyPane' });
     }
 
+    let floodHotspots = null;
+    if (layers.floodHotspots && layers.floodHotspots.features.length) {
+      floodHotspots = L.geoJSON(layers.floodHotspots, {
+        pane: 'floodHotspotsPane',
+        style: (feature) => {
+          const category = feature.properties.category;
+          if (feature.geometry.type !== 'Polygon' && feature.geometry.type !== 'MultiPolygon') return {};
+          return {
+            pane: 'floodHotspotsPane',
+            color: feature.properties.color || '#dc2626',
+            weight: 2.2,
+            opacity: 0.95,
+            dashArray: category === 'Approximate ward area' ? '8 5' : null,
+            fillColor: feature.properties.color || '#dc2626',
+            fillOpacity: 0.12,
+            className: 'flood-hotspot-area'
+          };
+        },
+        pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+          pane: 'floodHotspotsPane',
+          radius: 6.2,
+          color: '#fff',
+          weight: 2,
+          fillColor: feature.properties.color || '#dc2626',
+          fillOpacity: 0.95
+        }),
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties;
+          const isArea = feature.geometry.type === 'Polygon' || feature.geometry.type === 'MultiPolygon';
+          layer.bindTooltip(`${props.name} · ${props.category}`, { sticky: true, direction: 'top', className: 'map-tip' });
+          const rows = [
+            ['Category', props.category],
+            ['Status', props.status],
+            props.observation ? ['Observation', props.observation] : null,
+            props.solution ? ['Proposed solution', props.solution] : null,
+            props.ward ? ['Ward', props.ward] : null,
+            props.hotspot_no ? ['Hotspot no.', props.hotspot_no] : null,
+            props.accuracy ? ['Accuracy', props.accuracy] : null,
+            props.reference ? ['Reference', props.reference] : null
+          ].filter(Boolean);
+          layer.bindPopup(popupCard(isArea ? 'Flood area' : 'Flood hotspot', props.name, rows, props.source), {
+            maxWidth: 320,
+            keepInView: true
+          });
+        }
+      });
+    }
+
     let photos = null;
     if (layers.photos && layers.photos.features.length) {
       const compactPhotoLayout = window.matchMedia('(max-width: 1200px)').matches;
@@ -1758,6 +1824,7 @@
     if (wdtChannels) state.layerGroups.wdtChannels = wdtChannels;
     if (staticPoints) state.layerGroups.static = staticPoints;
     if (surveyPoints) state.layerGroups.surveyPoints = L.layerGroup([surveyPoints]);
+    if (floodHotspots) state.layerGroups.floodHotspots = floodHotspots;
     if (photos) state.layerGroups.photos = photos;
     if (data.ortho) {
       const ortho = L.imageOverlay(data.ortho.url, data.ortho.bounds, {
