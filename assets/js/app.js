@@ -39,6 +39,7 @@
     drains: false,
     namedDrains: false,
     floodHotspots: false,
+    cad: false,
     gcp: false,
     tbm: false,
     static: false,
@@ -970,6 +971,7 @@
       drains: (layers.drains.features || []).length,
       namedDrains: layers.namedDrains && layers.namedDrains.features ? layers.namedDrains.features.length : 0,
       floodHotspots: layers.floodHotspots && layers.floodHotspots.features ? layers.floodHotspots.features.length : 0,
+      cad: layers.cad && layers.cad.features ? layers.cad.features.length : 0,
       gcp: (layers.gcp.features || []).length,
       tbm: (layers.tbm.features || []).length,
       static: (layers.static && layers.static.features ? layers.static.features : []).length,
@@ -993,6 +995,13 @@
       const category = feature.properties.category;
       if (category && feature.properties.color && !floodCategories.has(category)) {
         floodCategories.set(category, feature.properties.color);
+      }
+    }
+    const cadCategories = new Map();
+    for (const feature of (layers.cad && layers.cad.features ? layers.cad.features : [])) {
+      const category = feature.properties.category;
+      if (category && feature.properties.color && !cadCategories.has(category)) {
+        cadCategories.set(category, feature.properties.color);
       }
     }
     const subcatchmentTags = new Set((layers.subcatchments && layers.subcatchments.features ? layers.subcatchments.features : [])
@@ -1045,6 +1054,10 @@
         ${counts.floodHotspots > 0 ? layerRow('floodHotspots', 'Flood Hotspots', floodCopy, 'dot', '#dc2626', '', true) : ''}
         ${counts.floodHotspots > 0 && floodCategories.size > 1 ? `<div class="layer-sublegend" aria-label="Flood hotspot categories">
           ${Array.from(floodCategories.entries()).map(([category, color]) => `<span><i class="line-key" style="border-top-color:${color}"></i>${escapeHtml(category)}</span>`).join('')}
+        </div>` : ''}
+        ${counts.cad > 0 ? layerRow('cad', 'CAD Drawing', `${formatNumber(counts.cad, 0)} features`, 'line', '#64748b', '', true) : ''}
+        ${counts.cad > 0 && cadCategories.size > 1 ? `<div class="layer-sublegend" aria-label="CAD drawing categories">
+          ${Array.from(cadCategories.entries()).map(([category, color]) => `<span><i class="line-key" style="border-top-color:${color}"></i>${escapeHtml(category)}</span>`).join('')}
         </div>` : ''}
         ${counts.wdtChannels > 0 ? layerRow('wdtChannels', 'WDT Channels', `${formatNumber(counts.wdtChannels, 0)} channels · ${formatNumber(data.wdtStats && data.wdtStats.length_km, 1)} km`, 'line', '#1d4ed8', '', true) : ''}
         ${counts.namedDrains > 0 ? layerRow('namedDrains', 'Primary Drains & Outfalls', `${formatNumber(data.namedDrainsStats.segments, 0)} segments · ${formatNumber(data.namedDrainsStats.points, 0)} points`, 'line', '#0f766e', '', true) : ''}
@@ -1170,6 +1183,7 @@
       orthoPane: 300,
       bufferPane: 350,
       catchmentPane: 345,
+      cadPane: 384,
       subcatchmentsPane: 335,
       outerPane: 360,
       blocksPane: 388,
@@ -1768,6 +1782,47 @@
       });
     }
 
+    let cad = null;
+    if (layers.cad && layers.cad.features.length) {
+      cad = L.geoJSON(layers.cad, {
+        pane: 'cadPane',
+        style: (feature) => {
+          const category = feature.properties.category;
+          const isArea = feature.geometry.type === 'Polygon' || feature.geometry.type === 'MultiPolygon';
+          return {
+            pane: 'cadPane',
+            color: feature.properties.color || '#64748b',
+            weight: category === 'Road' ? 2.2 : 1.35,
+            opacity: 0.9,
+            dashArray: category === 'Road centreline' || category === 'Drain centreline' ? '7 4' : null,
+            fillColor: feature.properties.color || '#64748b',
+            fillOpacity: isArea ? (category === 'Building' ? 0.16 : 0.12) : 0,
+            lineJoin: 'round',
+            lineCap: 'round'
+          };
+        },
+        pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+          pane: 'cadPane',
+          radius: 3.4,
+          color: '#fff',
+          weight: 1,
+          fillColor: feature.properties.color || '#64748b',
+          fillOpacity: 0.95
+        }),
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties;
+          layer.bindTooltip(`${props.name} · ${props.category}`, { sticky: true, direction: 'top', className: 'map-tip' });
+          const rows = [
+            ['Category', props.category],
+            ['CAD layer', props.layer],
+            props.block ? ['Block', props.block] : null,
+            ['Source', props.source]
+          ].filter(Boolean);
+          layer.bindPopup(popupCard('CAD entity', props.name, rows, props.source), { maxWidth: 300, keepInView: true });
+        }
+      });
+    }
+
     let photos = null;
     if (layers.photos && layers.photos.features.length) {
       const compactPhotoLayout = window.matchMedia('(max-width: 1200px)').matches;
@@ -1828,6 +1883,7 @@
     if (staticPoints) state.layerGroups.static = staticPoints;
     if (surveyPoints) state.layerGroups.surveyPoints = L.layerGroup([surveyPoints]);
     if (floodHotspots) state.layerGroups.floodHotspots = floodHotspots;
+    if (cad) state.layerGroups.cad = cad;
     if (photos) state.layerGroups.photos = photos;
     if (data.ortho) {
       const ortho = L.imageOverlay(data.ortho.url, data.ortho.bounds, {

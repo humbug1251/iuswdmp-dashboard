@@ -118,6 +118,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Catchment boundary | Real - `SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`, 690.37 sq km subcatchment model domain |
 | Drains surveyed | Real - `Conduits_till_Survey_03_NDec.shp`, 10,195 mapped segments, 325.83 km |
 | Flood hotspots | Real - **35 waterlogging hotspot points** from `Saharanpur_Waterlogging_Hotspots.kml` |
+| CAD drawing | Real - **2,478 CAD entities** from `SHARANAPUR-R1.dxf`: buildings, roads, drains, nalas, canals, culverts, chambers, manholes, TBM, tanks and linework |
 | Subcatchments | Real — **1,135 WDT subcatchment polygons** (690.38 sq km, clipped to the outer boundary); 5 tag classes colour-coded: Nagdeo River, Dhamola River, Paondhoi River, Open Field and WDT |
 | WDT channels | Real — **1,783 channel lines** (2,058.2 km, clipped to the outer boundary); geometry simplified for display |
 | GCP marked | Real — 181 mapped points from 182 KML placemarks (WPR reports 182 completed) |
@@ -472,6 +473,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
 - Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 - Saharanpur flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Saharanpur_Waterlogging_Hotspots.kml`
+- Saharanpur CAD drawing: `C:\Users\swaga\Downloads\SHARANAPUR-R1.dxf` (converted from `Incoming Data/Saharanpur/DWG/SHARANAPUR-R1.dwg`, UTM 43N; CAD text/hatches omitted)
 - Saharanpur subcatchments: `Incoming Data/Saharanpur/Subcatchments_1/SRE_DEM_10m_60Ha_Submodel_Subcatchments.shp`
 - Saharanpur WDT channels: `Incoming Data/Saharanpur/WDT Channels/WDT Channels.shp`
 - Saharanpur catchment boundary: `Incoming Data/Saharanpur/Catchment Outer Boundary/SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`
