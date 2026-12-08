@@ -3288,6 +3288,10 @@ p {
   pointer-events: none;
 }
 
+.cad-levels-canvas {
+  pointer-events: none;
+}
+
 .tbm-icon {
   display: block;
   width: 10px;

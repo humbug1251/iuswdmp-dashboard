@@ -40,6 +40,7 @@
     namedDrains: false,
     floodHotspots: false,
     cad: false,
+    cadLevels: false,
     gcp: false,
     tbm: false,
     static: false,
@@ -972,6 +973,7 @@
       namedDrains: layers.namedDrains && layers.namedDrains.features ? layers.namedDrains.features.length : 0,
       floodHotspots: layers.floodHotspots && layers.floodHotspots.features ? layers.floodHotspots.features.length : 0,
       cad: layers.cad && layers.cad.features ? layers.cad.features.length : 0,
+      cadLevels: layers.cadLevels && layers.cadLevels.features ? layers.cadLevels.features.length : 0,
       gcp: (layers.gcp.features || []).length,
       tbm: (layers.tbm.features || []).length,
       static: (layers.static && layers.static.features ? layers.static.features : []).length,
@@ -1059,6 +1061,7 @@
         ${counts.cad > 0 && cadCategories.size > 1 ? `<div class="layer-sublegend" aria-label="CAD drawing categories">
           ${Array.from(cadCategories.entries()).map(([category, color]) => `<span><i class="line-key" style="border-top-color:${color}"></i>${escapeHtml(category)}</span>`).join('')}
         </div>` : ''}
+        ${counts.cadLevels > 0 ? layerRow('cadLevels', 'CAD Levels', `${formatNumber(counts.cadLevels, 0)} levels`, 'dot', '#0f766e', '', true) : ''}
         ${counts.wdtChannels > 0 ? layerRow('wdtChannels', 'WDT Channels', `${formatNumber(counts.wdtChannels, 0)} channels · ${formatNumber(data.wdtStats && data.wdtStats.length_km, 1)} km`, 'line', '#1d4ed8', '', true) : ''}
         ${counts.namedDrains > 0 ? layerRow('namedDrains', 'Primary Drains & Outfalls', `${formatNumber(data.namedDrainsStats.segments, 0)} segments · ${formatNumber(data.namedDrainsStats.points, 0)} points`, 'line', '#0f766e', '', true) : ''}
         ${counts.gcp > 0 ? layerRow('gcp', 'GCP Marked', `${formatNumber(gcpCount, 0)} points`, 'dot', '#d94f70', '', true) : ''}
@@ -1192,6 +1195,7 @@
       drainsPane: 390,
       namedDrainsPane: 392,
       floodHotspotsPane: 401,
+      cadLevelsPane: 402,
       surveyPane: 395,
       pointsPane: 400
     };
@@ -1380,6 +1384,178 @@
         ]));
       this._popup = popup;
       popup.openOn(this._map);
+    }
+  });
+
+  const CadLevelLayer = L.Layer.extend({
+    initialize: function (dataset, options) {
+      L.setOptions(this, options || {});
+      this._dataset = dataset;
+      this._count = dataset.features.length;
+      this._points = dataset.features.map((feature) => ({
+        lon: feature.geometry.coordinates[0],
+        lat: feature.geometry.coordinates[1],
+        props: feature.properties
+      }));
+      this._worldX = null;
+      this._worldY = null;
+    },
+
+    onAdd: function (map) {
+      this._map = map;
+      this._canvas = L.DomUtil.create('canvas', 'cad-levels-canvas');
+      this._canvas.setAttribute('aria-hidden', 'true');
+      const pane = map.getPane(this.options.pane) || map.getPanes().overlayPane;
+      pane.appendChild(this._canvas);
+      this._containerClick = (event) => this._handleContainerClick(event);
+      map.getContainer().addEventListener('click', this._containerClick, true);
+      map.on('moveend zoomend resize', this._reset, this);
+      this._reset();
+    },
+
+    onRemove: function (map) {
+      map.off('moveend zoomend resize', this._reset, this);
+      if (this._containerClick) map.getContainer().removeEventListener('click', this._containerClick, true);
+      this._containerClick = null;
+      if (this._popup) {
+        map.closePopup(this._popup);
+        this._popup = null;
+      }
+      if (this._canvas && this._canvas.parentNode) this._canvas.parentNode.removeChild(this._canvas);
+      this._canvas = null;
+      this._map = null;
+    },
+
+    _project: function () {
+      if (this._worldX) return;
+      const xs = new Float64Array(this._count);
+      const ys = new Float64Array(this._count);
+      for (let i = 0; i < this._count; i += 1) {
+        const point = this._points[i];
+        const sin = Math.sin(point.lat * Math.PI / 180);
+        xs[i] = (point.lon + 180) / 360 * SURVEY_POINT_WORLD;
+        ys[i] = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * SURVEY_POINT_WORLD;
+      }
+      this._worldX = xs;
+      this._worldY = ys;
+    },
+
+    _offsets: function () {
+      const map = this._map;
+      const shift = map.containerPointToLayerPoint([0, 0]);
+      const origin = map.getPixelOrigin();
+      return { x: origin.x + shift.x, y: origin.y + shift.y };
+    },
+
+    _reset: function () {
+      if (!this._map || !this._canvas) return;
+      this._project();
+      const map = this._map;
+      const size = map.getSize();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      L.DomUtil.setPosition(this._canvas, map.containerPointToLayerPoint([0, 0]));
+      this._canvas.width = Math.max(1, Math.round(size.x * dpr));
+      this._canvas.height = Math.max(1, Math.round(size.y * dpr));
+      this._canvas.style.width = size.x + 'px';
+      this._canvas.style.height = size.y + 'px';
+      this._dpr = dpr;
+      this._draw();
+    },
+
+    _draw: function () {
+      const map = this._map;
+      const canvas = this._canvas;
+      if (!map || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = map.getSize();
+      const dpr = this._dpr || 1;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, size.x, size.y);
+
+      const zoom = map.getZoom();
+      const scale = Math.pow(2, SURVEY_POINT_MAX_ZOOM - zoom);
+      const offset = this._offsets();
+      const showLabels = zoom >= 15;
+      const maxX = size.x + 8;
+      const maxY = size.y + 8;
+      const xs = this._worldX;
+      const ys = this._worldY;
+
+      ctx.font = '10px "IBM Plex Mono", monospace';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+      ctx.fillStyle = '#0f172a';
+      const occupied = [];
+
+      for (let i = 0; i < this._count; i += 1) {
+        const x = xs[i] / scale - offset.x;
+        const y = ys[i] / scale - offset.y;
+        if (x < -8 || y < -8 || x > maxX || y > maxY) continue;
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.75)';
+        ctx.beginPath();
+        ctx.arc(x, y, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+        if (!showLabels) continue;
+        const label = this._points[i].props.elevation_label;
+        if (!label) continue;
+        const labelWidth = ctx.measureText(label).width;
+        const left = x + 3;
+        const top = y - 9;
+        const right = left + labelWidth;
+        const bottom = top + 12;
+        let overlaps = false;
+        for (const rect of occupied) {
+          if (left < rect[2] && right > rect[0] && top < rect[3] && bottom > rect[1]) {
+            overlaps = true;
+            break;
+          }
+        }
+        if (overlaps) continue;
+        occupied.push([left - 1, top - 1, right + 1, bottom + 1]);
+        ctx.strokeText(label, left, y - 3);
+        ctx.fillText(label, left, y - 3);
+      }
+    },
+
+    _nearest: function (point) {
+      const map = this._map;
+      const zoom = map.getZoom();
+      const scale = Math.pow(2, SURVEY_POINT_MAX_ZOOM - zoom);
+      const offset = this._offsets();
+      let best = -1;
+      let bestDist = 160;
+      for (let i = 0; i < this._count; i += 1) {
+        const dx = this._worldX[i] / scale - offset.x - point.x;
+        const dy = this._worldY[i] / scale - offset.y - point.y;
+        const dist = dx * dx + dy * dy;
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      }
+      return best;
+    },
+
+    _handleContainerClick: function (event) {
+      if (!this._map || !this._canvas || event.button !== 0) return;
+      if (event.target && event.target.closest && event.target.closest('.leaflet-popup, .leaflet-control')) return;
+      const best = this._nearest(this._map.mouseEventToContainerPoint(event));
+      if (best < 0) return;
+      event.stopPropagation();
+      event.preventDefault();
+      const point = this._points[best];
+      const props = point.props;
+      const rows = [
+        props.point_no ? ['Point no.', props.point_no] : null,
+        props.description ? ['Description', props.description] : null,
+        props.elevation_label ? ['Elevation', props.elevation_label + ' m'] : null,
+        ['Source', props.source]
+      ].filter(Boolean);
+      this._popup = L.popup({ maxWidth: 280 })
+        .setLatLng([point.lat, point.lon])
+        .setContent(popupCard('CAD level', props.name, rows))
+        .openOn(this._map);
     }
   });
 
@@ -1823,6 +1999,11 @@
       });
     }
 
+    let cadLevels = null;
+    if (layers.cadLevels && layers.cadLevels.features.length) {
+      cadLevels = new CadLevelLayer(layers.cadLevels, { pane: 'cadLevelsPane' });
+    }
+
     let photos = null;
     if (layers.photos && layers.photos.features.length) {
       const compactPhotoLayout = window.matchMedia('(max-width: 1200px)').matches;
@@ -1884,6 +2065,7 @@
     if (surveyPoints) state.layerGroups.surveyPoints = L.layerGroup([surveyPoints]);
     if (floodHotspots) state.layerGroups.floodHotspots = floodHotspots;
     if (cad) state.layerGroups.cad = cad;
+    if (cadLevels) state.layerGroups.cadLevels = L.layerGroup([cadLevels]);
     if (photos) state.layerGroups.photos = photos;
     if (data.ortho) {
       const ortho = L.imageOverlay(data.ortho.url, data.ortho.bounds, {
