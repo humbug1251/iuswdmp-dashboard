@@ -784,6 +784,9 @@
     if (c.static) {
       cards.push(metricCard('Static Points', points(c.static.done), 'points', points(c.static.planned), 'points', c.static.pct, '#6d5aa8'));
     }
+    if (c.tbm) {
+      cards.push(metricCard('TBM Marked', points(c.tbm.done), 'benchmarks', points(c.tbm.planned), 'benchmarks', c.tbm.pct, '#6d5aa8'));
+    }
 
     if (city.lidarCard !== false) {
       if (c.lidar && c.lidar.unit === 'sq km') {

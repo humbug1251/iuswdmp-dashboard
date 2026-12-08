@@ -199,20 +199,20 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 34.652,
+          "done": 34.6,
           "planned": 31.4,
           "pct": 100.0,
           "unit": "km",
-          "decimals": 3,
-          "note": "45 primary drains identified and completed; 34.652 km cumulative"
+          "decimals": 1,
+          "note": "45 primary drains identified and completed; 34.6 km cumulative"
         },
         "secondaryTertiary": {
-          "done": 469.2796,
+          "done": 590.5,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "decimals": 4,
-          "note": "Combined secondary (57.058 km) + tertiary (412.2216 km); target not notified"
+          "decimals": 1,
+          "note": "Combined secondary and tertiary drains; target not notified"
         },
         "road": {
           "done": 367,
@@ -238,6 +238,12 @@ window.DASHBOARD = {
           "pct": 100.0,
           "unit": "sq km",
           "note": "Ortho received 2 Nov, DSM 6 Nov; DTM processing expected 3rd week of Nov; 1.63 sq km restricted area excluded"
+        },
+        "tbm": {
+          "done": 71,
+          "planned": null,
+          "pct": null,
+          "unit": "nos"
         }
       },
       "milestones": [
@@ -280,12 +286,12 @@ window.DASHBOARD = {
       "notes": [
         "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 4 Dec 2026.",
         "City area is 56.24 sq km as per the RFP and 40.1 sq km as per the ward KML; the supplied outer boundary measures 56.46 sq km.",
-        "Latest cumulative survey: primary 34.652 km, secondary/tertiary 469.2796 km (total 503.9316 km), road 367 km, GCP 77 / 77, static 5 / 5.",
+        "Latest cumulative survey: primary 34.6 km, secondary/tertiary 590.5 km (total 625.1 km), road 367 km, GCP 77 / 77, static 5 / 5.",
         "The 4 Dec survey classification SHP contains 5,779 features and 508.4 km: primary 34.652 km, secondary 57.058 km, tertiary 412.2216 km; 8 canal/road/other segments (4.6 km) are unclassified.",
-        "The classified SHP gives secondary + tertiary 469.2796 km; this replaces the earlier reconciled 515.1 km figure.",
+        "The reported cumulative secondary/tertiary is 590.5 km; the classified SHP covers 469.28 km of secondary + tertiary.",
         "The map drains layer has been updated to the 4 Dec survey classification (5,779 segments / 508.4 km).",
         "LiDAR acquisition covered 54.825 sq km; 1.63 sq km is excluded as Army/Jail restricted area. Ortho and DSM are received; DTM processing is expected in the 1st week of December.",
-        "Static points come from SP+TBM Locations.kml; the TBM layer is built from SHAHJANPUR MERGED TBM EXCEL.xlsx (71 rows, one duplicate at TBM6 removed, 70 benchmarks with elevations).",
+        "Static points come from SP+TBM Locations.kml; the TBM layer is built from SHAHJANPUR MERGED TBM EXCEL.xlsx (71 rows, 71 benchmarks; TBM and TBM6 are 4 cm apart).",
         "The drone-block KML contains 28 polygons including a Jail area; the Jail polygon is excluded, leaving 27 survey blocks.",
         "The ortho overlay is generated from ORI.tif at 1.9 m resolution and masked to the outer boundary."
       ],
