@@ -129,6 +129,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Survey photos | Real - 2,107 compressed photos from `Saharanpur_Combined_photos.kmz` |
 | Drone survey blocks | Real — 14 merged flight-plan polygons |
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
+| DSM | Real - `SAHARANPUR DSM.tif` (53.7 GB source) compressed to a 1.99 m/px WebP colour-relief overlay, masked to the outer boundary; elevation 263.6-343.6 m (stretch 270.4-290.7 m) |
 
 The latest cumulative survey (3 Dec) reports 14.55 km primary drains, 18.47 km secondary, 264.99 km tertiary (283.46 km combined), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
 
@@ -480,6 +481,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur WDT channels: `Incoming Data/Saharanpur/WDT Channels/WDT Channels.shp`
 - Saharanpur catchment boundary: `Incoming Data/Saharanpur/Catchment Outer Boundary/SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`
 - Saharanpur ortho: `Incoming Data/Saharanpur/ORI/SAHARANPUR_ORTHO.ecw`
+- Saharanpur DSM: `C:\Users\swaga\Downloads\SAHARANPUR DSM.tif`
 - Moradabad WPR: `Incoming Data/WPR _7to13/Moradabad_WPR_7_11_2026to13_11_2026.docx`
 - Moradabad layers: `Incoming Data/Moradabad/`
 - Moradabad drains: `Incoming Data/Moradabad/Drains/4th Dec/` (`Primary_Drains_till_20_11_2026.shp`, `Secondary_Drains_till_02_12_2026.shp`, `Tertiary_Drains_till_02_12_2026.shp`)
