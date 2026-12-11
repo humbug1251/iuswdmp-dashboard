@@ -524,11 +524,11 @@ window.DASHBOARD = {
           "decimals": 2
         },
         "secondaryTertiary": {
-          "done": 580.737,
+          "done": 684.255,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary and tertiary drains through 3 Dec; target not notified",
+          "note": "Combined secondary and tertiary drains through 10 Dec; target not notified",
           "decimals": 3
         },
         "static": {
@@ -553,16 +553,16 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 3 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 10 Dec 2026.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
-        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 580.737 km (total 668.817 km), static 10 / 10.",
+        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 684.255 km (total 772.335 km), static 10 / 10.",
         "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
-        "DGPS deployment is 1 base and 6 rovers.",
+        "DGPS deployment is 2 base and 7 rovers.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",
         "The 5 Nov primary layer contains 20 alignments and 74.7 km; the secondary/tertiary SHP has 189 secondary, 64 tertiary and 730 unclassified segments.",
-        "Map drains use the 3 Dec complete SHP: 5,009 mapped segments / 661.09 km (8 blank geometries skipped). Only tagged source layers carry a hierarchy, so most segments are shown as Unclassified.",
+        "Map drains use the 10 Dec complete SHP: 8,031 mapped segments / 764.64 km (8 blank geometries skipped). Only tagged source layers carry a hierarchy, so most segments are shown as Unclassified.",
         "Outfalls identified: 5."
       ],
       "gcpAvailable": false,

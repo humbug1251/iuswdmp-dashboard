@@ -38,7 +38,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Shahjahanpur | 27 Nov – 4 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 27 Nov – 4 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 3 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 27 Nov – 4 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 4 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
-| Meerut | 27 Nov – 4 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 3 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
+| Meerut | 27 Nov - 4 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 10 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
 | Ghaziabad | 27 Nov – 4 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 3 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
 > The official spelling **Shahjahanpur** is used (the source folder is also `Shahjahanpur`).
@@ -170,7 +170,7 @@ The mapped drain lengths are **147.53 km primary**, **119.36 km secondary** and 
 | Buffer boundary | Real - `Meerut_Survey Boundary.shp`, 188.82 sq km |
 | Catchment boundary | Real - union of the 787 subcatchments in `Meerut_Subcatchments 50Ha.shp`, **400.94 sq km** |
 | Subcatchments | Real - **787 subcatchment polygons** (400.94 sq km); two tagged classes from `TAG` (`meerut` → Meerut, and `1`), colour-coded |
-| Drains surveyed | Real - `COMPLETE DRAINS TILL DEC 3.shp`; 5,009 mapped segments, 661.09 km |
+| Drains surveyed | Real - `COMPLETE DRAINS TILL DEC 10.shp`; 8,031 mapped segments, 764.64 km |
 | Flood hotspots | Real - **5 waterlogging hotspot points** from `Meerut_Waterlogging_Hotspots.kml` |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
@@ -180,7 +180,7 @@ The mapped drain lengths are **147.53 km primary**, **119.36 km secondary** and 
 | Drone survey blocks | Not required for Meerut |
 | Ortho image | Not supplied for Meerut |
 
-WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km), secondary + tertiary 580.737 km, road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 74.7 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 3 Dec SHP brings the map to 5,009 segments / 661.09 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 539.34 km; 8 blank geometries skipped).
+WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km), secondary + tertiary 684.255 km, road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 74.7 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 10 Dec SHP brings the map to 8,031 segments / 764.64 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 642.90 km; 8 blank geometries skipped).
 
 ### Ghaziabad layers
 
@@ -497,7 +497,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad DSM: `Incoming Data/Moradabad/DSM_05Dec/DSM/DSM.tif`
 - Meerut WPR: `Incoming Data/WPR _7to13/Meerut_Weekly_Progress_Report_06Nov12Nov.docx`
 - Meerut layers and TBM/static points: `Incoming Data/Meerut/`, `Incoming Data/Meerut/Drain_Data_Digitised/Meerut Survey Progress_Til 12th Nov.kml`, `Incoming Data/Meerut/TBM_KML/TBM.kmz`
-- Meerut drains: `Incoming Data/Meerut/Drain_Data_Digitised/COMPLETE DRAINS TILL DEC 3/COMPLETE DRAINS TILL DEC 3.shp`
+- Meerut drains: `Incoming Data/Meerut/Drain_Data_Digitised/COMPLETE DRAINS TILL DEC 10/COMPLETE DRAINS TILL DEC 10/COMPLETE DRAINS TILL DEC 10.shp`
 - Meerut flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Meerut_Waterlogging_Hotspots.kml`
 - Meerut catchment boundary and subcatchments: `Incoming Data/Moradabad/Meerut_Subcatchments 50Ha/Meerut_Subcatchments 50Ha.shp`
 - Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS_clean.csv`
