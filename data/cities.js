@@ -43,7 +43,7 @@ window.DASHBOARD = {
       "outfalls": 3,
       "surveyTeam": {
         "base": 2,
-        "rovers": 7,
+        "rovers": 1,
         "members": 10
       },
       "components": {
