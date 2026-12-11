@@ -125,7 +125,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | GCP marked | Real — 181 mapped points from 182 KML placemarks (WPR reports 182 completed) |
 | TBM | `SAHARANPUR_TBM.csv` — **42 points** (40 unique labels; TBM1 and TBM3 repeat); elevations from `TBM_KML.kml` where matched |
 | Static points | Real — **5 points** from `SAHARANPUR STATIC POINTS 1.csv` (UTM 43N converted to WGS84); elevations from Ortho H |
-| Survey points | Real — **109,126 DGPS observations** from `All_Survey_Data.shp`, Sep–Nov 2026; 153 source files, 61 dates and 48 team labels; UTM 43N converted to WGS84 |
+| Survey points | Real — **138,370 DGPS observations** from `ALL_Processed_Data.csv`, up to 10 Dec 2026; 883 attribute labels; elevations 224.95–293.66 m; UTM 43N converted to WGS84 |
 | Survey photos | Real - 2,107 compressed photos from `Saharanpur_Combined_photos.kmz` |
 | Drone survey blocks | Real — 14 merged flight-plan polygons |
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
@@ -149,7 +149,7 @@ The 3 Dec drain SHP (`Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 | GCP marked | Real — 202 unique KML points (WPR reports 206) |
 | TBM | 102 points from `TBM.kml`; all carry elevations from the KML (190.51–209.96 m); 3 repeat readings share one benchmark |
 | Static points | Real - 10 points from `Static_Points.csv` (MRD-ST-01 to MRD-ST-10); coordinates from the description field, elevations 192.26–203.71 m |
-| Survey points | Real - **82,013 DGPS observations** from `Compile_Survey_Data_till_26_11_2026.shp`; 82,001 carry usable elevations (up to 209.98 m), UTM 44N converted to WGS84 |
+| Survey points | Real - **127,784 DGPS observations** from `Moradabad_Compile_Survey_data_till_09-12-26_CSV(in).csv`, up to 9 Dec 2026; 2,271 attribute labels; elevations 133.77–223.44 m; UTM 44N converted to WGS84 |
 | Survey photos | Real — 4,786 compressed photos: 943 existing (533 from `Survey_Moradabad_photos.kmz` + 410 from `ALL_IMAGES_photos.kmz`) + 3,843 new from `MORDABAD_SITE_PHOTOS_ALL_photos.kmz` (Sep–Dec 2026; 340 duplicate filenames skipped; 83 flagged CHECK) |
 | Drone survey blocks | Real — 14 block KMLs |
 | Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px; full mosaic shown, white background transparent; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
@@ -175,7 +175,7 @@ The mapped drain lengths are **147.53 km primary**, **141.28 km secondary** and 
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
 | Survey photos | Real - 887 compressed photos: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) |
-| Survey points | Real - **58,268 DGPS observations** from `DGPS_clean.csv`; elevations 189.99–258.99 m (13 blank), 1,168 attribute labels, dates 04 Nov–20 Nov 2026 where recorded |
+| Survey points | Real - **106,774 DGPS observations** from `DGPS POINTS COMBINED TILL DEC 09_CLEAN.csv`, up to 9 Dec 2026; elevations 189.99-258.99 m (2 blank), 268 attribute labels; UTM 43N converted to WGS84 |
 | GCP marked | Not reported for Meerut |
 | Drone survey blocks | Not required for Meerut |
 | Ortho image | Not supplied for Meerut |
@@ -197,7 +197,7 @@ WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 85.59 km
 | TBM | Real — 22 points from `Ghaziabad_Most_22_TBMs.csv`; TBM 6 is a CAD/grid point, the rest are RTK fixes |
 | Static points | Real - six points from `Static Points_GZB.shp`, elevations from `GAZIABAD Main Control Points.csv`; `Static Point 8.kmz` contains ST08 |
 | Survey photos | Real - 1,329 compressed photos: 298 from `Survey_Photos_photos.kmz` + 84 from `Photos_photos.kmz` + 600 from `Ghaziabad_Photos_WithCoordinates.kmz` + 347 from `20-22_photos.kmz` (23 Sep–22 Nov 2026) |
-| Survey points | Real - **98,196 DGPS observations** from `Survey_Points.shp`; 67 survey dates (13 Sep–28 Nov 2026), 12 team labels, UTM 43N converted to WGS84; 20 invalid coordinates excluded |
+| Survey points | Real - **92,627 DGPS observations** from `All_CSV_Combined_Ghaziabad.csv`; 66 survey dates (13 Sep-27 Nov 2026), 2,087 attribute labels, UTM 43N converted to WGS84; 33 invalid or out-of-range points excluded |
 | GCP marked | Not reported for Ghaziabad |
 | Drone survey blocks | Not required for Ghaziabad |
 | Ortho image | Not supplied for Ghaziabad |
@@ -471,7 +471,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
 - Saharanpur photos: `Incoming Data/Saharanpur/Photos KML/Saharanpur_Combined_photos.kmz`
-- Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/All_Survey_Data.shp`
+- Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/ALL_Processed_Data.csv`
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
 - Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 - Saharanpur flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Saharanpur_Waterlogging_Hotspots.kml`
@@ -490,7 +490,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`
 - Moradabad subcatchments: `Incoming Data/Moradabad/Subcatchments_Model_Classification/Moradabad_Catchment_R2.Subcatchments.shp` (file records UTM 43N but coordinates are UTM 44N)
 - Moradabad TBM: `Incoming Data/Moradabad/TBM Points/TBM.kml`
-- Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Compile_Survey_Data_till_26_11_2026.shp`
+- Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Moradabad_Compile_Survey_data_till_09-12-26_CSV(in).csv`
 - Moradabad photos: `Incoming Data/Moradabad/Photos_26 Update/2) SITE IMAGES/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Moradabad new site photos (Dec 2026): `C:\Users\swaga\Downloads\MORDABAD SITE PHOTOS ALL\MORDABAD_SITE_PHOTOS_ALL_photos.kmz`
 - Moradabad ortho: `Incoming Data/Moradabad/ORI/Downscaled_ORI.tif`
@@ -500,7 +500,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Meerut drains: `Incoming Data/Meerut/Drain_Data_Digitised/COMPLETE DRAINS TILL DEC 10/COMPLETE DRAINS TILL DEC 10/COMPLETE DRAINS TILL DEC 10.shp`
 - Meerut flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Meerut_Waterlogging_Hotspots.kml`
 - Meerut catchment boundary and subcatchments: `Incoming Data/Moradabad/Meerut_Subcatchments 50Ha/Meerut_Subcatchments 50Ha.shp`
-- Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS_clean.csv`
+- Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS POINTS COMBINED TILL DEC 09_CLEAN.csv`
 - Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Ghaziabad WPR: `Incoming Data/WPR _7to13/Ghaziabad_WPR_20261113.docx`
 - Ghaziabad layers: `Incoming Data/Ghaziabad/Boundary Shapefiles/`, `Incoming Data/Ghaziabad/Digitized Drains/`
@@ -510,7 +510,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Ghaziabad catchment boundary: `Incoming Data/Ghaziabad/Subcatchment_Boundary/GZB_Subcatchment_Boundary_1.shp`
 - Ghaziabad subcatchments and WDT channels: `Incoming Data/Ghaziabad/New Catchment/GZB/Subcatchments.shp`, `Incoming Data/Ghaziabad/WDT Channels (GZB)/WDT Channels.shp`
 - Ghaziabad photos: `Incoming Data/Ghaziabad/Photos/Photos_photos.kmz`, `Incoming Data/Ghaziabad/KMZ_Photos/KMZ_Photos/Ghaziabad_Photos_WithCoordinates.kmz`, `Incoming Data/Ghaziabad/Photos/20-22/20-22_photos.kmz`
-- Ghaziabad DGPS survey points: `Incoming Data/Ghaziabad/DGPS_Update/Survey_Points.shp`
+- Ghaziabad DGPS survey points: `Incoming Data/Ghaziabad/DGPS_Update/All_CSV_Combined_Ghaziabad.csv`
 - Ghaziabad static points: `Incoming Data/Ghaziabad/Static Points/`
 - Ghaziabad TBM points: `Incoming Data/Ghaziabad/TBM/Ghaziabad_Most_22_TBMs.csv`
 - Shahjahanpur WPR: `Incoming Data/WPR _7to13/Weekly Report_ UP_Shahajanpur_ 6th Nov to 12th Nov.docx`
