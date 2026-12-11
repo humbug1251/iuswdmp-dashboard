@@ -430,14 +430,14 @@ window.DASHBOARD = {
           "note": "148 km cumulative alignment; 140 km target exceeded"
         },
         "secondary": {
-          "done": 117.96,
+          "done": 140.44,
           "planned": null,
           "pct": null,
           "unit": "km",
           "decimals": 2
         },
         "tertiary": {
-          "done": 206,
+          "done": 280.85,
           "planned": null,
           "pct": null,
           "unit": "km",
@@ -471,10 +471,10 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 4 Dec 2026.",
+        "Latest WPR period: 27 Nov – 4 Dec 2026; drain totals updated to 10 Dec 2026.",
         "City area is 85.2 sq km as per the RFP and 64.52 sq km as per the Nagar Nigam KML.",
-        "Latest cumulative survey: primary 148 km, secondary 117.96 km, tertiary 206 km (total 471.96 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
-        "Drain progress uses the 4 Dec classified SHPs: primary 148 km, secondary 117.96 km and tertiary 206 km (471.96 km total). The map layer is built from the same SHPs: 3,593 mapped segments / 467.32 km.",
+        "Latest cumulative survey: primary 148 km, secondary 140.44 km, tertiary 280.85 km (total 569.29 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
+        "Drain progress uses the 10 Dec classified SHPs: primary 148 km, secondary 140.44 km and tertiary 280.85 km (569.29 km total). The map layer is built from the same SHPs: 5,093 mapped segments / 565.34 km.",
         "The WPR reports 69.123 km of actual invert/desilting on primary drains.",
         "The GCP KML contains 202 unique points; the WPR reports 206 GCPs completed.",
         "The TBM layer uses 102 points from TBM.kml, replacing the photo-derived set; all points carry KML elevations (190.51–209.96 m) and three readings repeat one benchmark.",

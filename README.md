@@ -37,7 +37,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Firozabad | 27 Nov – 4 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
 | Shahjahanpur | 27 Nov – 4 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 27 Nov – 4 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 3 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
-| Moradabad | 27 Nov – 4 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 4 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
+| Moradabad | 27 Nov - 4 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 10 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
 | Meerut | 27 Nov - 4 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 10 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
 | Ghaziabad | 27 Nov - 4 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 10 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
@@ -144,7 +144,7 @@ The 3 Dec drain SHP (`Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 | Buffer boundary | Real - AOI KML, 100.39 sq km |
 | Catchment boundary | Real - `Moradabad_Model_Domain.shp`, 183.9 sq km model domain |
 | Subcatchments | Real — **328 subcatchment polygons** (145.73 sq km, clipped to the 183.9 sq km model domain); 13 tag classes: Sub-Basin1–12 and Unclassified |
-| Drains surveyed | Real - 4 Dec primary/secondary/tertiary SHPs; 3,593 mapped segments, 467.32 km |
+| Drains surveyed | Real - 10 Dec primary/secondary/tertiary SHPs; 5,093 mapped segments, 565.34 km |
 | Flood hotspots | Real - **15 locations** from `PPT/Moradabad_Flooding_Hotspots.kml`: 4 surveyed points, 7 approximate points and 4 approximate ward areas |
 | GCP marked | Real — 202 unique KML points (WPR reports 206) |
 | TBM | 102 points from `TBM.kml`; all carry elevations from the KML (190.51–209.96 m); 3 repeat readings share one benchmark |
@@ -155,11 +155,11 @@ The 3 Dec drain SHP (`Digitalised_SHP/03rd_Dec/Conduits_till_Survey_03_NDec.shp`
 | Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px; full mosaic shown, white background transparent; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
 | DSM | Real — `DSM.tif` (5 Dec 2026), 10 m/px, elevation 127.1–161.1 m (stretch 131.8–147.8 m), colour-relief overlay masked to the outer boundary; `assets/dsm/Moradabad_DSM_Overlay.webp` |
 
-Latest cumulative survey (4 Dec 2026): primary 148 / 140 km, secondary 117.96 km, tertiary 206 km (combined 323.96 km; total 471.96 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
+Latest cumulative survey (10 Dec 2026): primary 148 / 140 km, secondary 140.44 km, tertiary 280.85 km (combined 421.29 km; total 569.29 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
 
 The TBM layer now uses 102 points from `TBM.kml`, replacing the earlier photo-derived 70-point set. Every point carries its KML elevation (190.51–209.96 m); three readings at 28.829232 N / 78.724132 E are repeats of one benchmark.
 
-The mapped drain lengths are **147.53 km primary**, **119.36 km secondary** and **200.43 km tertiary** (3,593 segments, 467.32 km total). These differ from the reported cumulative totals because the 4 Dec SHPs are a separate compilation.
+The mapped drain lengths are **147.53 km primary**, **141.28 km secondary** and **276.56 km tertiary** (5,093 segments, 565.34 km total). These differ from the reported cumulative totals because the 10 Dec SHPs are a separate compilation.
 
 ### Meerut layers
 
@@ -484,7 +484,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur DSM: `C:\Users\swaga\Downloads\SAHARANPUR DSM.tif`
 - Moradabad WPR: `Incoming Data/WPR _7to13/Moradabad_WPR_7_11_2026to13_11_2026.docx`
 - Moradabad layers: `Incoming Data/Moradabad/`
-- Moradabad drains: `Incoming Data/Moradabad/Drains/4th Dec/` (`Primary_Drains_till_20_11_2026.shp`, `Secondary_Drains_till_02_12_2026.shp`, `Tertiary_Drains_till_02_12_2026.shp`)
+- Moradabad drains: `Incoming Data/Moradabad/Drains/4th Dec/Primary_Drains_till_20_11_2026.shp`, `C:\Users\swaga\Downloads\Secondary Drains\Secondary_Drains_till_10_12_2026.shp`, `C:\Users\swaga\Downloads\Tertiary Drains\Tertiary_Drains_till_10_12_2026.shp`
 - Moradabad flood hotspots: `PPT/Moradabad_Flooding_Hotspots.kml`
 - Moradabad static points: `Incoming Data/Moradabad/Static Points Moradabad/Static_Points.csv`
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`
