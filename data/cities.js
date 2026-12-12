@@ -507,8 +507,8 @@ window.DASHBOARD = {
       },
       "outfalls": 5,
       "surveyTeam": {
-        "base": 2,
-        "rovers": 7,
+        "base": 3,
+        "rovers": 10,
         "members": null
       },
       "aerialSurvey": {
@@ -557,7 +557,7 @@ window.DASHBOARD = {
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
         "Latest cumulative survey: primary 88.08 km, secondary/tertiary 684.255 km (total 772.335 km), static 10 / 10.",
         "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
-        "DGPS deployment is 2 base and 7 rovers.",
+        "DGPS deployment is 3 base and 10 rovers.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",
