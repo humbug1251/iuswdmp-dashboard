@@ -146,8 +146,8 @@ The 10 Dec drain SHP (`Digitalised_SHP/10th_Dec/Conduits_till_Survey_10_Dec.shp`
 | Subcatchments | Real — **328 subcatchment polygons** (145.73 sq km, clipped to the 183.9 sq km model domain); 13 tag classes: Sub-Basin1–12 and Unclassified |
 | Drains surveyed | Real - 10 Dec primary/secondary/tertiary SHPs; 5,093 mapped segments, 565.34 km |
 | Flood hotspots | Real - **15 locations** from `PPT/Moradabad_Flooding_Hotspots.kml`: 4 surveyed points, 7 approximate points and 4 approximate ward areas |
-| GCP marked | Real — 202 unique KML points (WPR reports 206) |
-| TBM | 102 points from `TBM.kml`; all carry elevations from the KML (190.51–209.96 m); 3 repeat readings share one benchmark |
+| GCP marked | Real - 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx` (matching the earlier KML coordinates) with elevations 189.00-209.45 m; WPR reports 206 |
+| TBM | 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv`; all carry POINT IDs and elevations (190.51-209.96 m); no duplicate IDs or coordinates |
 | Static points | Real - 10 points from `Static_Points.csv` (MRD-ST-01 to MRD-ST-10); coordinates from the description field, elevations 192.26–203.71 m |
 | Survey points | Real - **127,784 DGPS observations** from `Moradabad_Compile_Survey_data_till_09-12-26_CSV(in).csv`, up to 9 Dec 2026; 2,271 attribute labels; elevations 133.77–223.44 m; UTM 44N converted to WGS84 |
 | Survey photos | Real — 4,786 compressed photos: 943 existing (533 from `Survey_Moradabad_photos.kmz` + 410 from `ALL_IMAGES_photos.kmz`) + 3,843 new from `MORDABAD_SITE_PHOTOS_ALL_photos.kmz` (Sep–Dec 2026; 340 duplicate filenames skipped; 83 flagged CHECK) |
@@ -157,7 +157,7 @@ The 10 Dec drain SHP (`Digitalised_SHP/10th_Dec/Conduits_till_Survey_10_Dec.shp`
 
 Latest cumulative survey (10 Dec 2026): primary 148 / 140 km, secondary 140.44 km, tertiary 280.85 km (combined 421.29 km; total 569.29 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
 
-The TBM layer now uses 102 points from `TBM.kml`, replacing the earlier photo-derived 70-point set. Every point carries its KML elevation (190.51–209.96 m); three readings at 28.829232 N / 78.724132 E are repeats of one benchmark.
+The TBM layer now uses 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv` (TBM-1 to TBM-91 with M2 and R5 variants); every point carries a POINT ID and elevation (190.51-209.96 m), with no duplicate IDs or coordinates. The GCP layer uses 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx`, which match the earlier KML coordinates and add elevations (189.00-209.45 m); the WPR reports 206 GCPs completed.
 
 The mapped drain lengths are **147.53 km primary**, **141.28 km secondary** and **276.56 km tertiary** (5,093 segments, 565.34 km total). These differ from the reported cumulative totals because the 10 Dec SHPs are a separate compilation.
 
@@ -489,7 +489,8 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad static points: `Incoming Data/Moradabad/Static Points Moradabad/Static_Points.csv`
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`
 - Moradabad subcatchments: `Incoming Data/Moradabad/Subcatchments_Model_Classification/Moradabad_Catchment_R2.Subcatchments.shp` (file records UTM 43N but coordinates are UTM 44N)
-- Moradabad TBM: `Incoming Data/Moradabad/TBM Points/TBM.kml`
+- Moradabad TBM: `Incoming Data/Moradabad/TBM Points/TBM_REGISTER_UNIQUE_CLEAN (2).csv`
+- Moradabad GCP: `Incoming Data/Moradabad/GCP Data/MORADABAD_CP_ELEVATION_CLEAN (2).xlsx`
 - Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Moradabad_Compile_Survey_data_till_09-12-26_CSV(in).csv`
 - Moradabad photos: `Incoming Data/Moradabad/Photos_26 Update/2) SITE IMAGES/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Moradabad new site photos (Dec 2026): `C:\Users\swaga\Downloads\MORDABAD SITE PHOTOS ALL\MORDABAD_SITE_PHOTOS_ALL_photos.kmz`

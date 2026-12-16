@@ -476,8 +476,8 @@ window.DASHBOARD = {
         "Latest cumulative survey: primary 148 km, secondary 140.44 km, tertiary 280.85 km (total 569.29 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
         "Drain progress uses the 10 Dec classified SHPs: primary 148 km, secondary 140.44 km and tertiary 280.85 km (569.29 km total). The map layer is built from the same SHPs: 5,093 mapped segments / 565.34 km.",
         "The WPR reports 69.123 km of actual invert/desilting on primary drains.",
-        "The GCP KML contains 202 unique points; the WPR reports 206 GCPs completed.",
-        "The TBM layer uses 102 points from TBM.kml, replacing the photo-derived set; all points carry KML elevations (190.51–209.96 m) and three readings repeat one benchmark.",
+        "The GCP layer uses 202 points from MORADABAD_CP_ELEVATION_CLEAN (2).xlsx, matching the earlier KML coordinates and adding elevations (189.00–209.45 m); the WPR reports 206 GCPs completed.",
+        "The TBM layer uses 88 unique points from TBM_REGISTER_UNIQUE_CLEAN (2).csv (TBM-1 to TBM-91 with M2 and R5 variants), each with a POINT ID and elevation (190.51–209.96 m); no duplicate IDs or coordinates.",
         "The AOI KML is used as the buffer boundary.",
         "LiDAR area is 100 sq km, 14 blocks; data processing is 75% completed.",
         "Outfalls identified: 15 (subject to change)."
