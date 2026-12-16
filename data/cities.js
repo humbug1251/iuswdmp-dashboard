@@ -325,7 +325,7 @@ window.DASHBOARD = {
       "surveyTeam": {
         "base": 3,
         "rovers": 9,
-        "members": 10
+        "members": 12
       },
       "components": {
         "primary": {
@@ -416,7 +416,7 @@ window.DASHBOARD = {
       },
       "outfalls": 15,
       "surveyTeam": {
-        "base": 1,
+        "base": 2,
         "rovers": 7,
         "members": 10,
         "teams": 4
@@ -594,8 +594,8 @@ window.DASHBOARD = {
       "outfalls": 4,
       "surveyTeam": {
         "base": 3,
-        "rovers": 8,
-        "members": 11
+        "rovers": 14,
+        "members": 18
       },
       "aerialSurvey": {
         "status": "Permission awaited"
@@ -682,7 +682,7 @@ window.DASHBOARD = {
         "Outfalls identified: Shahberi, Raj Nagar Extension, Hindon Ghat and Hindon cut to Yamuna.",
         "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 780.3 km, static 6 / 6.",
         "Primary invert-level survey added 11 km this week; cumulative with invert levels is 171.5 km.",
-        "Current DGPS deployment is 3 base and 8 rovers with 11 team members.",
+        "Current DGPS deployment is 3 base and 14 rovers with 18 team members.",
         "Secondary/tertiary cumulative length updated to 780.3 km after adding 20.3 km secondary and 135.9 km tertiary on 4–10 Dec.",
         "Drain progress adds the 25 Nov (31.1 km), 26 Nov (27.2 km), 1–3 Dec (29.1 km tertiary) and 4–10 Dec (20.3 km secondary + 135.9 km tertiary) digitized lengths; new daily segments remain unclassified in the source SHPs. The map layer now contains 6,991 segments / 718.97 km.",
         "The supplied outer boundary and 100-ward SHP are used for the map; no buffer or AOI layer was supplied.",
