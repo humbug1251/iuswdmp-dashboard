@@ -50,6 +50,7 @@
     wards: false,
     catchment: false,
     subcatchments: false,
+    microCatchments: false,
     wdtChannels: false,
     outer: true,
     buffer: false
@@ -985,6 +986,7 @@
       buffer: (layers.buffer.features || []).length,
       catchment: (layers.catchment && layers.catchment.features ? layers.catchment.features : []).length,
       subcatchments: (layers.subcatchments && layers.subcatchments.features ? layers.subcatchments.features : []).length,
+      microCatchments: (layers.microCatchments && layers.microCatchments.features ? layers.microCatchments.features : []).length,
       wdtChannels: (layers.wdtChannels && layers.wdtChannels.features ? layers.wdtChannels.features : []).length
     };
     const outerArea = layers.outer.features[0] && layers.outer.features[0].properties.area_sqkm;
@@ -1036,6 +1038,7 @@
         ${counts.subcatchments > 0 && subcatchmentTags.size > 1 ? `<div class="layer-sublegend" aria-label="Subcatchment tags">
           ${Array.from(subcatchmentTags).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((tag) => `<span><i class="line-key" style="border-top-color:${subcatchmentTagColors.get(tag) || subcatchmentTagColor(tag)}"></i>${escapeHtml(prettySubcatchmentTag(tag))}</span>`).join('')}
         </div>` : ''}
+        ${counts.microCatchments > 0 ? layerRow('microCatchments', 'Micro Catchment', `${formatNumber(counts.microCatchments, 0)} polygons · ${formatNumber(data.microCatchmentStats && data.microCatchmentStats.area_sqkm, 2)} sq km`, 'poly', '#0d9488', '', true) : ''}
       </div>
       <div class="layer-group">
         <p class="layer-group-title">Survey layers</p>
@@ -1188,6 +1191,7 @@
       catchmentPane: 345,
       cadPane: 384,
       subcatchmentsPane: 335,
+      microCatchmentPane: 336,
       outerPane: 360,
       blocksPane: 388,
       wardsPane: 385,
@@ -1653,6 +1657,31 @@
       });
     }
 
+    let microCatchments = null;
+    if (layers.microCatchments && layers.microCatchments.features.length) {
+      microCatchments = L.geoJSON(layers.microCatchments, {
+        pane: 'microCatchmentPane',
+        renderer: L.canvas({ pane: 'microCatchmentPane', padding: 0.5 }),
+        style: {
+          color: '#0f766e',
+          weight: 0.8,
+          opacity: 0.9,
+          fillColor: '#14b8a6',
+          fillOpacity: 0.12,
+          lineJoin: 'round'
+        },
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties;
+          layer.bindPopup(popupCard('Micro Catchment', props.name, [
+            ['Area', props.area_sqkm != null ? formatNumber(props.area_sqkm * 100, 2) + ' ha' : '—'],
+            ['Slope', props.slope_pct != null ? formatNumber(props.slope_pct, 2) + '%' : '—'],
+            ['Impervious', props.imperv_pct != null ? formatNumber(props.imperv_pct, 1) + '%' : '—'],
+            ['Source', props.source]
+          ], props.source));
+        }
+      });
+    }
+
     const wardLabels = L.layerGroup();
     const wards = L.geoJSON(layers.wards, {
       pane: 'wardsPane',
@@ -2060,6 +2089,7 @@
     if (namedDrains) state.layerGroups.namedDrains = namedDrains;
     if (catchment) state.layerGroups.catchment = catchment;
     if (subcatchments) state.layerGroups.subcatchments = subcatchments;
+    if (microCatchments) state.layerGroups.microCatchments = microCatchments;
     if (wdtChannels) state.layerGroups.wdtChannels = wdtChannels;
     if (staticPoints) state.layerGroups.static = staticPoints;
     if (surveyPoints) state.layerGroups.surveyPoints = L.layerGroup([surveyPoints]);

@@ -62,7 +62,8 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | Outer boundary | Real — from `Firozabad Nagar Nigam Boundary _Final.kml` |
 | Buffer boundary | Real — from `FIROZABAD BUFFER_AREA (42.6 Sq.kms).kml` |
 | Catchment boundary | Real — union of the 223 subcatchments in `Firozabad_50buffer.Subcatchments - Copy.shp`, **112.34 sq km** |
-| Subcatchments | Real — **223 subcatchment polygons** (112.34 sq km, 50Ha buffer set); 4 classes colour-coded: Subbasin_1–4 (renamed from WDT_1–4) |
+| Subcatchments | Real - **223 subcatchment polygons** (112.34 sq km, 50Ha buffer set); 4 classes colour-coded: Subbasin_1-4 (renamed from WDT_1-4) |
+| Micro Catchment | Real - **17,268 micro catchment polygons** (109.29 sq km) from `Micro_Subcatchments.shp`; single-colour teal layer with name, area, slope and imperviousness popups |
 | GCP points | Real - 85 unique identifiable point geometries from `GCP_Firozabad(86_Points).kml` (WPR reports 86 completed) |
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
 | Drains surveyed | Real - 4 Dec tertiary update; 11,546 mapped segments, 835.0 km |
@@ -466,6 +467,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad DSM: `Incoming Data/Firozabad/DSM/Firozabad-44 N_DSM.tif`
 - Firozabad catchment boundary: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
 - Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
+- Firozabad micro catchments: `Incoming Data/Firozabad/Micro_Subcatchments_Firozabad 1/Micro_Subcatchments.shp`
 - Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`, `C:\Users\swaga\Downloads\FIROZABAD MERGED CSV FROM (24.11 TO 2.12) CSV.csv`
 - Saharanpur WPR: `Incoming Data/WPR _7to13/SRE_WPR_Submission_06_Nov_to_12_Nov_2026 1.docx`
 - Saharanpur layers: `Incoming Data/Saharanpur/`
