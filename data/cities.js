@@ -423,21 +423,22 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 148,
+          "done": 149.05,
           "planned": 140,
           "pct": 100.0,
           "unit": "km",
-          "note": "148 km cumulative alignment; 140 km target exceeded"
+          "note": "149.05 km cumulative alignment; 140 km target exceeded",
+          "decimals": 2
         },
         "secondary": {
-          "done": 140.44,
+          "done": 164.62,
           "planned": null,
           "pct": null,
           "unit": "km",
           "decimals": 2
         },
         "tertiary": {
-          "done": 280.85,
+          "done": 353.35,
           "planned": null,
           "pct": null,
           "unit": "km",
@@ -471,10 +472,10 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 4 Dec – 11 Dec 2026; drain totals updated to 10 Dec 2026.",
+        "Latest WPR period: 4 Dec – 11 Dec 2026; drain totals updated to 18 Dec 2026.",
         "City area is 85.2 sq km as per the RFP and 64.52 sq km as per the Nagar Nigam KML.",
-        "Latest cumulative survey: primary 148 km, secondary 140.44 km, tertiary 280.85 km (total 569.29 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
-        "Drain progress uses the 10 Dec classified SHPs: primary 148 km, secondary 140.44 km and tertiary 280.85 km (569.29 km total). The map layer is built from the same SHPs: 5,093 mapped segments / 565.34 km.",
+        "Latest cumulative survey: primary 149.05 km, secondary 164.62 km, tertiary 353.35 km (total 667.02 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
+        "Drain progress uses the 18 Dec classified SHPs: primary 149.05 km, secondary 164.62 km and tertiary 353.35 km (667.02 km total). The map layer is built from the same SHPs: 6,706 mapped segments / 672.22 km.",
         "The WPR reports 69.123 km of actual invert/desilting on primary drains.",
         "The GCP layer uses 202 points from MORADABAD_CP_ELEVATION_CLEAN (2).xlsx, matching the earlier KML coordinates and adding elevations (189.00–209.45 m); the WPR reports 206 GCPs completed.",
         "The TBM layer uses 88 unique points from TBM_REGISTER_UNIQUE_CLEAN (2).csv (TBM-1 to TBM-91 with M2 and R5 variants), each with a POINT ID and elevation (190.51–209.96 m); no duplicate IDs or coordinates.",
@@ -524,12 +525,12 @@ window.DASHBOARD = {
           "decimals": 2
         },
         "secondaryTertiary": {
-          "done": 684.255,
+          "done": 750.5,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary and tertiary drains through 10 Dec; target not notified",
-          "decimals": 3
+          "note": "Combined secondary and tertiary drains through 17 Dec 2026; target not notified",
+          "decimals": 2
         },
         "static": {
           "done": 10,
@@ -553,16 +554,16 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 4 Dec – 11 Dec 2026; drain totals updated to 10 Dec 2026.",
+        "Latest WPR period: 4 Dec – 11 Dec 2026; drain totals updated to 17 Dec 2026.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
-        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 684.255 km (total 772.335 km), static 10 / 10.",
+        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 750.50 km (reported total 838.578 km), static 10 / 10.",
         "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
         "DGPS deployment is 3 base and 10 rovers.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",
         "The 5 Nov primary layer contains 20 alignments and 74.7 km; the secondary/tertiary SHP has 189 secondary, 64 tertiary and 730 unclassified segments.",
-        "Map drains use the 10 Dec complete SHP: 8,031 mapped segments / 764.64 km (8 blank geometries skipped). Only tagged source layers carry a hierarchy, so most segments are shown as Unclassified.",
+        "Map drains use the 17 Dec complete SHP: 9,091 mapped segments / 830.92 km (8 blank geometries skipped). Only tagged source layers carry a hierarchy, so most segments are shown as Unclassified.",
         "Outfalls identified: 5."
       ],
       "gcpAvailable": false,
