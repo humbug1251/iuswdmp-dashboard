@@ -68,6 +68,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | TBM points | Real - 41 benchmarks from `TBM_27Nov.kml` (50 rows; 7 far outside Firozabad and 2 duplicate readings removed); 31 carry RL values |
 | Drains surveyed | Real - 4 Dec tertiary update; 11,546 mapped segments, 835.0 km |
 | Flood hotspots | Real - **6 waterlogging hotspot points** from `Firozabad_Waterlogging_Hotspots.kml` |
+| CAD drawing | Real - **4,988 CAD entities** from `FIROZABAD DRAWING-PRIMARY_DRAINS_FINAL.dwg` (DXF conversion): buildings, roads, road centrelines, drains, drain centrelines, nalas, culverts, water tanks, railway, extent points, TBM and linework; CAD text/hatches/leaders omitted |
 | Ward boundary | Real - 70 ward polygons from `Firozabad_70Wardwise_Map.kml` |
 | Drone survey blocks | Real - 10 drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml` |
 | Survey photos | Real - **4,162 compressed photos**: 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026) + 794 from the SW Maps KMZ set `26-09 to 1-10 (1).zip` (26 Sep–1 Oct 2026; 3 zero-byte images skipped) + **101 new Dec photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026) and 67 from `16-12-2026_photos.kmz` (16 Dec 2026; 16 duplicate images skipped); 186 mapped outside the survey buffer |
@@ -461,6 +462,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad 3 Dec PST layers: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/PST_till_3Dec/`
 - Firozabad 4 Dec tertiary update: `Incoming Data/Firozabad/Survey_Data_Digitized_Till_now/Tertiary_till_4Dec/Tertiary till 4Dec.shp`
 - Firozabad flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Firozabad_Waterlogging_Hotspots.kml`
+- Firozabad CAD drawing: `Incoming Data/Firozabad/DWG/FIROZABAD DRAWING-PRIMARY_DRAINS_FINAL.dwg` (converted to DXF, UTM 44N; CAD text/hatches/leaders omitted)
 - Firozabad WPR: `Incoming Data/WPR _7to13/Firozbad_WPR_6Nov_to_12Nov.docx`
 - Firozabad TBM points: `Incoming Data/Firozabad/TBM/TBM_27Nov.kml`
 - Firozabad photos: `C:\Users\swaga\Downloads\ALL_PICS_FZD_photos (1).kmz`, `C:\Users\swaga\Downloads\26-09 to 1-10 (1).zip` (10 SW Maps KMZs), `Incoming Data/Firozabad/Photos KML/14-12-2026_photos.kmz`, `Incoming Data/Firozabad/Photos KML/16-12-2026_photos.kmz` (plus matching KML files)
