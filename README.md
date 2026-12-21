@@ -71,7 +71,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | CAD drawing | Real - **4,988 CAD entities** from `FIROZABAD DRAWING-PRIMARY_DRAINS_FINAL.dwg` (DXF conversion): buildings, roads, road centrelines, drains, drain centrelines, nalas, culverts, water tanks, railway, extent points, TBM and linework; CAD text/hatches/leaders omitted |
 | Ward boundary | Real - 70 ward polygons from `Firozabad_70Wardwise_Map.kml` |
 | Drone survey blocks | Real - 10 drone flight blocks from `Drone_Flight_Blocks_Firozabad.kml` |
-| Survey photos | Real - **4,162 compressed photos**: 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026) + 794 from the SW Maps KMZ set `26-09 to 1-10 (1).zip` (26 Sep–1 Oct 2026; 3 zero-byte images skipped) + **101 new Dec photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026) and 67 from `16-12-2026_photos.kmz` (16 Dec 2026; 16 duplicate images skipped); 186 mapped outside the survey buffer |
+| Survey photos | Real - **4,211 compressed photos**: 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026) + 794 from the SW Maps KMZ set `26-09 to 1-10 (1).zip` (26 Sep–1 Oct 2026; 3 zero-byte images skipped) + **150 new Dec photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026), 67 from `16-12-2026_photos.kmz` (16 Dec 2026; 16 duplicate images skipped) and 49 from `17-12-2026_photos.kmz` (17 Dec 2026); 186 mapped outside the survey buffer |
 | Ortho image | Real - downscaled orthomosaic mask overlaid on the city boundary |
 | DSM | Real - 15.6 GB DSM reprojected to north-up WGS84 at 2.67 m/px, shaded-relief WebP, nodata transparent; elevation stretch 151–175 m (full range 128.5–216.1 m) |
 | Survey points | Real - **252,340 DGPS observations**: earlier 10 Nov CSV + 220 from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026) + **59,636 from `FIROZABAD MERGED CSV FROM (24.11 TO 2.12)`**; UTM 44N converted to WGS84 |
@@ -83,7 +83,7 @@ Latest cumulative survey (3 Dec 2026): primary 72.244 km, secondary 51.85 km, te
 
 The map now uses the 3 Dec PST update plus the 4 Dec tertiary file: **11,546 mapped segments / 835.0 km**, with primary 120.71 km, secondary 55.02 km and tertiary 659.27 km. The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary file replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains. Map totals are higher than progress because the SHPs include all digitized and outfall-extension geometry.
 
-The photo layer contains **4,162 geotagged photos**. The main set is 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026, 56 folders). An additional 794 photos come from ten SW Maps KMZs in `26-09 to 1-10 (1).zip` covering 26 Sep–1 Oct 2026; the SW Maps set has 865 placemarks and 797 unique images, of which 3 files are zero-byte and skipped. The December update adds **101 unique photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026) and 67 from `16-12-2026_photos.kmz` (16 Dec 2026). The 16 Dec KMZ also repeats 16 images from 14 Dec with different WhatsApp filenames; these byte-identical duplicates were skipped. 186 photos fall outside the survey buffer and remain mapped at their stamped coordinates.
+The photo layer contains **4,211 geotagged photos**. The main set is 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026, 56 folders). An additional 794 photos come from ten SW Maps KMZs in `26-09 to 1-10 (1).zip` covering 26 Sep–1 Oct 2026; the SW Maps set has 865 placemarks and 797 unique images, of which 3 files are zero-byte and skipped. The December update adds **150 unique photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026), 67 from `16-12-2026_photos.kmz` (16 Dec 2026) and 49 from `17-12-2026_photos.kmz` (17 Dec 2026; 48 GPS Map Camera, 1 stamp). The 16 Dec KMZ also repeats 16 images from 14 Dec with different WhatsApp filenames; these byte-identical duplicates were skipped. 186 photos fall outside the survey buffer and remain mapped at their stamped coordinates.
 
 ### Shahjahanpur layers
 
@@ -176,7 +176,7 @@ The mapped drain lengths are **147.38 km primary**, **172.19 km secondary** and 
 | Flood hotspots | Real - **5 waterlogging hotspot points** from `Meerut_Waterlogging_Hotspots.kml` |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
-| Survey photos | Real - 887 compressed photos: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) |
+| Survey photos | Real - **1,180 compressed photos**: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) + **293 new** from `Photos_photos.kmz` (23 Nov–18 Dec 2026, plus one stamped 04 Feb 2026; 420 placemarks, 70 duplicates of existing photos and 57 duplicate copies within the file removed) |
 | Survey points | Real - **106,774 DGPS observations** from `DGPS POINTS COMBINED TILL DEC 09_CLEAN.csv`, up to 9 Dec 2026; elevations 189.99-258.99 m (2 blank), 268 attribute labels; UTM 43N converted to WGS84 |
 | GCP marked | Not reported for Meerut |
 | Drone survey blocks | Not required for Meerut |
@@ -465,7 +465,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad CAD drawing: `Incoming Data/Firozabad/DWG/FIROZABAD DRAWING-PRIMARY_DRAINS_FINAL.dwg` (converted to DXF, UTM 44N; CAD text/hatches/leaders omitted)
 - Firozabad WPR: `Incoming Data/WPR _7to13/Firozbad_WPR_6Nov_to_12Nov.docx`
 - Firozabad TBM points: `Incoming Data/Firozabad/TBM/TBM_27Nov.kml`
-- Firozabad photos: `C:\Users\swaga\Downloads\ALL_PICS_FZD_photos (1).kmz`, `C:\Users\swaga\Downloads\26-09 to 1-10 (1).zip` (10 SW Maps KMZs), `Incoming Data/Firozabad/Photos KML/14-12-2026_photos.kmz`, `Incoming Data/Firozabad/Photos KML/16-12-2026_photos.kmz` (plus matching KML files)
+- Firozabad photos: `C:\Users\swaga\Downloads\ALL_PICS_FZD_photos (1).kmz`, `C:\Users\swaga\Downloads\26-09 to 1-10 (1).zip` (10 SW Maps KMZs), `Incoming Data/Firozabad/Photos KML/14-12-2026_photos.kmz`, `Incoming Data/Firozabad/Photos KML/16-12-2026_photos.kmz`, `Incoming Data/Firozabad/Photos KML/17-12-2026_photos.kmz` (plus matching KML files)
 - Firozabad DSM: `Incoming Data/Firozabad/DSM/Firozabad-44 N_DSM.tif`
 - Firozabad catchment boundary: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
 - Firozabad subcatchments: `Incoming Data/Firozabad/Firozabad_50buffer.Subcatchments - Copy.shp`
@@ -506,7 +506,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Meerut flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Meerut_Waterlogging_Hotspots.kml`
 - Meerut catchment boundary and subcatchments: `Incoming Data/Moradabad/Meerut_Subcatchments 50Ha/Meerut_Subcatchments 50Ha.shp`
 - Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS POINTS COMBINED TILL DEC 09_CLEAN.csv`
-- Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`
+- Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`, `Incoming Data/Meerut/Photos/Photos_photos.kmz`
 - Ghaziabad WPR: `Incoming Data/WPR _7to13/Ghaziabad_WPR_20261113.docx`
 - Ghaziabad layers: `Incoming Data/Ghaziabad/Boundary Shapefiles/`, `Incoming Data/Ghaziabad/Digitized Drains/`
 - Ghaziabad 1-3 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/01122026/`, `02122026/`, `03122026/`
