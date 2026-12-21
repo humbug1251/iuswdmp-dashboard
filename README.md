@@ -30,13 +30,13 @@ The basemap will not load without an internet connection, but the layer controls
 
 ## 2. Current data status
 
-> Latest WPR period on the dashboard: **4 Dec – 11 Dec 2026** (survey figures updated through 19 Dec 2026).
+> Latest WPR period on the dashboard: **4 Dec – 11 Dec 2026** (survey figures updated through 21 Dec 2026).
 
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
 | Firozabad | 4 Dec – 11 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
 | Shahjahanpur | 4 Dec – 11 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
-| Saharanpur | 4 Dec – 11 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 10 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
+| Saharanpur | 4 Dec – 11 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 15 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 4 Dec – 11 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
 | Meerut | 4 Dec – 11 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 17 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
 | Ghaziabad | 4 Dec – 11 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–17 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
@@ -117,7 +117,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Ward boundary | Real — 70 wards from `Saharanpur_Wards.kml` |
 | Buffer boundary | Real — `AOI.kml`, 100.2 sq km |
 | Catchment boundary | Real - `SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`, 690.37 sq km subcatchment model domain |
-| Drains surveyed | Real - `Conduits_till_Survey_10_Dec.shp`, 13,102 mapped segments, 422.41 km |
+| Drains surveyed | Real - `Conduits_till_Survey_15_Dec.shp`, 17,014 mapped segments, 557.05 km |
 | Flood hotspots | Real - **35 waterlogging hotspot points** from `Saharanpur_Waterlogging_Hotspots.kml` |
 | CAD drawing | Real - **2,478 CAD entities** from `SHARANAPUR-R1.dxf`: buildings, roads, drains, nalas, canals, culverts, chambers, manholes, TBM, tanks and linework |
 | CAD levels | Real - **8,678 spot levels** from the CAD `DE`/`EL`/`PN`/`PT` layers; elevation labels appear at zoom 15+; UTM 43N converted to WGS84 |
@@ -126,7 +126,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | GCP marked | Real — 181 mapped points from 182 KML placemarks (WPR reports 182 completed) |
 | TBM | `SAHARANPUR_TBM.csv` — **42 points** (40 unique labels; TBM1 and TBM3 repeat); elevations from `TBM_KML.kml` where matched |
 | Static points | Real — **5 points** from `SAHARANPUR STATIC POINTS 1.csv` (UTM 43N converted to WGS84); elevations from Ortho H |
-| Survey points | Real — **138,370 DGPS observations** from `ALL_Processed_Data.csv`, up to 10 Dec 2026; 883 attribute labels; elevations 224.95–293.66 m; UTM 43N converted to WGS84 |
+| Survey points | Real — **158,431 DGPS observations** from `SAHARANPUR_COMBINED_ALL.csv`, up to 21 Dec 2026; 909 attribute labels; elevations 224.95–293.66 m (1,041 blank); UTM 43N converted to WGS84; 2 invalid coordinates excluded and 1,389 rows with swapped E/N columns corrected |
 | Survey photos | Real - 2,107 compressed photos from `Saharanpur_Combined_photos.kmz` |
 | Drone survey blocks | Real — 14 merged flight-plan polygons |
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
@@ -134,7 +134,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 
 The latest cumulative survey (WPR 4–11 Dec 2026) reports 14.55 km primary drains, 28.5 km secondary, 347.3 km tertiary (375.8 km combined; total 390.35 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
 
-The 10 Dec drain SHP (`Digitalised_SHP/10th_Dec/Conduits_till_Survey_10_Dec.shp`) contains **13,174 source segments / 425.88 km**. After removing duplicate geometry, **13,102 segments / 422.41 km** are mapped: primary 14.51 km, secondary 28.28 km, tertiary 345.73 km, natural streams 22.69 km and unclassified/canal 11.20 km. Classification comes from the SHP's `DRAIN_CLAS` field; 156 unclassified and 126 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The map primary geometry (14.51 km) is close to the reported 14.55 km; the reported secondary 28.5 km and tertiary 347.3 km are slightly higher than this cleaned geometry.
+The 15 Dec drain SHP (`Digitalised_SHP/15th_Dec/Conduits_till_Survey_15_Dec.shp`) contains **17,086 source segments / 560.53 km**. After removing duplicate geometry, **17,014 segments / 557.05 km** are mapped: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km and unclassified/canal 8.87 km. Classification comes from the SHP's `DRAIN_CLAS` field; 129 unclassified and 133 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The 15 Dec map geometry is higher than the last reported WPR progress because the SHP includes newer digitized lines.
 
 ### Moradabad layers
 
@@ -473,9 +473,9 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
 - Saharanpur photos: `Incoming Data/Saharanpur/Photos KML/Saharanpur_Combined_photos.kmz`
-- Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/ALL_Processed_Data.csv`
+- Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/SAHARANPUR_COMBINED_ALL.csv`
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
-- Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/10th_Dec/Conduits_till_Survey_10_Dec.shp`
+- Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/15th_Dec/Conduits_till_Survey_15_Dec.shp`
 - Saharanpur flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Saharanpur_Waterlogging_Hotspots.kml`
 - Saharanpur CAD drawing: `C:\Users\swaga\Downloads\SHARANAPUR-R1.dxf` (converted from `Incoming Data/Saharanpur/DWG/SHARANAPUR-R1.dwg`, UTM 43N; CAD text/hatches omitted)
 - Saharanpur CAD levels: same DXF, `DE`/`EL`/`PN`/`PT` layers (spot levels; labels visible at zoom 15+)
