@@ -30,16 +30,16 @@ The basemap will not load without an internet connection, but the layer controls
 
 ## 2. Current data status
 
-> Latest WPR period on the dashboard: **4 Dec – 11 Dec 2026** (survey figures updated through 21 Dec 2026).
+> Latest WPR period on the dashboard: **11 Dec – 18 Dec 2026** (survey figures updated through 21 Dec 2026).
 
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
-| Firozabad | 4 Dec – 11 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
-| Shahjahanpur | 4 Dec – 11 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
-| Saharanpur | 4 Dec – 11 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 15 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
-| Moradabad | 4 Dec – 11 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
-| Meerut | 4 Dec – 11 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 17 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
-| Ghaziabad | 4 Dec – 11 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–17 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
+| Firozabad | 11 Dec – 18 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
+| Shahjahanpur | 11 Dec – 18 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
+| Saharanpur | 11 Dec – 18 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 15 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
+| Moradabad | 11 Dec – 18 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
+| Meerut | 11 Dec – 18 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 17 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
+| Ghaziabad | 11 Dec – 18 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–17 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
 > The official spelling **Shahjahanpur** is used (the source folder is also `Shahjahanpur`).
 
@@ -133,7 +133,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
 | DSM | Real - `SAHARANPUR DSM.tif` (53.7 GB source) compressed to a 1.99 m/px WebP colour-relief overlay, masked to the outer boundary; elevation 263.6-343.6 m (stretch 270.4-290.7 m) |
 
-The latest cumulative survey (WPR 4–11 Dec 2026) reports 14.55 km primary drains, 28.5 km secondary, 347.3 km tertiary (375.8 km combined; total 390.35 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
+The latest cumulative survey (WPR 11–18 Dec 2026) reports 14.55 km primary drains, 28.5 km secondary, 347.3 km tertiary (375.8 km combined; total 390.35 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
 
 The 15 Dec drain SHP (`Digitalised_SHP/15th_Dec/Conduits_till_Survey_15_Dec.shp`) contains **17,086 source segments / 560.53 km**. After removing duplicate geometry, **17,014 segments / 557.05 km** are mapped: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km and unclassified/canal 8.87 km. Classification comes from the SHP's `DRAIN_CLAS` field; 129 unclassified and 133 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The 15 Dec map geometry is higher than the last reported WPR progress because the SHP includes newer digitized lines.
 
