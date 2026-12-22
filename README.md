@@ -34,7 +34,7 @@ The basemap will not load without an internet connection, but the layer controls
 
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
-| Firozabad | 11 Dec – 18 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map and progress from 4 Dec SHP); real drone flight-block KML |
+| Firozabad | 11 Dec – 18 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map from 4 Dec SHP; progress reported); real drone flight-block KML |
 | Shahjahanpur | 11 Dec – 18 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 11 Dec – 18 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 15 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 11 Dec – 18 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
@@ -79,9 +79,9 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 
 All Firozabad layers now come from the supplied survey data.
 
-Latest cumulative survey (4 Dec SHP): primary 120.71 km, secondary 55.02 km, tertiary 659.27 km (714.29 km combined; total 835.0 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
+Latest cumulative survey: primary 72.244 km, secondary + tertiary 644 km (total 716.244 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
 
-The map now uses the 3 Dec PST update plus the 4 Dec tertiary file: **11,546 mapped segments / 835.0 km**, with primary 120.71 km, secondary 55.02 km and tertiary 659.27 km. The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary file replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains. The progress tab drain totals use the same 4 Dec SHP.
+The map now uses the 3 Dec PST update plus the 4 Dec tertiary file: **11,546 mapped segments / 835.0 km**, with primary 120.71 km, secondary 55.02 km and tertiary 659.27 km. The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary file replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains. The map layer uses the 4 Dec SHP (11,546 mapped segments / 835.0 km); the progress tab uses the reported cumulative figures.
 
 The photo layer contains **4,211 geotagged photos**. The main set is 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026, 56 folders). An additional 794 photos come from ten SW Maps KMZs in `26-09 to 1-10 (1).zip` covering 26 Sep–1 Oct 2026; the SW Maps set has 865 placemarks and 797 unique images, of which 3 files are zero-byte and skipped. The December update adds **150 unique photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026), 67 from `16-12-2026_photos.kmz` (16 Dec 2026) and 49 from `17-12-2026_photos.kmz` (17 Dec 2026; 48 GPS Map Camera, 1 stamp). The 16 Dec KMZ also repeats 16 images from 14 Dec with different WhatsApp filenames; these byte-identical duplicates were skipped. 186 photos fall outside the survey buffer and remain mapped at their stamped coordinates.
 

@@ -48,12 +48,12 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 120.71,
+          "done": 72.244,
           "planned": 40.7,
           "pct": 100.0,
           "unit": "km",
-          "decimals": 2,
-          "note": "120.71 km mapped primary SHP; target 40.7 km (extended to outfalls)"
+          "decimals": 3,
+          "note": "72.244 km surveyed; target 40.7 km (extended to outfalls)"
         },
         "secondary": {
           "done": null,
@@ -94,12 +94,12 @@ window.DASHBOARD = {
           "note": "Acquisition complete; processing in progress (ORI received 17 Oct)"
         },
         "secondaryTertiary": {
-          "done": 714.29,
+          "done": 644,
           "planned": null,
           "pct": 100.0,
           "unit": "km",
-          "decimals": 2,
-          "note": "Combined SHP secondary + tertiary (55.02 + 659.27 km); target not notified"
+          "decimals": 0,
+          "note": "Combined secondary and tertiary drains; target not notified"
         }
       },
       "milestones": [
@@ -155,11 +155,11 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 11 Dec – 18 Dec 2026. Drain progress updated from the 4 Dec SHP: primary 120.71 km, secondary + tertiary 714.29 km (total 835.0 km); road 388.715 km.",
+        "Latest WPR period: 11 Dec – 18 Dec 2026. Latest cumulative survey: primary 72.244 km, secondary + tertiary 644 km (total 716.244 km); road 388.715 km.",
         "Overall progress is the simple average of primary drains, road survey, GCP marking and LiDAR acquisition percentages.",
         "The primary-drain target (40.7 km) is tentative and based on OSM; the surveyed length includes extensions to outfalls.",
-        "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The SHP split is secondary 55.02 km and tertiary 659.27 km (714.29 km combined).",
-        "Drain progress uses the 4 Dec SHP: primary 120.71 km and secondary + tertiary 714.29 km (835.0 km total).",
+        "Secondary and tertiary drain targets have not been notified, so only the combined completed length (644 km) is shown.",
+        "Drain progress uses reported cumulative figures: primary 72.244 km and secondary + tertiary 644 km (716.244 km total). The map layer uses the 4 Dec SHP (11,546 segments / 835.0 km).",
         "Map drains use the 3 Dec PST update plus the 4 Dec tertiary file: 11,546 mapped segments and 835.0 km (primary 120.71 km, secondary 55.02 km, tertiary 659.27 km). The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains.",
         "The road target is 758 km in the latest detail table; the summary table states 740 km.",
         "Ward-boundary verification by Nagar Nigam is pending.",
