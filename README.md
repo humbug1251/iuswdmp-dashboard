@@ -176,7 +176,7 @@ The mapped drain lengths are **147.38 km primary**, **172.19 km secondary** and 
 | Flood hotspots | Real - **5 waterlogging hotspot points** from `Meerut_Waterlogging_Hotspots.kml` |
 | TBM | 23 points parsed from `TBM.kmz` |
 | Static points | 10 points parsed from `TBM.kmz` |
-| Survey photos | Real - **1,180 compressed photos**: 630 from `Meerut_SWmaps_combined 1 (2).kmz` + 257 from `ALL_IMAGES_photos.kmz` (20-25 Nov 2026; 18 duplicate copies removed; 8 flagged CHECK) + **293 new** from `Photos_photos.kmz` (23 Nov–18 Dec 2026, plus one stamped 04 Feb 2026; 420 placemarks, 70 duplicates of existing photos and 57 duplicate copies within the file removed) |
+| Survey photos | Real - **2,607 compressed photos** from `Meerut_Survey_Photos_Georeferenced.kmz` (September–December 2026; georeferenced layer, 2,607 of 2,754 unique images; sources EXIF 1,215, Watermark OCR 1,391, UTM Screen OCR 1; 348 points fall outside the outer boundary); previous 1,180-photo layer archived in `Archive/Meerut_Photos_Previous_1180/` |
 | Survey points | Real - **106,774 DGPS observations** from `DGPS POINTS COMBINED TILL DEC 09_CLEAN.csv`, up to 9 Dec 2026; elevations 189.99-258.99 m (2 blank), 268 attribute labels; UTM 43N converted to WGS84 |
 | GCP marked | Not reported for Meerut |
 | Drone survey blocks | Not required for Meerut |
@@ -506,7 +506,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Meerut flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Meerut_Waterlogging_Hotspots.kml`
 - Meerut catchment boundary and subcatchments: `Incoming Data/Moradabad/Meerut_Subcatchments 50Ha/Meerut_Subcatchments 50Ha.shp`
 - Meerut DGPS survey points: `Incoming Data/Meerut/DGPS Points/DGPS POINTS COMBINED TILL DEC 09_CLEAN.csv`
-- Meerut photos: `Incoming Data/Meerut/Photos/ALL IMAGES/ALL_IMAGES_photos.kmz`, `Incoming Data/Meerut/Photos/Photos_photos.kmz`
+- Meerut photos: `C:\Users\swaga\Downloads\Meerut_Survey_Photos_Georeferenced.kmz` (previous 1,180-photo layer archived in `Archive/Meerut_Photos_Previous_1180/`)
 - Ghaziabad WPR: `Incoming Data/WPR _7to13/Ghaziabad_WPR_20261113.docx`
 - Ghaziabad layers: `Incoming Data/Ghaziabad/Boundary Shapefiles/`, `Incoming Data/Ghaziabad/Digitized Drains/`
 - Ghaziabad 1-3 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/01122026/`, `02122026/`, `03122026/`
