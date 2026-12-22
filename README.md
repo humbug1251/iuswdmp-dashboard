@@ -34,7 +34,7 @@ The basemap will not load without an internet connection, but the layer controls
 
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
-| Firozabad | 11 Dec – 18 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map to 30 Nov, progress to 3 Dec); real drone flight-block KML |
+| Firozabad | 11 Dec – 18 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map and progress from 4 Dec SHP); real drone flight-block KML |
 | Shahjahanpur | 11 Dec – 18 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 11 Dec – 18 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 15 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
 | Moradabad | 11 Dec – 18 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
@@ -79,9 +79,9 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 
 All Firozabad layers now come from the supplied survey data.
 
-Latest cumulative survey (3 Dec 2026): primary 72.244 km, secondary 51.85 km, tertiary 591.192 km (643.042 km combined; total 715.286 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
+Latest cumulative survey (4 Dec SHP): primary 120.71 km, secondary 55.02 km, tertiary 659.27 km (714.29 km combined; total 835.0 km), road 388.715 / 758 km, GCP 86 / 86, static 5 / 5 and LiDAR 35.5 sq km.
 
-The map now uses the 3 Dec PST update plus the 4 Dec tertiary file: **11,546 mapped segments / 835.0 km**, with primary 120.71 km, secondary 55.02 km and tertiary 659.27 km. The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary file replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains. Map totals are higher than progress because the SHPs include all digitized and outfall-extension geometry.
+The map now uses the 3 Dec PST update plus the 4 Dec tertiary file: **11,546 mapped segments / 835.0 km**, with primary 120.71 km, secondary 55.02 km and tertiary 659.27 km. The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary file replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains. The progress tab drain totals use the same 4 Dec SHP.
 
 The photo layer contains **4,211 geotagged photos**. The main set is 3,267 from `ALL_PICS_FZD_photos (1).kmz` (08 Sep–06 Dec 2026, 56 folders). An additional 794 photos come from ten SW Maps KMZs in `26-09 to 1-10 (1).zip` covering 26 Sep–1 Oct 2026; the SW Maps set has 865 placemarks and 797 unique images, of which 3 files are zero-byte and skipped. The December update adds **150 unique photos**: 34 from `14-12-2026_photos.kmz` (14 Dec 2026), 67 from `16-12-2026_photos.kmz` (16 Dec 2026) and 49 from `17-12-2026_photos.kmz` (17 Dec 2026; 48 GPS Map Camera, 1 stamp). The 16 Dec KMZ also repeats 16 images from 14 Dec with different WhatsApp filenames; these byte-identical duplicates were skipped. 186 photos fall outside the survey buffer and remain mapped at their stamped coordinates.
 
@@ -106,7 +106,7 @@ The photo layer contains **4,211 geotagged photos**. The main set is 3,267 from 
 | Ortho image | Real - `ORI.tif`, 1.9 m resolution, north-up WGS84 overlay in `Shahjahanpur_Ortho_Overlay.webp` (source no-data gaps transparent) |
 | DSM | Real - 10 GB DSM reprojected to north-up WGS84 at 3.44 m/px, shaded-relief WebP, nodata gaps transparent; elevation stretch 146–164 m (full range 76.8–194.5 m) |
 
-The classified drain SHP uses `P`, `S` and `T` type codes. Mapped totals are **34.64 km primary**, **57.04 km secondary**, **412.12 km tertiary** and **4.60 km unclassified**. Primary drain progress is **100% complete** (34.6 / 31.4 km; 45 outfalls identified). Latest cumulative survey: primary 34.6 km, secondary/tertiary 590.5 km (total 625.1 km), TBM 71, 367 / 740 km roads, 77 GCPs, 5 static points, 54.825 sq km LiDAR acquisition (DTM processing in progress), 45 outfalls and a 56.24 sq km RFP area (40.1 sq km ward KML). The classified SHP covers 469.28 km of secondary + tertiary; 8 canal/road/other segments are mapped as unclassified.
+The classified drain SHP uses `P`, `S` and `T` type codes. Mapped totals are **34.64 km primary**, **57.04 km secondary**, **412.12 km tertiary** and **4.60 km unclassified**. Primary drain progress is **100% complete** (34.64 / 31.4 km; 45 outfalls identified). Latest cumulative survey (4 Dec SHP): primary 34.64 km, secondary/tertiary 473.76 km (57.04 secondary + 412.12 tertiary + 4.60 unclassified; total 508.40 km), TBM 71, 367 / 740 km roads, 77 GCPs, 5 static points, 54.825 sq km LiDAR acquisition (DTM processing in progress), 45 outfalls and a 56.24 sq km RFP area (40.1 sq km ward KML). The progress tab combines the 57.04 km secondary, 412.12 km tertiary and 4.60 km unclassified into the Secondary & Tertiary card.
 
 The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32644), reprojected to north-up EPSG:4326 (5,143 × 5,988 px), with the source white no-data gaps made transparent and the outer boundary mask applied; saved as `assets/ortho/Shahjahanpur_Ortho_Overlay.webp`.
 
@@ -133,9 +133,9 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
 | DSM | Real - `SAHARANPUR DSM.tif` (53.7 GB source) compressed to a 1.99 m/px WebP colour-relief overlay, masked to the outer boundary; elevation 263.6-343.6 m (stretch 270.4-290.7 m) |
 
-The latest cumulative survey (WPR 11–18 Dec 2026) reports 14.55 km primary drains, 28.5 km secondary, 347.3 km tertiary (375.8 km combined; total 390.35 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
+Latest cumulative survey (15 Dec SHP): primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km, unclassified/canal 8.87 km (557.05 km total; combined Secondary & Tertiary card 542.54 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage.
 
-The 15 Dec drain SHP (`Digitalised_SHP/15th_Dec/Conduits_till_Survey_15_Dec.shp`) contains **17,086 source segments / 560.53 km**. After removing duplicate geometry, **17,014 segments / 557.05 km** are mapped: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km and unclassified/canal 8.87 km. Classification comes from the SHP's `DRAIN_CLAS` field; 129 unclassified and 133 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The 15 Dec map geometry is higher than the last reported WPR progress because the SHP includes newer digitized lines.
+The 15 Dec drain SHP (`Digitalised_SHP/15th_Dec/Conduits_till_Survey_15_Dec.shp`) contains **17,086 source segments / 560.53 km**. After removing duplicate geometry, **17,014 segments / 557.05 km** are mapped: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km and unclassified/canal 8.87 km. Classification comes from the SHP's `DRAIN_CLAS` field; 129 unclassified and 133 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. Progress tab drain totals match these SHP lengths; natural streams and unclassified are folded into the combined Secondary & Tertiary card.
 
 ### Moradabad layers
 
@@ -182,7 +182,7 @@ The mapped drain lengths are **147.38 km primary**, **172.19 km secondary** and 
 | Drone survey blocks | Not required for Meerut |
 | Ortho image | Not supplied for Meerut |
 
-WPR figures: primary 88.08 / 80 km (100%; the mapped alignment total is 75.59 km), secondary + tertiary 750.50 km (reported cumulative total 838.578 km), road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 75.59 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 17 Dec SHP brings the map to 9,091 segments / 830.92 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 709.18 km; 8 blank geometries skipped).
+Progress figures (17 Dec SHP): primary 75.59 / 80 km (94.5%), secondary + tertiary 755.33 km (combined; includes 34.21 km secondary, 11.94 km tertiary and 709.18 km unclassified; total 830.92 km), road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 75.59 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 17 Dec SHP brings the map to 9,091 segments / 830.92 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 709.18 km; 8 blank geometries skipped).
 
 ### Ghaziabad layers
 

@@ -48,12 +48,12 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 72.244,
+          "done": 120.71,
           "planned": 40.7,
           "pct": 100.0,
           "unit": "km",
-          "decimals": 3,
-          "note": "72.244 km surveyed; target 40.7 km (extended to outfalls)"
+          "decimals": 2,
+          "note": "120.71 km mapped primary SHP; target 40.7 km (extended to outfalls)"
         },
         "secondary": {
           "done": null,
@@ -94,12 +94,12 @@ window.DASHBOARD = {
           "note": "Acquisition complete; processing in progress (ORI received 17 Oct)"
         },
         "secondaryTertiary": {
-          "done": 643.042,
+          "done": 714.29,
           "planned": null,
           "pct": 100.0,
           "unit": "km",
-          "decimals": 3,
-          "note": "Combined secondary and tertiary drains through 3 Dec (secondary 51.85 km + tertiary 591.192 km); target not notified"
+          "decimals": 2,
+          "note": "Combined SHP secondary + tertiary (55.02 + 659.27 km); target not notified"
         }
       },
       "milestones": [
@@ -155,11 +155,11 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 11 Dec – 18 Dec 2026. Latest cumulative survey to 3 Dec: primary 72.244 km, secondary + tertiary 643.042 km, total 715.286 km; road 388.715 km.",
+        "Latest WPR period: 11 Dec – 18 Dec 2026. Drain progress updated from the 4 Dec SHP: primary 120.71 km, secondary + tertiary 714.29 km (total 835.0 km); road 388.715 km.",
         "Overall progress is the simple average of primary drains, road survey, GCP marking and LiDAR acquisition percentages.",
         "The primary-drain target (40.7 km) is tentative and based on OSM; the surveyed length includes extensions to outfalls.",
-        "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The latest cumulative split is secondary 51.85 km and tertiary 591.192 km (643.042 km combined).",
-        "Drain progress uses the latest 3 Dec PST update: primary 72.244 km and secondary + tertiary 643.042 km (715.286 km total).",
+        "Secondary and tertiary drain targets have not been notified, so only completed lengths are shown. The SHP split is secondary 55.02 km and tertiary 659.27 km (714.29 km combined).",
+        "Drain progress uses the 4 Dec SHP: primary 120.71 km and secondary + tertiary 714.29 km (835.0 km total).",
         "Map drains use the 3 Dec PST update plus the 4 Dec tertiary file: 11,546 mapped segments and 835.0 km (primary 120.71 km, secondary 55.02 km, tertiary 659.27 km). The new primary file includes outfall extensions; the new secondary replaces the 26 Nov base while the 29–30 Nov secondary additions remain; the new tertiary replaces the 29–30 Nov tertiary additions while the 26 Nov tertiary base remains.",
         "The road target is 758 km in the latest detail table; the summary table states 740 km.",
         "Ward-boundary verification by Nagar Nigam is pending.",
@@ -199,20 +199,20 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 34.6,
+          "done": 34.64,
           "planned": 31.4,
           "pct": 100.0,
           "unit": "km",
-          "decimals": 1,
-          "note": "45 primary drains identified and completed; 34.6 km cumulative"
+          "decimals": 2,
+          "note": "34.64 km mapped primary SHP; 31.4 km target exceeded"
         },
         "secondaryTertiary": {
-          "done": 590.5,
+          "done": 473.76,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "decimals": 1,
-          "note": "Combined secondary and tertiary drains; target not notified"
+          "decimals": 2,
+          "note": "Combined SHP secondary + tertiary + unclassified (57.04 + 412.12 + 4.60 km); target not notified"
         },
         "road": {
           "done": 367,
@@ -284,11 +284,11 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 11 Dec – 18 Dec 2026; drain totals updated to 4 Dec 2026.",
+        "Latest WPR period: 11 Dec – 18 Dec 2026; drain progress updated from the 4 Dec classified SHP.",
         "City area is 56.24 sq km as per the RFP and 40.1 sq km as per the ward KML; the supplied outer boundary measures 56.46 sq km.",
-        "Latest cumulative survey: primary 34.6 km, secondary/tertiary 590.5 km (total 625.1 km), road 367 km, GCP 77 / 77, static 5 / 5.",
+        "Latest cumulative survey: primary 34.64 km, secondary/tertiary 473.76 km (total 508.40 km), road 367 km, GCP 77 / 77, static 5 / 5.",
         "The 4 Dec survey classification SHP contains 5,779 features and 508.4 km: primary 34.652 km, secondary 57.058 km, tertiary 412.2216 km; 8 canal/road/other segments (4.6 km) are unclassified.",
-        "The reported cumulative secondary/tertiary is 590.5 km; the classified SHP covers 469.28 km of secondary + tertiary.",
+        "Progress uses the classified SHP: secondary 57.04 + tertiary 412.12 + unclassified 4.60 = 473.76 km combined.",
         "The map drains layer has been updated to the 4 Dec survey classification (5,779 segments / 508.4 km).",
         "LiDAR acquisition covered 54.825 sq km; 1.63 sq km is excluded as Army/Jail restricted area. Ortho and DSM are received; DTM processing is expected in the 1st week of December.",
         "Static points come from SP+TBM Locations.kml; the TBM layer is built from SHAHJANPUR MERGED TBM EXCEL.xlsx (71 rows, 71 benchmarks; TBM and TBM6 are 4 cm apart).",
@@ -329,27 +329,27 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 14.55,
+          "done": 14.51,
           "planned": 14.6,
-          "pct": 100.0,
+          "pct": 99.4,
           "unit": "km",
-          "note": "Primary drains completed as per the WPR (14.55 km cumulative)",
+          "note": "14.51 km mapped primary SHP against 14.6 km planned",
           "decimals": 2
         },
         "secondary": {
-          "done": 28.5,
+          "done": null,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "decimals": 1,
+          "decimals": 2,
           "note": "Secondary drains; target not notified"
         },
         "tertiary": {
-          "done": 347.3,
+          "done": null,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "decimals": 1,
+          "decimals": 2,
           "note": "Tertiary drains; target not notified"
         },
         "road": {
@@ -376,19 +376,27 @@ window.DASHBOARD = {
           "pct": 100.0,
           "unit": "sq km",
           "note": "LiDAR acquisition complete; point-cloud processing in progress; 10 sq km jail area excluded"
+        },
+        "secondaryTertiary": {
+          "done": 542.54,
+          "planned": null,
+          "pct": null,
+          "unit": "km",
+          "decimals": 2,
+          "note": "Combined SHP secondary + tertiary + natural streams + unclassified (50.22 + 460.76 + 22.69 + 8.87 km); target not notified"
         }
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 11 Dec – 18 Dec 2026; drain totals updated to 15 Dec 2026.",
+        "Latest WPR period: 11 Dec – 18 Dec 2026; drain progress updated from the 15 Dec conduit SHP.",
         "City area is 73.7 sq km as per the RFP and 80.544 sq km as per the WPR KML.",
-        "WPR cumulative survey: primary 14.55 km, secondary 28.5 km, tertiary 347.3 km (secondary + tertiary 375.8 km), road 173.119 km, GCP 182 / 182, static 5 / 5, river 22.38 km.",
+        "SHP cumulative survey: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km, unclassified/canal 8.87 km (total 557.05 km), road 173.119 km, GCP 182 / 182, static 5 / 5, river 22.38 km.",
         "LiDAR acquisition covered 90 sq km; a 10 sq km jail area is excluded as a restricted area.",
-        "The map drains layer is the 15 Dec conduit SHP (Conduits_till_Survey_15_Dec.shp); primary geometry is 14.51 km against the WPR's 14.55 km completed.",
-        "The 15 Dec SHP contains 17,086 source segments and 560.53 km. After removing duplicate geometry, 17,014 segments / 557.05 km are mapped: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km and unclassified/canal 8.87 km. Classification comes from the SHP's DRAIN_CLAS field; 129 unclassified and 133 canal segments are mapped as Unclassified. The 15 Dec map geometry is higher than the last reported WPR progress because the SHP includes newer digitized lines.",
+        "The map and progress drains use the 15 Dec conduit SHP (Conduits_till_Survey_15_Dec.shp); primary geometry is 14.51 km.",
+        "The 15 Dec SHP contains 17,086 source segments and 560.53 km. After removing duplicate geometry, 17,014 segments / 557.05 km are mapped: primary 14.51 km, secondary 50.22 km, tertiary 460.76 km, natural streams 22.69 km and unclassified/canal 8.87 km. Classification comes from the SHP's DRAIN_CLAS field; 129 unclassified and 133 canal segments are mapped as Unclassified. Progress tab totals match these SHP lengths, with natural streams and unclassified folded into the combined Secondary & Tertiary card.",
         "The GCP KML contains 182 placemarks; 181 unique name-and-location points are mapped, matching the WPR total of 182 completed GCPs within one point.",
         "The TBM CSV contains 42 rows and 40 unique labels (TBM1 and TBM3 repeat). All 42 CSV points are mapped; matching elevations come from TBM_KML.kml.",
-        "The WPR reports secondary 28.5 km and tertiary 347.3 km (combined 375.8 km); no separate target was notified.",
+        "The previous WPR reported secondary 28.5 km and tertiary 347.3 km (combined 375.8 km); the progress tab now uses the 15 Dec SHP lengths above.",
         "The AOI KML is used as the buffer boundary."
       ],
       "layersAvailable": true,
@@ -517,19 +525,19 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 88.08,
+          "done": 75.59,
           "planned": 80,
-          "pct": 100.0,
+          "pct": 94.5,
           "unit": "km",
-          "note": "88.08 km cumulative alignment; 80 km target exceeded",
+          "note": "75.59 km mapped primary SHP; 80 km target",
           "decimals": 2
         },
         "secondaryTertiary": {
-          "done": 750.5,
+          "done": 755.33,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary and tertiary drains through 17 Dec 2026; target not notified",
+          "note": "Combined SHP secondary + tertiary + unclassified (34.21 + 11.94 + 709.18 km); target not notified",
           "decimals": 2
         },
         "static": {
@@ -554,16 +562,16 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 11 Dec – 18 Dec 2026; drain totals updated to 17 Dec 2026.",
+        "Latest WPR period: 11 Dec – 18 Dec 2026; drain progress updated from the 17 Dec complete SHP.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
-        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 750.50 km (reported total 838.578 km), static 10 / 10.",
-        "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
+        "Latest cumulative survey: primary 75.59 km, secondary/tertiary 755.33 km (total 830.92 km), static 10 / 10.",
+        "Primary progress is shown against the 80 km tentative OSM plan; mapped primary alignment is 75.59 km.",
         "DGPS deployment is 3 base and 10 rovers.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",
         "The 5 Nov primary layer contains 20 alignments and 74.7 km; the secondary/tertiary SHP has 189 secondary, 64 tertiary and 730 unclassified segments.",
-        "Map drains use the 17 Dec complete SHP: 9,091 mapped segments / 830.92 km (8 blank geometries skipped). Only tagged source layers carry a hierarchy, so most segments are shown as Unclassified.",
+        "Map and progress drains use the 17 Dec complete SHP: 9,091 mapped segments / 830.92 km (8 blank geometries skipped). Only tagged source layers carry a hierarchy; untagged segments are included in the combined Secondary & Tertiary card.",
         "Outfalls identified: 5."
       ],
       "gcpAvailable": false,
