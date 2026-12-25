@@ -30,16 +30,16 @@ The basemap will not load without an internet connection, but the layer controls
 
 ## 2. Current data status
 
-> Latest WPR period on the dashboard: **11 Dec – 18 Dec 2026** (survey figures updated through 25 Dec 2026).
+> Latest WPR period on the dashboard: **18 Dec – 25 Dec 2026** (survey figures updated through 25 Dec 2026).
 
 | City | WPR | GIS layers | Overall progress | Notes |
 |---|---|---|---|---|
-| Firozabad | 11 Dec – 18 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map from 4 Dec SHP; progress reported); real drone flight-block KML |
-| Shahjahanpur | 11 Dec – 18 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
-| Saharanpur | 11 Dec – 18 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 18 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
-| Moradabad | 11 Dec – 18 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
-| Meerut | 11 Dec – 18 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 24 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
-| Ghaziabad | 11 Dec – 18 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–24 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
+| Firozabad | 18 Dec – 25 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map from 4 Dec SHP; progress reported); real drone flight-block KML |
+| Shahjahanpur | 18 Dec – 25 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
+| Saharanpur | 18 Dec – 25 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 18 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
+| Moradabad | 18 Dec – 25 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
+| Meerut | 18 Dec – 25 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 24 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
+| Ghaziabad | 18 Dec – 25 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–24 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
 > The official spelling **Shahjahanpur** is used (the source folder is also `Shahjahanpur`).
 
