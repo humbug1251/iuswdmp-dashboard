@@ -45,7 +45,9 @@
     tbm: false,
     static: false,
     surveyPoints: false,
+    resurveyPoints: false,
     photos: false,
+    resurveyPhotos: false,
     blocks: false,
     wards: false,
     catchment: false,
@@ -979,7 +981,9 @@
       tbm: (layers.tbm.features || []).length,
       static: (layers.static && layers.static.features ? layers.static.features : []).length,
       surveyPoints: data.surveyPoints && data.surveyPoints.count ? data.surveyPoints.count : 0,
+      resurveyPoints: (layers.resurveyPoints && layers.resurveyPoints.features ? layers.resurveyPoints.features : []).length,
       photos: (layers.photos && layers.photos.features ? layers.photos.features : []).length,
+      resurveyPhotos: (layers.resurveyPhotos && layers.resurveyPhotos.features ? layers.resurveyPhotos.features : []).length,
       blocks: (layers.blocks.features || []).length,
       wards: (layers.wards.features || []).length,
       outer: (layers.outer.features || []).length,
@@ -1071,7 +1075,9 @@
         ${counts.tbm > 0 ? layerRow('tbm', 'TBM', `${formatNumber(counts.tbm, 0)} benchmark${counts.tbm === 1 ? '' : 's'}`, 'diamond', '#6d5aa8', '', true) : ''}
         ${counts.static > 0 ? layerRow('static', 'Static Points', `${formatNumber(counts.static, 0)} points`, 'dot', '#14b8a6', '', true) : ''}
         ${counts.surveyPoints > 0 ? layerRow('surveyPoints', 'Survey Points', `${formatNumber(counts.surveyPoints, 0)} DGPS points`, 'dot', '#0284c7', '', true) : ''}
+        ${counts.resurveyPoints > 0 ? layerRow('resurveyPoints', 'Resurvey Points', `${formatNumber(counts.resurveyPoints, 0)} points`, 'dot', '#f97316', 'RESURVEY', true) : ''}
         ${counts.photos > 0 ? layerRow('photos', 'Survey Photos', `${formatNumber(counts.photos, 0)} photos`, 'dot', '#e11d48', '', true) : ''}
+        ${counts.resurveyPhotos > 0 ? layerRow('resurveyPhotos', 'Resurvey Photos', `${formatNumber(counts.resurveyPhotos, 0)} photos`, 'dot', '#a855f7', 'RESURVEY', true) : ''}
         ${counts.blocks > 0 ? layerRow('blocks', 'Drone Survey Blocks', `${formatNumber(counts.blocks, 0)} blocks`, 'poly', '#00c2ff', '', true) : ''}
       </div>`;
 
@@ -1201,7 +1207,9 @@
       floodHotspotsPane: 401,
       cadLevelsPane: 402,
       surveyPane: 395,
-      pointsPane: 400
+      resurveyPointsPane: 396,
+      pointsPane: 400,
+      resurveyPhotosPane: 405
     };
     Object.keys(panes).forEach((name) => {
       const pane = map.createPane(name);
@@ -1939,6 +1947,34 @@
       surveyPoints = new SurveyPointLayer(data.surveyPoints, { pane: 'surveyPane' });
     }
 
+    let resurveyPoints = null;
+    if (layers.resurveyPoints && layers.resurveyPoints.features.length) {
+      resurveyPoints = L.geoJSON(layers.resurveyPoints, {
+        pane: 'resurveyPointsPane',
+        renderer: L.canvas({ pane: 'resurveyPointsPane', padding: 0.5 }),
+        pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
+          pane: 'resurveyPointsPane',
+          radius: 4.2,
+          color: '#9a3412',
+          weight: 1.2,
+          fillColor: '#f97316',
+          fillOpacity: 0.95,
+          className: 'resurvey-point'
+        }),
+        onEachFeature: (feature, layer) => {
+          const props = feature.properties;
+          layer.bindTooltip(`${props.description || 'Resurvey point'} · ${formatNumber(props.elevation_m, 2)} m`, { sticky: true, direction: 'top', className: 'map-tip' });
+          layer.bindPopup(popupCard('Resurvey point', props.name, [
+            ['Description', props.description || '—'],
+            ['Elevation', formatNumber(props.elevation_m, 2) + ' m'],
+            ['Northing (UTM 44N)', formatNumber(props.northing, 3)],
+            ['Easting (UTM 44N)', formatNumber(props.easting, 3)],
+            ['Source', props.source]
+          ], ''));
+        }
+      });
+    }
+
     let floodHotspots = null;
     if (layers.floodHotspots && layers.floodHotspots.features.length) {
       floodHotspots = L.geoJSON(layers.floodHotspots, {
@@ -2033,19 +2069,18 @@
       cadLevels = new CadLevelLayer(layers.cadLevels, { pane: 'cadLevelsPane' });
     }
 
-    let photos = null;
-    if (layers.photos && layers.photos.features.length) {
-      const compactPhotoLayout = window.matchMedia('(max-width: 1200px)').matches;
-      photos = L.geoJSON(layers.photos, {
-        pane: 'pointsPane',
+    const compactPhotoLayout = window.matchMedia('(max-width: 1200px)').matches;
+    function makePhotoLayer(collection, { pane, color, fillColor, kicker, className }) {
+      return L.geoJSON(collection, {
+        pane,
         pointToLayer: (feature, latlng) => L.circleMarker(latlng, {
           radius: 4.6,
-          color: '#9f1239',
+          color,
           weight: 1.2,
-          fillColor: '#fb7185',
+          fillColor,
           fillOpacity: 0.9,
-          className: 'photo-point',
-          pane: 'pointsPane'
+          className,
+          pane
         }),
         onEachFeature: (feature, layer) => {
           const props = feature.properties;
@@ -2061,7 +2096,7 @@
           if (props.flag) rows.push(['Check', props.flag]);
           const rowHtml = rows.map(([term, value]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
           layer.bindPopup(`<div class="map-popup photo-popup">
-            <span class="popup-kicker">Survey photo</span>
+            <span class="popup-kicker">${escapeHtml(kicker)}</span>
             <h4>${escapeHtml(props.name)}</h4>
             <img src="${escapeHtml(props.photo)}" alt="${escapeHtml(props.name)}" loading="lazy">
             <dl>${rowHtml}</dl>
@@ -2085,6 +2120,28 @@
       });
     }
 
+    let photos = null;
+    if (layers.photos && layers.photos.features.length) {
+      photos = makePhotoLayer(layers.photos, {
+        pane: 'pointsPane',
+        color: '#9f1239',
+        fillColor: '#fb7185',
+        kicker: 'Survey photo',
+        className: 'photo-point'
+      });
+    }
+
+    let resurveyPhotos = null;
+    if (layers.resurveyPhotos && layers.resurveyPhotos.features.length) {
+      resurveyPhotos = makePhotoLayer(layers.resurveyPhotos, {
+        pane: 'resurveyPhotosPane',
+        color: '#6b21a8',
+        fillColor: '#c084fc',
+        kicker: 'Resurvey photo',
+        className: 'resurvey-photo-point'
+      });
+    }
+
     state.layerGroups = { buffer, outer, wards: wardsGroup, blocks, drains, gcp, tbm };
     if (namedDrains) state.layerGroups.namedDrains = namedDrains;
     if (catchment) state.layerGroups.catchment = catchment;
@@ -2093,10 +2150,12 @@
     if (wdtChannels) state.layerGroups.wdtChannels = wdtChannels;
     if (staticPoints) state.layerGroups.static = staticPoints;
     if (surveyPoints) state.layerGroups.surveyPoints = L.layerGroup([surveyPoints]);
+    if (resurveyPoints) state.layerGroups.resurveyPoints = resurveyPoints;
     if (floodHotspots) state.layerGroups.floodHotspots = floodHotspots;
     if (cad) state.layerGroups.cad = cad;
     if (cadLevels) state.layerGroups.cadLevels = L.layerGroup([cadLevels]);
     if (photos) state.layerGroups.photos = photos;
+    if (resurveyPhotos) state.layerGroups.resurveyPhotos = resurveyPhotos;
     if (data.ortho) {
       const ortho = L.imageOverlay(data.ortho.url, data.ortho.bounds, {
         pane: 'orthoPane',
