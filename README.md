@@ -37,7 +37,7 @@ The basemap will not load without an internet connection, but the layer controls
 | Firozabad | 18 Dec – 25 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map from 4 Dec SHP; progress reported); real drone flight-block KML |
 | Shahjahanpur | 18 Dec – 25 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
 | Saharanpur | 18 Dec – 25 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 18 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
-| Moradabad | 18 Dec – 25 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 18 Dec primary/secondary/tertiary drains, GCP, TBM, 14 drone blocks and ortho |
+| Moradabad | 18 Dec – 25 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 23 Dec compiled drains, GCP, TBM, 14 drone blocks and ortho |
 | Meerut | 18 Dec – 25 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 24 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
 | Ghaziabad | 18 Dec – 25 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–24 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
@@ -76,7 +76,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | DSM | Real - 15.6 GB DSM reprojected to north-up WGS84 at 2.67 m/px, shaded-relief WebP, nodata transparent; elevation stretch 151–175 m (full range 128.5–216.1 m) |
 | Survey points | Real - **252,340 DGPS observations**: earlier 10 Nov CSV + 220 from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026) + **59,636 from `FIROZABAD MERGED CSV FROM (24.11 TO 2.12)`**; UTM 44N converted to WGS84 |
 | Resurvey Points | Real - **3,002 resurvey points** from `Resurvey_points 1.csv`; UTM 44N converted to WGS84; separate selectable layer with orange points |
-| Resurvey Photos | Real - **517 unique resurvey photos** from the 7 KMZ files in `Resurvey_pics` (14–25 Dec 2026; cumulative duplicates removed); separate selectable layer with purple points; 150 photos from 14–17 Dec also appear in Survey Photos |
+| Resurvey Photos | Real - **595 unique resurvey photos** from the 8 KMZ files in `Resurvey_pics` including `25-12-2026_photos.kmz` (14–25 Dec 2026; cumulative duplicates removed; 78 new 25 Dec photos added); separate selectable layer with purple points; 150 photos from 14–17 Dec also appear in Survey Photos |
 | DSM surface | Real - 2.67 m hillshade overlay, masked to the city boundary |
 
 All Firozabad layers now come from the supplied survey data.
@@ -148,7 +148,7 @@ The 18 Dec drain SHP (`Digitalised_SHP/18th_Dec/Conduits_till_Survey_18_Dec.shp`
 | Buffer boundary | Real - AOI KML, 100.39 sq km |
 | Catchment boundary | Real - `Moradabad_Model_Domain.shp`, 183.9 sq km model domain |
 | Subcatchments | Real — **328 subcatchment polygons** (145.73 sq km, clipped to the 183.9 sq km model domain); 13 tag classes: Sub-Basin1–12 and Unclassified |
-| Drains surveyed | Real - 18 Dec primary/secondary/tertiary SHPs; 6,706 mapped segments, 672.22 km |
+| Drains surveyed | Real - `Compile_Drains_till_23_12_2026.shp`; 7,262 mapped segments, 708.80 km |
 | Flood hotspots | Real - **15 locations** from `PPT/Moradabad_Flooding_Hotspots.kml`: 4 surveyed points, 7 approximate points and 4 approximate ward areas |
 | GCP marked | Real - 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx` (matching the earlier KML coordinates) with elevations 189.00-209.45 m; WPR reports 206 |
 | TBM | 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv`; all carry POINT IDs and elevations (190.51-209.96 m); no duplicate IDs or coordinates |
@@ -163,7 +163,7 @@ Latest cumulative survey: primary 149.05 / 140 km, secondary 183.80 km, tertiary
 
 The TBM layer now uses 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv` (TBM-1 to TBM-91 with M2 and R5 variants); every point carries a POINT ID and elevation (190.51-209.96 m), with no duplicate IDs or coordinates. The GCP layer uses 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx`, which match the earlier KML coordinates and add elevations (189.00-209.45 m); the WPR reports 206 GCPs completed.
 
-The mapped drain lengths are **147.38 km primary**, **172.19 km secondary** and **352.64 km tertiary** (6,706 segments, 672.22 km total). These differ from the reported cumulative totals because the 18 Dec SHPs are a separate compilation.
+The map drain layer uses `Compile_Drains_till_23_12_2026.shp`: **7,262 valid segments / 708.80 km** — 162 primary (83.32 km), 1,114 secondary (143.23 km), 4,849 tertiary (334.77 km) and 1,137 unclassified (147.48 km) segments, with hierarchy matched by geometry to the 18 Dec classified SHPs. These differ from the reported cumulative totals because the map compilation is a separate source.
 
 ### Meerut layers
 
@@ -474,7 +474,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad micro catchments: `Incoming Data/Firozabad/Micro_Subcatchments_Firozabad 1/Micro_Subcatchments.shp`
 - Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`, `C:\Users\swaga\Downloads\FIROZABAD MERGED CSV FROM (24.11 TO 2.12) CSV.csv`
 - Firozabad resurvey points: `Incoming Data/Firozabad/NEW/Resurvey_points 1.csv`
-- Firozabad resurvey photos: `Incoming Data/Firozabad/NEW/Resurvey_pics/Resurvey_pics/` (7 KMZ files)
+- Firozabad resurvey photos: `Incoming Data/Firozabad/NEW/Resurvey_pics/Resurvey_pics/` (8 KMZ files, including `25-12-2026_photos.kmz`)
 - Saharanpur WPR: `Incoming Data/WPR _7to13/SRE_WPR_Submission_06_Nov_to_12_Nov_2026 1.docx`
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
@@ -492,7 +492,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur DSM: `C:\Users\swaga\Downloads\SAHARANPUR DSM.tif`
 - Moradabad WPR: `Incoming Data/WPR _7to13/Moradabad_WPR_7_11_2026to13_11_2026.docx`
 - Moradabad layers: `Incoming Data/Moradabad/`
-- Moradabad drains: `Incoming Data/Moradabad/Drains/18th Dec/Primary Drains/Primary_Drains_till_18_12_2026.shp`, `Incoming Data/Moradabad/Drains/18th Dec/Secondary Drains/Secondary_Drains_till_18_12_2026.shp`, `Incoming Data/Moradabad/Drains/18th Dec/Tertiary Drains/Tertiary_Drains_till_18_12_2026.shp`
+- Moradabad drains: `Incoming Data/Moradabad/Drains/23rd Dec/Compile_Drains_till_23_12_2026.shp` (hierarchy matched from the 18 Dec classified SHPs)
 - Moradabad flood hotspots: `PPT/Moradabad_Flooding_Hotspots.kml`
 - Moradabad static points: `Incoming Data/Moradabad/Static Points Moradabad/Static_Points.csv`
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`

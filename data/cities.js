@@ -472,10 +472,10 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from latest supply; survey points updated to 23 Dec 2026.",
+        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from latest supply; drain map updated from 23 Dec compile; survey points updated to 23 Dec 2026.",
         "City area is 85.2 sq km as per the RFP and 64.52 sq km as per the Nagar Nigam KML.",
         "Latest cumulative survey: primary 149.05 km, secondary 183.80 km, tertiary 389.65 km (total 722.50 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
-        "Drain progress: primary 149.05 km, secondary 183.80 km and tertiary 389.65 km (722.50 km total). The map layer remains the 18 Dec classified SHPs: 6,706 mapped segments / 672.22 km.",
+        "Drain progress: primary 149.05 km, secondary 183.80 km and tertiary 389.65 km (722.50 km total). The map layer uses Compile_Drains_till_23_12_2026.shp: 7,262 mapped segments / 708.80 km (162 primary, 1,114 secondary, 4,849 tertiary and 1,137 unclassified segments; hierarchy matched from the 18 Dec classified SHPs).",
         "The WPR reports 69.123 km of actual invert/desilting on primary drains.",
         "The GCP layer uses 202 points from MORADABAD_CP_ELEVATION_CLEAN (2).xlsx, matching the earlier KML coordinates and adding elevations (189.00–209.45 m); the WPR reports 206 GCPs completed.",
         "The TBM layer uses 88 unique points from TBM_REGISTER_UNIQUE_CLEAN (2).csv (TBM-1 to TBM-91 with M2 and R5 variants), each with a POINT ID and elevation (190.51–209.96 m); no duplicate IDs or coordinates.",
