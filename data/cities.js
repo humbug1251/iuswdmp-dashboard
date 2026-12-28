@@ -510,9 +510,10 @@ window.DASHBOARD = {
       "surveyTeam": {
         "base": 3,
         "rovers": 10,
-        "members": null
+        "members": 16
       },
       "aerialSurvey": {
+        "label": "Data Analysis & Processing",
         "status": "Completed"
       },
       "components": {
@@ -525,12 +526,12 @@ window.DASHBOARD = {
           "decimals": 2
         },
         "secondaryTertiary": {
-          "done": 843.681,
+          "done": 1027.59,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary and tertiary drains through 24 Dec; target not notified",
-          "decimals": 3
+          "note": "Combined secondary and tertiary drains; target not notified",
+          "decimals": 2
         },
         "static": {
           "done": 10,
@@ -556,9 +557,9 @@ window.DASHBOARD = {
       "notes": [
         "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from the 24 Dec SHP.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
-        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 843.681 km (total 931.761 km), static 10 / 10.",
+        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 1027.59 km (total 1115.67 km), static 10 / 10.",
         "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
-        "DGPS deployment is 3 base and 10 rovers.",
+        "DGPS deployment is 3 base, 10 rovers and 16 team members.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",

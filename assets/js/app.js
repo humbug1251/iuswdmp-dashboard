@@ -802,7 +802,7 @@
     }
 
     if (city.aerialSurvey) {
-      cards.push(statusCard('Aerial Survey', city.aerialSurvey.status, '#0e7490'));
+      cards.push(statusCard(city.aerialSurvey.label || 'Aerial Survey', city.aerialSurvey.status, '#0e7490'));
     }
 
     if (city.surveyTeam) {

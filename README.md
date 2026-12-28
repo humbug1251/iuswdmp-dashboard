@@ -184,7 +184,7 @@ The map drain layer uses `Compile_Drains_till_23_12_2026.shp`: **7,262 valid seg
 | Drone survey blocks | Not required for Meerut |
 | Ortho image | Not supplied for Meerut |
 
-Progress figures: primary 88.08 / 80 km (100%; mapped primary alignment 75.59 km), secondary + tertiary 843.681 km (total 931.761 km), road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 75.59 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 24 Dec SHP brings the map to 11,747 segments / 929.10 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 807.36 km; 11 blank geometries skipped).
+Progress figures: primary 88.08 / 80 km (100%; mapped primary alignment 75.59 km), secondary + tertiary 1,027.59 km (total 1,115.67 km), road 213.15 / 2,458 km, static 10 / 10, LiDAR not started, outfalls 5. No GCP points or drone blocks are reported for Meerut; LiDAR is planned with a helicopter-mounted system. The primary layer contains 20 alignments and 75.59 km; the 5 Nov secondary/tertiary SHP has 189 secondary, 64 tertiary and 728 mapped unclassified segments (177.5 km). The 12 Nov survey-progress KML adds 261 new unclassified segments / 38.4 km, and the complete 24 Dec SHP brings the map to 11,747 segments / 929.10 km (primary 75.59 km, secondary 34.21 km, tertiary 11.94 km, unclassified 807.36 km; 11 blank geometries skipped).
 
 ### Ghaziabad layers
 
