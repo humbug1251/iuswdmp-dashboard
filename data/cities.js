@@ -513,8 +513,7 @@ window.DASHBOARD = {
         "members": 16
       },
       "aerialSurvey": {
-        "label": "Data Analysis & Processing",
-        "status": "Completed"
+        "status": "Data Analysis & Processing"
       },
       "components": {
         "primary": {
