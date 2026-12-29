@@ -323,8 +323,8 @@ window.DASHBOARD = {
       },
       "outfalls": 6,
       "surveyTeam": {
-        "base": 3,
-        "rovers": 9,
+        "base": 1,
+        "rovers": 2,
         "members": 12
       },
       "components": {
@@ -416,9 +416,9 @@ window.DASHBOARD = {
       },
       "outfalls": 15,
       "surveyTeam": {
-        "base": 2,
-        "rovers": 7,
-        "members": 10,
+        "base": 3,
+        "rovers": 11,
+        "members": 16,
         "teams": 4
       },
       "components": {
