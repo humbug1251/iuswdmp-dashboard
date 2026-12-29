@@ -325,7 +325,7 @@ window.DASHBOARD = {
       "surveyTeam": {
         "base": 1,
         "rovers": 2,
-        "members": 12
+        "members": 4
       },
       "components": {
         "primary": {
