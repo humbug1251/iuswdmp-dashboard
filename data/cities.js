@@ -525,12 +525,12 @@ window.DASHBOARD = {
           "decimals": 2
         },
         "secondaryTertiary": {
-          "done": 1027.59,
+          "done": 944.965,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary and tertiary drains; target not notified",
-          "decimals": 2
+          "note": "Combined secondary and tertiary drains through 30 Dec; target not notified",
+          "decimals": 3
         },
         "static": {
           "done": 10,
@@ -554,16 +554,16 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from the 24 Dec SHP.",
+        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from the 30 Dec SHP.",
         "City area is 141.94 sq km as per the RFP and 143.83 sq km as per the KML.",
-        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 1027.59 km (total 1115.67 km), static 10 / 10.",
+        "Latest cumulative survey: primary 88.08 km, secondary/tertiary 944.965 km (total 1033.045 km), static 10 / 10.",
         "Primary progress is shown against the 80 km tentative OSM plan; cumulative alignment is 88.08 km.",
         "DGPS deployment is 3 base, 10 rovers and 16 team members.",
         "No GCP data is reported for Meerut.",
         "No drone flight blocks are required; LiDAR is planned with a helicopter-mounted system and is not started.",
         "TBM and static points are taken from the supplied TBM.kmz.",
-        "The 5 Nov primary layer contains 20 alignments and 74.7 km; the secondary/tertiary SHP has 189 secondary, 64 tertiary and 730 unclassified segments.",
-        "Map drains use the 24 Dec complete SHP: 11,747 mapped segments / 929.10 km (11 blank geometries skipped). Only tagged source layers carry a hierarchy; untagged segments are included in the combined Secondary & Tertiary card.",
+        "The map drain layer contains 20 primary alignments (75.59 km), 189 secondary (34.21 km), 64 tertiary (11.94 km) and 12,544 unclassified segments (908.70 km).",
+        "Map drains use the 30 Dec complete SHP: 12,817 mapped segments / 1,030.43 km (11 blank geometries skipped; this differs from the 1033.045 km reported progress). Only tagged source layers carry a hierarchy; untagged segments are included in the combined Secondary & Tertiary card.",
         "Outfalls identified: 5."
       ],
       "gcpAvailable": false,
