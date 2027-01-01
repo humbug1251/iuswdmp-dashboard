@@ -337,7 +337,7 @@ window.DASHBOARD = {
           "decimals": 2
         },
         "secondary": {
-          "done": 63.425,
+          "done": 83.421,
           "planned": null,
           "pct": null,
           "unit": "km",
@@ -345,7 +345,7 @@ window.DASHBOARD = {
           "note": "Secondary drains; target not notified"
         },
         "tertiary": {
-          "done": 554.575,
+          "done": 722.33,
           "planned": null,
           "pct": null,
           "unit": "km",
@@ -380,15 +380,15 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from the 18 Dec conduit SHP.",
+        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from the 28 Dec conduit SHP.",
         "City area is 73.7 sq km as per the RFP and 80.544 sq km as per the WPR KML.",
-        "Progress cumulative survey: primary 14.51 km, secondary 63.425 km, tertiary 554.575 km (secondary + tertiary 618.0 km; total 632.51 km), road 173.119 km, GCP 182 / 182, static 5 / 5, river 22.38 km.",
+        "Progress cumulative survey: primary 14.51 km, secondary 83.421 km, tertiary 722.33 km (secondary + tertiary 805.751 km; total 820.261 km), road 173.119 km, GCP 182 / 182, static 5 / 5, river 22.38 km.",
         "LiDAR acquisition covered 90 sq km; a 10 sq km jail area is excluded as a restricted area.",
-        "The map drains layer uses the 18 Dec conduit SHP (Conduits_till_Survey_18_Dec.shp).",
-        "The 18 Dec SHP contains 20,644 source segments and 667.52 km. After removing duplicate geometry, 20,570 segments / 664.03 km are mapped: primary 14.40 km, secondary 63.22 km, tertiary 553.18 km, natural streams 22.69 km and unclassified/canal 10.56 km. Classification comes from the SHP's DRAIN_CLAS field; 191 unclassified and 144 canal segments are mapped as Unclassified. The progress tab uses the supplied secondary 63.425 km and tertiary 554.575 km; the map layer includes natural streams and unclassified separately.",
+        "The map drains layer uses the 28 Dec conduit SHP (Conduits_till_Survey_28_Dec.shp).",
+        "The 28 Dec SHP contains 24,534 source segments and 793.17 km. After removing duplicate geometry, 24,447 segments / 789.35 km are mapped: primary 13.91 km, secondary 82.22 km, tertiary 658.52 km, natural streams 22.59 km and unclassified/canal 12.12 km. Classification comes from the SHP's DRAIN_CLAS field; 258 unclassified and 162 canal segments are mapped as Unclassified. The progress tab uses the supplied secondary 83.421 km and tertiary 722.33 km; the map layer includes natural streams and unclassified separately. The map SHP total differs from the 820.261 km reported cumulative progress.",
         "The GCP KML contains 182 placemarks; 181 unique name-and-location points are mapped, matching the WPR total of 182 completed GCPs within one point.",
         "The TBM CSV contains 42 rows and 40 unique labels (TBM1 and TBM3 repeat). All 42 CSV points are mapped; matching elevations come from TBM_KML.kml.",
-        "Previous progress values were secondary 50.437 km and tertiary 462.643 km; updated to secondary 63.425 km and tertiary 554.575 km.",
+        "Previous progress values were secondary 63.425 km and tertiary 554.575 km; updated to secondary 83.421 km and tertiary 722.33 km.",
         "The AOI KML is used as the buffer boundary."
       ],
       "layersAvailable": true,
@@ -423,22 +423,22 @@ window.DASHBOARD = {
       },
       "components": {
         "primary": {
-          "done": 149.05,
+          "done": 149.63,
           "planned": 140,
           "pct": 100.0,
           "unit": "km",
-          "note": "149.05 km cumulative alignment; 140 km target exceeded",
+          "note": "149.63 km cumulative alignment; 140 km target exceeded",
           "decimals": 2
         },
         "secondary": {
-          "done": 183.8,
+          "done": 243.87,
           "planned": null,
           "pct": null,
           "unit": "km",
           "decimals": 2
         },
         "tertiary": {
-          "done": 389.65,
+          "done": 489.01,
           "planned": null,
           "pct": null,
           "unit": "km",
@@ -472,10 +472,10 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from latest supply; drain map updated from 23 Dec compile; survey points updated to 26 Dec 2026.",
+        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from latest supply; drain map updated from 26 Dec classified SHPs; survey points updated to 26 Dec 2026.",
         "City area is 85.2 sq km as per the RFP and 64.52 sq km as per the Nagar Nigam KML.",
-        "Latest cumulative survey: primary 149.05 km, secondary 183.80 km, tertiary 389.65 km (total 722.50 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
-        "Drain progress: primary 149.05 km, secondary 183.80 km and tertiary 389.65 km (722.50 km total). The map layer uses Compile_Drains_till_23_12_2026.shp: 7,262 mapped segments / 708.80 km (162 primary, 1,114 secondary, 4,849 tertiary and 1,137 unclassified segments; hierarchy matched from the 18 Dec classified SHPs).",
+        "Latest cumulative survey: primary 149.63 km, secondary 243.87 km, tertiary 489.01 km (total 882.51 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
+        "Drain progress: primary 149.63 km, secondary 243.87 km and tertiary 489.01 km (882.51 km total). The map layer uses the 26 Dec classified SHPs (Primary_Drains_till_18_12_2026.shp, Secondary_Drains_till_26_12_2026.shp and Tertiary_Drains_till_26_12_2026.shp): 7,862 mapped segments / 773.15 km (275 primary, 1,566 secondary and 6,021 tertiary segments; duplicate geometries removed). The map SHP total differs from the reported progress total.",
         "The WPR reports 69.123 km of actual invert/desilting on primary drains.",
         "The GCP layer uses 202 points from MORADABAD_CP_ELEVATION_CLEAN (2).xlsx, matching the earlier KML coordinates and adding elevations (189.00–209.45 m); the WPR reports 206 GCPs completed.",
         "The TBM layer uses 88 unique points from TBM_REGISTER_UNIQUE_CLEAN (2).csv (TBM-1 to TBM-91 with M2 and R5 variants), each with a POINT ID and elevation (190.51–209.96 m); no duplicate IDs or coordinates.",
@@ -623,11 +623,11 @@ window.DASHBOARD = {
           "unit": "km"
         },
         "secondaryTertiary": {
-          "done": 1355.9,
+          "done": 1562.7,
           "planned": null,
           "pct": null,
           "unit": "km",
-          "note": "Combined secondary + tertiary length through 24 Dec; target not notified",
+          "note": "Combined secondary + tertiary length through 31 Dec; target not notified",
           "decimals": 1
         },
         "road": {
@@ -678,15 +678,15 @@ window.DASHBOARD = {
         }
       ],
       "notes": [
-        "Latest WPR period: 18 Dec – 25 Dec 2026; drain totals updated to 24 Dec 2026.",
+        "Latest WPR period: 18 Dec – 25 Dec 2026; drain totals updated to 31 Dec 2026.",
         "Overall progress is the simple average of the available component percentages (primary drains, road survey, static points and LiDAR).",
         "City area is 225 sq km as per the RFP and 170.97 sq km as per the supplied outer boundary.",
         "Outfalls identified: Shahberi, Raj Nagar Extension, Hindon Ghat and Hindon cut to Yamuna.",
-        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 1355.9 km, static 6 / 6.",
+        "Latest cumulative survey: primary 223 km, road 327.88 km, secondary/tertiary 1562.7 km, static 6 / 6.",
         "Primary invert-level survey added 11 km this week; cumulative with invert levels is 171.5 km.",
         "Current DGPS deployment is 3 base and 14 rovers with 18 team members.",
-        "Secondary/tertiary cumulative length updated to 1355.9 km after adding 334.1 km (15.3 km secondary + 318.8 km tertiary) reported for 18–24 Dec.",
-        "Drain progress adds the 25 Nov (31.1 km), 26 Nov (27.2 km), 1–3 Dec (29.1 km tertiary), 4–10 Dec (20.3 km secondary + 135.9 km tertiary), 11–17 Dec (241.5 km reported) and 18–24 Dec (15.3 km secondary + 318.8 km tertiary) digitized lengths. The map layer adds the 18–24 Dec SHP (2,567 segments / 148.92 km; 55 lines tagged Tertiary Drain, the rest Unclassified) for a total of 11,678 segments / 978.66 km.",
+        "Secondary/tertiary cumulative length updated to 1562.7 km after adding 206.8 km (30.5 km secondary + 176.3 km tertiary) reported for 25–31 Dec.",
+        "Drain progress adds the 25 Nov (31.1 km), 26 Nov (27.2 km), 1–3 Dec (29.1 km tertiary), 4–10 Dec (20.3 km secondary + 135.9 km tertiary), 11–17 Dec (241.5 km reported), 18–24 Dec (15.3 km secondary + 318.8 km tertiary) and 25–31 Dec (30.5 km secondary + 176.3 km tertiary) digitized lengths. The map layer adds the 25–31 Dec SHP (1,683 mapped segments / 98.78 km after removing 10 duplicate rows; all lines untagged/Unclassified in the source) for a total of 13,361 segments / 1,077.44 km.",
         "The supplied outer boundary and 100-ward SHP are used for the map; no buffer or AOI layer was supplied.",
         "Static points are mapped from the supplied six-point SHP, with elevations from the main control-point CSV. The KMZ contains Static Point 8 only and is included in the SHP.",
         "TBM layer contains 22 benchmarks from Ghaziabad_Most_22_TBMs.csv; TBM 6 is a CAD/grid point and the rest are RTK fixes.",

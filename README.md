@@ -36,10 +36,10 @@ The basemap will not load without an internet connection, but the layer controls
 |---|---|---|---|---|
 | Firozabad | 18 Dec – 25 Dec 2026 | Yes | 84.3% | Real boundary, buffer, ward and control-point KMLs; real drain SHPs (map from 4 Dec SHP; progress reported); real drone flight-block KML |
 | Shahjahanpur | 18 Dec – 25 Dec 2026 | Yes | 86.7% | Real outer boundary, 60 wards, 4 Dec classified drains, ortho overlay, 77 GCPs, 5 static points, 70 TBM points and 27 drone blocks; no buffer; primary drain marked 100% complete |
-| Saharanpur | 18 Dec – 25 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 18 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
-| Moradabad | 18 Dec – 25 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 23 Dec compiled drains, GCP, TBM, 14 drone blocks and ortho |
+| Saharanpur | 18 Dec – 25 Dec 2026 | Yes | 78.3% | Real outer boundary, 70 wards, AOI buffer, 28 Dec conduits, GCP, TBM and drone blocks; ortho and DSM included |
+| Moradabad | 18 Dec – 25 Dec 2026 | Yes | 78.8% | Real outer/ward boundaries, AOI buffer, 26 Dec classified drains, GCP, TBM, 14 drone blocks and ortho |
 | Meerut | 18 Dec – 25 Dec 2026 | Yes | 50.5% | Real outer/ward boundaries, buffer, 30 Dec complete drains, TBM and static points from `TBM.kmz`; no GCP, drone blocks or ortho |
-| Ghaziabad | 18 Dec – 25 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–24 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
+| Ghaziabad | 18 Dec – 25 Dec 2026 | Yes | 44.9% | Real outer boundary, 100 wards, 11–31 Dec drains, 22 TBM points and six static points; no buffer, drone-block or ortho layers |
 
 > The official spelling **Shahjahanpur** is used (the source folder is also `Shahjahanpur`).
 
@@ -120,7 +120,7 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Ward boundary | Real — 70 wards from `Saharanpur_Wards.kml` |
 | Buffer boundary | Real — `AOI.kml`, 100.2 sq km |
 | Catchment boundary | Real - `SRE_DEM_10m_60Ha_Submodel_Subcatchments_Outer_boundary.shp`, 690.37 sq km subcatchment model domain |
-| Drains surveyed | Real - `Conduits_till_Survey_18_Dec.shp`, 20,570 mapped segments, 664.03 km |
+| Drains surveyed | Real - `Conduits_till_Survey_28_Dec.shp`, 24,447 mapped segments, 789.35 km |
 | Flood hotspots | Real - **35 waterlogging hotspot points** from `Saharanpur_Waterlogging_Hotspots.kml` |
 | CAD drawing | Real - **2,478 CAD entities** from `SHARANAPUR-R1.dxf`: buildings, roads, drains, nalas, canals, culverts, chambers, manholes, TBM, tanks and linework |
 | CAD levels | Real - **8,678 spot levels** from the CAD `DE`/`EL`/`PN`/`PT` layers; elevation labels appear at zoom 15+; UTM 43N converted to WGS84 |
@@ -135,9 +135,9 @@ The ortho overlay is generated from `ORI.tif` (5,089 × 5,942 px, 1.9 m, EPSG:32
 | Ortho image | Real — `SAHARANPUR_ORTHO.ecw` (9 GB) converted to a 2.09 m/px WebP overlay, reprojected to north-up WGS84 (EPSG:4326) and masked to the boundary |
 | DSM | Real - `SAHARANPUR DSM.tif` (53.7 GB source) compressed to a 1.99 m/px WebP colour-relief overlay, masked to the outer boundary; elevation 263.6-343.6 m (stretch 270.4-290.7 m) |
 
-Latest cumulative progress: primary 14.51 km, secondary 63.425 km, tertiary 554.575 km (secondary + tertiary 618.0 km; total 632.51 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage. The 18 Dec SHP maps 664.03 km including natural streams 22.69 km and unclassified/canal 10.56 km.
+Latest cumulative progress: primary 14.51 km, secondary 83.421 km, tertiary 722.33 km (secondary + tertiary 805.751 km; total 820.261 km), 173.119 / 1,298.41 km roads, 182 GCPs, 5 static points, 22.38 km river survey and 90 sq km LiDAR coverage. The 28 Dec SHP maps 789.35 km including natural streams 22.59 km and unclassified/canal 12.12 km. The map SHP total differs from the 820.261 km reported cumulative progress.
 
-The 18 Dec drain SHP (`Digitalised_SHP/18th_Dec/Conduits_till_Survey_18_Dec.shp`) contains **20,644 source segments / 667.52 km**. After removing duplicate geometry, **20,570 segments / 664.03 km** are mapped: primary 14.40 km, secondary 63.22 km, tertiary 553.18 km, natural streams 22.69 km and unclassified/canal 10.56 km. Classification comes from the SHP's `DRAIN_CLAS` field; 191 unclassified and 144 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The progress tab uses the supplied secondary 63.425 km and tertiary 554.575 km; the map layer includes natural streams and unclassified separately.
+The 28 Dec drain SHP (`Digitalised_SHP/28th_Dec/Conduits_till_Survey_28_Dec.shp`) contains **24,534 source segments / 793.17 km**. After removing duplicate geometry, **24,447 segments / 789.35 km** are mapped: primary 13.91 km, secondary 82.22 km, tertiary 658.52 km, natural streams 22.59 km and unclassified/canal 12.12 km. Classification comes from the SHP's `DRAIN_CLAS` field; 258 unclassified and 162 canal segments are mapped as Unclassified. Natural streams are shown in green and unclassified segments in grey. The progress tab uses the supplied secondary 83.421 km and tertiary 722.33 km; the map layer includes natural streams and unclassified separately.
 
 ### Moradabad layers
 
@@ -148,7 +148,7 @@ The 18 Dec drain SHP (`Digitalised_SHP/18th_Dec/Conduits_till_Survey_18_Dec.shp`
 | Buffer boundary | Real - AOI KML, 100.39 sq km |
 | Catchment boundary | Real - `Moradabad_Model_Domain.shp`, 183.9 sq km model domain |
 | Subcatchments | Real — **328 subcatchment polygons** (145.73 sq km, clipped to the 183.9 sq km model domain); 13 tag classes: Sub-Basin1–12 and Unclassified |
-| Drains surveyed | Real - `Compile_Drains_till_23_12_2026.shp`; 7,262 mapped segments, 708.80 km |
+| Drains surveyed | Real - 26 Dec classified SHPs (`Primary_Drains_till_18_12_2026.shp`, `Secondary_Drains_till_26_12_2026.shp`, `Tertiary_Drains_till_26_12_2026.shp`); 7,862 mapped segments, 773.15 km |
 | Flood hotspots | Real - **15 locations** from `PPT/Moradabad_Flooding_Hotspots.kml`: 4 surveyed points, 7 approximate points and 4 approximate ward areas |
 | GCP marked | Real - 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx` (matching the earlier KML coordinates) with elevations 189.00-209.45 m; WPR reports 206 |
 | TBM | 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv`; all carry POINT IDs and elevations (190.51-209.96 m); no duplicate IDs or coordinates |
@@ -159,11 +159,11 @@ The 18 Dec drain SHP (`Digitalised_SHP/18th_Dec/Conduits_till_Survey_18_Dec.shp`
 | Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px; full mosaic shown, white background transparent; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
 | DSM | Real — `DSM.tif` (5 Dec 2026), 10 m/px, elevation 127.1–161.1 m (stretch 131.8–147.8 m), colour-relief overlay masked to the outer boundary; `assets/dsm/Moradabad_DSM_Overlay.webp` |
 
-Latest cumulative survey: primary 149.05 / 140 km, secondary 183.80 km, tertiary 389.65 km (combined 573.45 km; total 722.50 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
+Latest cumulative survey: primary 149.63 / 140 km, secondary 243.87 km, tertiary 489.01 km (combined 732.88 km; total 882.51 km), road 232.54 / 1,155 km, GCP 206 / 206, static 10 / 10, LiDAR 100 sq km (processing 75%), outfalls 15.
 
 The TBM layer now uses 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv` (TBM-1 to TBM-91 with M2 and R5 variants); every point carries a POINT ID and elevation (190.51-209.96 m), with no duplicate IDs or coordinates. The GCP layer uses 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx`, which match the earlier KML coordinates and add elevations (189.00-209.45 m); the WPR reports 206 GCPs completed.
 
-The map drain layer uses `Compile_Drains_till_23_12_2026.shp`: **7,262 valid segments / 708.80 km** — 162 primary (83.32 km), 1,114 secondary (143.23 km), 4,849 tertiary (334.77 km) and 1,137 unclassified (147.48 km) segments, with hierarchy matched by geometry to the 18 Dec classified SHPs. These differ from the reported cumulative totals because the map compilation is a separate source.
+The map drain layer uses the 26 Dec classified SHPs: `Primary_Drains_till_18_12_2026.shp` (275 segments / 147.38 km), `Secondary_Drains_till_26_12_2026.shp` (1,566 deduplicated segments / 200.66 km) and `Tertiary_Drains_till_26_12_2026.shp` (6,021 deduplicated segments / 425.11 km), for **7,862 mapped segments / 773.15 km**. Two blank primary geometries and 31 duplicate secondary/tertiary geometries (3.92 km) were skipped. The map SHP total differs from the 882.51 km reported cumulative progress because the two sources differ.
 
 The DGPS survey points layer uses `Compile_Survey_Data_till_26_12_2026.shp`: 194,127 source rows; **188,948 valid observations** (18,383 more than the 23 Dec file), with 5,179 invalid/out-of-range points excluded and 3,157 blank elevations. Up to 26 Dec 2026; 3,151 attribute labels; UTM 44N converted to WGS84.
 
@@ -198,7 +198,7 @@ Progress figures: primary 88.08 / 80 km (100%; mapped primary alignment 75.59 km
 | Catchment boundary | Real - `GZB_Subcatchment_Boundary_1.shp`, 780.98 sq km watershed area |
 | Subcatchments | Real — **1,515 subcatchment polygons** (780.97 sq km, clipped to the catchment boundary); 5 tag classes colour-coded: SubBasin-1, SubBasin-2, SubBasin-3, SubBasin-4 and WDT |
 | WDT channels | Real — **2,410 channel lines** (2,317.19 km, clipped to the catchment boundary); geometry simplified for display |
-| Drains surveyed | Real - 29 Oct KMZ plus 30 Oct-5 Nov, 6-12 Nov, 13-19 Nov, 20-23 Nov, 24 Nov, 27 Nov, 28 Nov, 29 Nov, 30 Nov, 1 Dec, 2 Dec, 3 Dec, 4 Dec, 5 Dec, 7 Dec, 8 Dec, 9 Dec, 10 Dec, 11–17 Dec and 18–24 Dec SHPs; 11,678 mapped segments, 978.66 km |
+| Drains surveyed | Real - 29 Oct KMZ plus 30 Oct-5 Nov, 6-12 Nov, 13-19 Nov, 20-23 Nov, 24 Nov, 27 Nov, 28 Nov, 29 Nov, 30 Nov, 1 Dec, 2 Dec, 3 Dec, 4 Dec, 5 Dec, 7 Dec, 8 Dec, 9 Dec, 10 Dec, 11–17 Dec, 18–24 Dec and 25–31 Dec SHPs; 13,361 mapped segments, 1,077.44 km |
 | Flood hotspots | Real - **56 waterlogging hotspot points** from `Ghaziabad_Waterlogging_Sites.kml` |
 | TBM | Real — 22 points from `Ghaziabad_Most_22_TBMs.csv`; TBM 6 is a CAD/grid point, the rest are RTK fixes |
 | Static points | Real - six points from `Static Points_GZB.shp`, elevations from `GAZIABAD Main Control Points.csv`; `Static Point 8.kmz` contains ST08 |
@@ -208,7 +208,7 @@ Progress figures: primary 88.08 / 80 km (100%; mapped primary alignment 75.59 km
 | Drone survey blocks | Not required for Ghaziabad |
 | Ortho image | Not supplied for Ghaziabad |
 
-The 29 Oct KMZ contains **3,121 source features / 102.6 km**; hierarchy was matched from the 24 Oct SHP by drain name: **1,245 primary**, **903 tertiary** and **947 unclassified** mapped segments. The 30 Oct–5 Nov SHP adds **123 segments / 102.2 km**, the 6–12 Nov SHP adds **186 segments / 59.8 km**, the 13–19 Nov SHP adds **485 segments / 96.0 km**, the 20–23 Nov SHP adds **405 segments / 71.1 km**, the 24 Nov SHP adds **109 segments / 20.0 km**, the 27 Nov SHP adds **290 segments / 40.57 km**, the 28 Nov SHP adds **135 segments / 15.43 km**, the 29 Nov SHP adds **112 segments / 23.31 km**, the 30 Nov SHP adds **161 segments / 23.98 km**, the 1 Dec SHP adds **126 segments / 17.47 km**, the 2 Dec SHP adds **145 segments / 24.78 km**, the 3 Dec SHP adds **94 segments / 18.53 km**, the 4 Dec SHP adds **148 segments / 32.66 km**, the 5 Dec SHP adds **103 segments / 15.36 km**, the 7 Dec SHP adds **295 segments / 12.97 km**, the 8 Dec SHP adds **338 segments / 10.43 km**, the 9 Dec SHP adds **498 segments / 16.95 km**, the 10 Dec SHP adds **143 segments / 15.06 km**, all shown as unclassified, the 11–17 Dec SHP adds **2,120 segments / 110.78 km** (27 tagged Primary Drain, 2,093 unclassified), and the 18–24 Dec SHP adds **2,567 segments / 148.92 km** (55 tagged Tertiary Drain, 2,512 unclassified), for a mapped total of **11,678 segments / 978.66 km**. Latest cumulative figures (24 Dec): primary 223 / 223 km (100%), secondary + tertiary 1,355.9 km (after adding 20.3 km secondary + 135.9 km tertiary on 4–10 Dec, 241.5 km reported for 11–17 Dec and 15.3 km secondary + 318.8 km tertiary for 18–24 Dec), road 327.88 / 3,450 km, static 6 / 6, LiDAR not started, outfalls 4. The mapped total remains below the surveyed total because the network compilation is partial.
+The 29 Oct KMZ contains **3,121 source features / 102.6 km**; hierarchy was matched from the 24 Oct SHP by drain name: **1,245 primary**, **903 tertiary** and **947 unclassified** mapped segments. The 30 Oct–5 Nov SHP adds **123 segments / 102.2 km**, the 6–12 Nov SHP adds **186 segments / 59.8 km**, the 13–19 Nov SHP adds **485 segments / 96.0 km**, the 20–23 Nov SHP adds **405 segments / 71.1 km**, the 24 Nov SHP adds **109 segments / 20.0 km**, the 27 Nov SHP adds **290 segments / 40.57 km**, the 28 Nov SHP adds **135 segments / 15.43 km**, the 29 Nov SHP adds **112 segments / 23.31 km**, the 30 Nov SHP adds **161 segments / 23.98 km**, the 1 Dec SHP adds **126 segments / 17.47 km**, the 2 Dec SHP adds **145 segments / 24.78 km**, the 3 Dec SHP adds **94 segments / 18.53 km**, the 4 Dec SHP adds **148 segments / 32.66 km**, the 5 Dec SHP adds **103 segments / 15.36 km**, the 7 Dec SHP adds **295 segments / 12.97 km**, the 8 Dec SHP adds **338 segments / 10.43 km**, the 9 Dec SHP adds **498 segments / 16.95 km**, the 10 Dec SHP adds **143 segments / 15.06 km**, all shown as unclassified, the 11–17 Dec SHP adds **2,120 segments / 110.78 km** (27 tagged Primary Drain, 2,093 unclassified), the 18–24 Dec SHP adds **2,567 segments / 148.92 km** (55 tagged Tertiary Drain, 2,512 unclassified), and the 25–31 Dec SHP adds **1,683 mapped segments / 98.78 km** after removing 10 duplicate geometries (all lines untagged/Unclassified in the source), for a mapped total of **13,361 segments / 1,077.44 km**. Latest cumulative figures (31 Dec): primary 223 / 223 km (100%), secondary + tertiary 1,562.7 km (after adding 20.3 km secondary + 135.9 km tertiary on 4–10 Dec, 241.5 km reported for 11–17 Dec, 15.3 km secondary + 318.8 km tertiary for 18–24 Dec and 30.5 km secondary + 176.3 km tertiary for 25–31 Dec), road 327.88 / 3,450 km, static 6 / 6, LiDAR not started, outfalls 4. The mapped total remains below the surveyed total because the network compilation is partial.
 
 The static-point CSV also contains an older ST3 record; the six-point SHP and the WPR set use **ST01, ST02, ST05, ST06, ST07 and ST08**.
 
@@ -483,7 +483,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur photos: `Incoming Data/Saharanpur/Photos KML/Saharanpur_Combined_photos.kmz`
 - Saharanpur survey points: `Incoming Data/Saharanpur/DGPS Points/SAHARANPUR_COMBINED_ALL.csv`
 - Saharanpur static points: `Incoming Data/Saharanpur/Static Points/SAHARANPUR STATIC POINTS 1.csv`
-- Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/18th_Dec/Conduits_till_Survey_18_Dec.shp`
+- Saharanpur drains: `Incoming Data/Saharanpur/Digitalised_SHP/28th_Dec/Conduits_till_Survey_28_Dec.shp`
 - Saharanpur flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Saharanpur_Waterlogging_Hotspots.kml`
 - Saharanpur CAD drawing: `C:\Users\swaga\Downloads\SHARANAPUR-R1.dxf` (converted from `Incoming Data/Saharanpur/DWG/SHARANAPUR-R1.dwg`, UTM 43N; CAD text/hatches omitted)
 - Saharanpur CAD levels: same DXF, `DE`/`EL`/`PN`/`PT` layers (spot levels; labels visible at zoom 15+)
@@ -494,7 +494,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Saharanpur DSM: `C:\Users\swaga\Downloads\SAHARANPUR DSM.tif`
 - Moradabad WPR: `Incoming Data/WPR _7to13/Moradabad_WPR_7_11_2026to13_11_2026.docx`
 - Moradabad layers: `Incoming Data/Moradabad/`
-- Moradabad drains: `Incoming Data/Moradabad/Drains/23rd Dec/Compile_Drains_till_23_12_2026.shp` (hierarchy matched from the 18 Dec classified SHPs)
+- Moradabad drains: `Incoming Data/Moradabad/Drains/26th Dec/Primary Drains/Primary_Drains_till_18_12_2026.shp`, `Incoming Data/Moradabad/Drains/26th Dec/Secondary Drains/Secondary_Drains_till_26_12_2026.shp`, `Incoming Data/Moradabad/Drains/26th Dec/Tertiary Drains/Tertiary_Drains_till_26_12_2026.shp`
 - Moradabad flood hotspots: `PPT/Moradabad_Flooding_Hotspots.kml`
 - Moradabad static points: `Incoming Data/Moradabad/Static Points Moradabad/Static_Points.csv`
 - Moradabad catchment boundary: `Incoming Data/Moradabad/Moradabad_Model_Domain/Moradabad_Model_Domain.shp`
@@ -519,6 +519,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Ghaziabad 4-10 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/04122026/`, `05122026/`, `07122026/`, `08122026/`, `09122026/`, `10122026/`
 - Ghaziabad 11–17 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/Drains (11Dec_17Dec)/Drains (11Dec_17Dec).shp`
 - Ghaziabad 18–24 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/Drains (18 Dec to 24 Dec)/Drains (18 Dec to 24 Dec).shp`
+- Ghaziabad 25–31 Dec drains: `Incoming Data/Ghaziabad/Digitized Drains/Drains (25 Dec to 31 Dec)/Drains (25 Dec to 31 Dec).shp`
 - Ghaziabad flood hotspots: `Incoming Data/Flood_Hotspots/Flood_Hotspot_Locations_KML/Ghaziabad_Waterlogging_Sites.kml`
 - Ghaziabad catchment boundary: `Incoming Data/Ghaziabad/Subcatchment_Boundary/GZB_Subcatchment_Boundary_1.shp`
 - Ghaziabad subcatchments and WDT channels: `Incoming Data/Ghaziabad/New Catchment/GZB/Subcatchments.shp`, `Incoming Data/Ghaziabad/WDT Channels (GZB)/WDT Channels.shp`
