@@ -76,7 +76,7 @@ The dashboard is gated by a client-side password screen (`assets/js/auth.js`). P
 | DSM | Real - 15.6 GB DSM reprojected to north-up WGS84 at 2.67 m/px, shaded-relief WebP, nodata transparent; elevation stretch 151–175 m (full range 128.5–216.1 m) |
 | Survey points | Real - **252,340 DGPS observations**: earlier 10 Nov CSV + 220 from `2026-10-14 Primary dran_csv_10.csv` + 64,913 from `Survey_data_12N0v_to_23Nov.shp` (12–23 Nov 2026) + **59,636 from `FIROZABAD MERGED CSV FROM (24.11 TO 2.12)`**; UTM 44N converted to WGS84 |
 | Resurvey Points | Real - **3,002 resurvey points** from `Resurvey_points 1.csv`; UTM 44N converted to WGS84; separate selectable layer with orange points |
-| Resurvey Photos | Real - **663 unique resurvey photos** from the 9 KMZ files in `Resurvey_pics` including `25-12-2026_photos.kmz` and `26-12-2026_photos.kmz` (14–26 Dec 2026; cumulative duplicates removed; +78 photos on 25 Dec and +68 new photos on 25–26 Dec); separate selectable layer with purple points; 150 photos from 14–17 Dec also appear in Survey Photos |
+| Resurvey Photos | Real - **726 unique resurvey photos** from the 10 KMZ files in `Resurvey_pics` including `25-12-2026_photos.kmz`, `26-12-2026_photos.kmz` and `28-12-2026_photos.kmz` (14–28 Dec 2026; cumulative duplicates removed; +63 new photos on 28 Dec; the supplied 25 and 26 Dec KMZ copies were already present); separate selectable layer with purple points; 150 photos from 14–17 Dec also appear in Survey Photos |
 | DSM surface | Real - 2.67 m hillshade overlay, masked to the city boundary |
 
 All Firozabad layers now come from the supplied survey data.
@@ -153,7 +153,7 @@ The 18 Dec drain SHP (`Digitalised_SHP/18th_Dec/Conduits_till_Survey_18_Dec.shp`
 | GCP marked | Real - 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx` (matching the earlier KML coordinates) with elevations 189.00-209.45 m; WPR reports 206 |
 | TBM | 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv`; all carry POINT IDs and elevations (190.51-209.96 m); no duplicate IDs or coordinates |
 | Static points | Real - 10 points from `Static_Points.csv` (MRD-ST-01 to MRD-ST-10); coordinates from the description field, elevations 192.26–203.71 m |
-| Survey points | Real - **170,565 DGPS observations** from `Compile_Survey_Data_till_23_12_2026.shp`, up to 23 Dec 2026; 3,151 attribute labels; elevations 133.77–220.74 m (3,157 blank); UTM 44N converted to WGS84; 5,179 invalid/out-of-range points excluded |
+| Survey points | Real - **188,948 DGPS observations** from `Compile_Survey_Data_till_26_12_2026.shp`, up to 26 Dec 2026; 3,151 attribute labels; elevations 133.77–220.74 m (3,157 blank); UTM 44N converted to WGS84; 5,179 invalid/out-of-range points excluded |
 | Survey photos | Real — 4,786 compressed photos: 943 existing (533 from `Survey_Moradabad_photos.kmz` + 410 from `ALL_IMAGES_photos.kmz`) + 3,843 new from `MORDABAD_SITE_PHOTOS_ALL_photos.kmz` (Sep–Dec 2026; 340 duplicate filenames skipped; 83 flagged CHECK) |
 | Drone survey blocks | Real — 14 block KMLs |
 | Ortho image | Real — `Downscaled_ORI.tif` (0.5 m) reprojected to north-up WGS84 at 2.0 m/px; full mosaic shown, white background transparent; `assets/ortho/Moradabad_Ortho_Overlay.webp` |
@@ -164,6 +164,8 @@ Latest cumulative survey: primary 149.05 / 140 km, secondary 183.80 km, tertiary
 The TBM layer now uses 88 unique points from `TBM_REGISTER_UNIQUE_CLEAN (2).csv` (TBM-1 to TBM-91 with M2 and R5 variants); every point carries a POINT ID and elevation (190.51-209.96 m), with no duplicate IDs or coordinates. The GCP layer uses 202 points from `MORADABAD_CP_ELEVATION_CLEAN (2).xlsx`, which match the earlier KML coordinates and add elevations (189.00-209.45 m); the WPR reports 206 GCPs completed.
 
 The map drain layer uses `Compile_Drains_till_23_12_2026.shp`: **7,262 valid segments / 708.80 km** — 162 primary (83.32 km), 1,114 secondary (143.23 km), 4,849 tertiary (334.77 km) and 1,137 unclassified (147.48 km) segments, with hierarchy matched by geometry to the 18 Dec classified SHPs. These differ from the reported cumulative totals because the map compilation is a separate source.
+
+The DGPS survey points layer uses `Compile_Survey_Data_till_26_12_2026.shp`: 194,127 source rows; **188,948 valid observations** (18,383 more than the 23 Dec file), with 5,179 invalid/out-of-range points excluded and 3,157 blank elevations. Up to 26 Dec 2026; 3,151 attribute labels; UTM 44N converted to WGS84.
 
 ### Meerut layers
 
@@ -474,7 +476,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Firozabad micro catchments: `Incoming Data/Firozabad/Micro_Subcatchments_Firozabad 1/Micro_Subcatchments.shp`
 - Firozabad DGPS survey points: `Incoming Data/Firozabad/DGPS/Firozabad_Processed_Survey_upto_10_11_2026.csv`, `Incoming Data/Firozabad/DGPS/Survey_data_12N0v_to_23Nov.shp`, `C:\Users\swaga\Downloads\FIROZABAD MERGED CSV FROM (24.11 TO 2.12) CSV.csv`
 - Firozabad resurvey points: `Incoming Data/Firozabad/NEW/Resurvey_points 1.csv`
-- Firozabad resurvey photos: `Incoming Data/Firozabad/NEW/Resurvey_pics/Resurvey_pics/` (9 KMZ files, including generated `26-12-2026_photos.kmz`: 512 geotagged valid photos, 17 flagged CHECK far from survey area, 1 zero-byte file skipped; 68 new photos added to resurvey layer)
+- Firozabad resurvey photos: `Incoming Data/Firozabad/NEW/Resurvey_pics/Resurvey_pics/` (10 KMZ files, including generated `26-12-2026_photos.kmz` and `28-12-2026_photos.kmz` from `resurvey_pics1.zip`: 63 geotagged photos from 28 Dec 2026, one invalid description date resolved from its filename; all 63 new photos added to resurvey layer; the supplied 25 and 26 Dec KMZ copies were already present)
 - Saharanpur WPR: `Incoming Data/WPR _7to13/SRE_WPR_Submission_06_Nov_to_12_Nov_2026 1.docx`
 - Saharanpur layers: `Incoming Data/Saharanpur/`
 - Saharanpur TBM points: `Incoming Data/Saharanpur/TBM_SHP_KML/SAHARANPUR_TBM.csv`; elevations from `TBM_KML.kml`
@@ -499,7 +501,7 @@ For best results, use a desktop viewport of 1280 px or wider. Below 1200 px the 
 - Moradabad subcatchments: `Incoming Data/Moradabad/Subcatchments_Model_Classification/Moradabad_Catchment_R2.Subcatchments.shp` (file records UTM 43N but coordinates are UTM 44N)
 - Moradabad TBM: `Incoming Data/Moradabad/TBM Points/TBM_REGISTER_UNIQUE_CLEAN (2).csv`
 - Moradabad GCP: `Incoming Data/Moradabad/GCP Data/MORADABAD_CP_ELEVATION_CLEAN (2).xlsx`
-- Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Compile_Survey_Data_till_23_12_2026/Compile_Survey_Data_till_23_12_2026.shp`
+- Moradabad DGPS survey points: `Incoming Data/Moradabad/Survey DGPS points/Compile_Survey_Data_till_26_12_2026/Compile_Survey_Data_till_26_12_2026.shp`
 - Moradabad photos: `Incoming Data/Moradabad/Photos_26 Update/2) SITE IMAGES/ALL IMAGES/ALL_IMAGES_photos.kmz`
 - Moradabad new site photos (Dec 2026): `C:\Users\swaga\Downloads\MORDABAD SITE PHOTOS ALL\MORDABAD_SITE_PHOTOS_ALL_photos.kmz`
 - Moradabad ortho: `Incoming Data/Moradabad/ORI/Downscaled_ORI.tif`

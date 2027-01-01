@@ -472,7 +472,7 @@ window.DASHBOARD = {
       },
       "milestones": [],
       "notes": [
-        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from latest supply; drain map updated from 23 Dec compile; survey points updated to 23 Dec 2026.",
+        "Latest WPR period: 18 Dec – 25 Dec 2026; drain progress updated from latest supply; drain map updated from 23 Dec compile; survey points updated to 26 Dec 2026.",
         "City area is 85.2 sq km as per the RFP and 64.52 sq km as per the Nagar Nigam KML.",
         "Latest cumulative survey: primary 149.05 km, secondary 183.80 km, tertiary 389.65 km (total 722.50 km), road 232.54 km, GCP 206 / 206, static 10 / 10.",
         "Drain progress: primary 149.05 km, secondary 183.80 km and tertiary 389.65 km (722.50 km total). The map layer uses Compile_Drains_till_23_12_2026.shp: 7,262 mapped segments / 708.80 km (162 primary, 1,114 secondary, 4,849 tertiary and 1,137 unclassified segments; hierarchy matched from the 18 Dec classified SHPs).",
@@ -481,7 +481,8 @@ window.DASHBOARD = {
         "The TBM layer uses 88 unique points from TBM_REGISTER_UNIQUE_CLEAN (2).csv (TBM-1 to TBM-91 with M2 and R5 variants), each with a POINT ID and elevation (190.51–209.96 m); no duplicate IDs or coordinates.",
         "The AOI KML is used as the buffer boundary.",
         "LiDAR area is 100 sq km, 14 blocks; data processing is 75% completed.",
-        "Outfalls identified: 15 (subject to change)."
+        "Outfalls identified: 15 (subject to change).",
+        "Survey points use Compile_Survey_Data_till_26_12_2026.shp: 188,948 valid DGPS observations up to 26 Dec 2026; 3,151 attribute labels; elevations 133.77–220.74 m (3,157 blank); 5,179 invalid/out-of-range points excluded."
       ],
       "layersAvailable": true,
       "layerKey": "moradabad",
